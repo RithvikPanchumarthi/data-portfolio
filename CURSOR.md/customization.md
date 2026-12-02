@@ -38,6 +38,10 @@ Rules:
 
 `index.html` holds the title, meta description, canonical URL, Open Graph and Twitter tags. The preview image is `public/og-image.png` (1200×630) and the tab icon is `public/favicon.svg`, linked as `href="/favicon.svg"` (Vite prepends the base; `%BASE_URL%` double-prefixes in dev). Keep the description in step with `profile.headline`.
 
+## Chat widget ("Ask about me")
+
+The bottom-right bubble (`src/components/ChatWidget.jsx`) answers from `src/data/knowledge.json`, which `scripts/build_knowledge.py` builds from `portfolioData.js` and `github.json`. After editing content, run `npm run build:knowledge` (CI also runs it before each build). Answers only restate site data. To use a real API later, set `VITE_CHAT_API_URL`: `src/utils/askRithvik.js` POSTs `{ question }` and expects `{ text, links? }`, falling back to the knowledge file on errors.
+
 ## Synced data (see the `portfolio-sync` skill)
 
 | Section | Data file | How it updates |
