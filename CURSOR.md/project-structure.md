@@ -5,12 +5,13 @@ data-portfolio/
 ├── CURSOR.md/               # Cursor agent docs
 ├── .cursor/skills/          # Project skills
 ├── .claude/                 # Claude Code: settings, launch config, skills (symlinks)
-├── public/                  # Static assets (also copied under base path)
+├── public/                  # Static assets (also copied under base path); pool-cast.webp = pool intro artwork
 ├── scripts/
 │   └── sync-github.mjs      # Writes src/data/github.json (run in CI before build)
 ├── src/
 │   ├── components/
 │   │   ├── GrainOverlay.jsx # Film-grain overlay
+│   │   ├── PoolIntro.jsx    # 2 s full-screen pool intro on load (skip on click / key), before the Elias splash
 │   │   ├── EliasHero.jsx    # Maps portfolioData.site.eliasHero + featured projects into the Elias hero
 │   │   ├── About.jsx        # Editorial about + skills list (no project plates)
 │   │   ├── Experience.jsx   # LinkedIn data; hidden until portfolioData.profile is filled
@@ -24,6 +25,7 @@ data-portfolio/
 │   │   ├── Reveal.jsx       # Framer Motion scroll-reveal wrapper
 │   │   ├── SectionHeader.jsx
 │   │   └── ui/
+│   │       ├── lazy-float-pool.tsx # Vendored 21st.dev WebGL pool; local edits listed in its header
 │   │       └── elias-author-hero.tsx # Vendored Elias template (shadcn-style ui/ folder); local edits listed in its header
 │   ├── data/
 │   │   ├── portfolioData.js # Profile, projects, pipelines, learning, AI stats, section copy
