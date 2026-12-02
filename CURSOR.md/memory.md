@@ -3,7 +3,7 @@
 
 Durable context for Cursor agents. **Read this at session start. Update it after meaningful work.** Prefer facts written here over chat memory or guesses.
 
-Last updated: 2026-11-25
+Last updated: 2026-12-01
 
 ## Ground truth (do not invent)
 
@@ -19,6 +19,7 @@ Last updated: 2026-11-25
 | SEO / previews | `index.html`: title “Rithvik Panchumarthi \| Senior Data Engineer”, description from the LinkedIn headline, canonical, Open Graph + Twitter tags, `public/og-image.png` (1200×630), `public/favicon.svg` (the old `/vite.svg` icon never existed). |
 | Hero | Elias author hero: `src/components/EliasHero.jsx` (props from `portfolioData.site.eliasHero`) renders the vendored `src/components/ui/elias-author-hero.tsx`. Splash intro, navbar (About, Pipelines, Projects, Contact; Resume CTA = `site.hero.resume.href`; status “Now · Senior Data Engineer, Curi”), giant name RITHVIK / PANCHUMARTHI (the page's only `<h1>`; sized by `nameScale`), placeholder intro copy, data-oil quote as description, featured projects 7/5/2/1 as the book carousel, social links from `site.header.socialLinks`. Portrait off (`portrait: null`) until the owner supplies a cut-out; the “letter to tomorrow” is hidden until the owner writes it. Building with AI (`BuilderStats`) renders in its own section right after. |
 | Header | None. `Header.jsx`, `Hero.jsx`, `useActiveSection`, `useScrollVisibility` and `--header-height` were removed (2026-11-25); the Elias navbar is the only nav and does not stick. `site.header` in data is still read for the quote and social links. |
+| Intro | On load, `PoolIntro.jsx` shows the vendored 21st.dev WebGL pool (`src/components/ui/lazy-float-pool.tsx`, artwork self-hosted at `public/pool-cast.webp`) full-screen for 2 s (click / key skips), fades out, then `<main>` mounts and the Elias ink splash plays. Reduced motion skips both. Deep links like `/#projects` land on the hero, since sections mount after the intro. |
 | Motion | `framer-motion` 11 (`Reveal`; the Elias hero imports `m` / `LazyMotion` from it — no `motion` package). Grain overlay in `GrainOverlay.jsx`. |
 | Project data | `portfolioData.projects` in `src/data/portfolioData.js`. Array order = display order. Featured (capped at four): 7, 5, 2, 1; list rows: 4, 6, 8, 9, 3. Martian Dynamics (9) has no repo link (private), so `Projects.jsx` hides View Code when `github` is unset. Snowflake (7) and Martian Dynamics (9) have an `architecture` diagram in its Details modal. Filter labels and technology patterns are `portfolioData.site.projects.filters`. |
 | Contact | Formspree `https://formspree.io/f/xgvlranb` in `portfolioData.site.contact.formspreeUrl`; analytics GA `G-HSZSSRQ2ST`, Clarity `s37la0ur19` in `index.html` |
@@ -42,6 +43,12 @@ Last updated: 2026-11-25
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2026-12-01 — [Claude] Pool intro before the Elias hero
+
+- Owner asked for the 21st.dev Lazy Float Pool to play for 2 s on load, then the existing ink splash, then the page (owner chose pool → ink splash, and self-hosting the art).
+- Vendored as `src/components/ui/lazy-float-pool.tsx` (only change: no `"use client"`). Atlas downloaded to `public/pool-cast.webp` (1940×712). `PoolIntro.jsx` is the fixed overlay; `App.jsx` holds `<main>` until it finishes so the Elias splash timers and section reveals start at the handoff. No edits to `elias-author-hero.tsx`.
+- Checked with playwright-core + Chrome at 1440 and 390: pool with all four animals at 1 s, ink splash at 2.6 s, hero at 6 s; one `<h1>`, no horizontal scroll, no console errors or failed requests. Key press skips; reduced motion shows the hero directly. `npm run build` passes.
 
 ### 2026-11-25 — [Claude] Elias author hero replaces Header + Hero
 
