@@ -15,7 +15,7 @@ Last updated: 2026-12-03
 | Vite base | `/data-portfolio/` |
 | Local URL | Vite default http://localhost:5173/data-portfolio/. On the owner's machine this clone uses **5174** because a sibling clone holds 5173. Cloud sessions use 5173. The Claude desktop preview (`.claude/launch.json`) is pinned to **5180** (`--strictPort`). |
 | Theme | Cream-light editorial (warm cream page, charcoal type, pale yellow accent). Bebas Neue + Inter. Tokens in `src/index.css`. Exception: the Elias hero keeps its template look (`--color-ea-*` orange/ink tokens; Inter 900, Figtree, IBM Plex Mono from Google Fonts in `index.html`). No `ThemeToggle`, `useTheme`, or `themeConfig`. |
-| Pipelines | `#pipelines` between Experience and Projects (nav item “Pipelines”): `PipelineArchitecture.jsx` + `portfolioData.pipelines`, a clickable Databricks medallion (Sources → Bronze → Silver → Quality gate → Gold) restating only the Curi role in `portfolioData.profile`. No Fabric / AutoSys content. Tokens `--bronze` / `--silver` / `--gold`. |
+| Pipelines | `#pipelines` between Experience and Projects (nav item “Pipelines”): `PipelineArchitecture.jsx` + `portfolioData.pipelines`, a clickable Databricks medallion (Sources → Bronze → Silver → Quality gate → Gold) restating only the Curi role in `portfolioData.profile`. The layers are an ARIA tabs widget (roving tabindex, arrows / Home / End, selection follows focus); all panels share one grid cell so switching never shifts the page; tablist name `site.pipelines.tablistLabel`. No Fabric / AutoSys content. Tokens `--bronze` / `--silver` / `--gold`. |
 | SEO / previews | `index.html`: title “Rithvik Panchumarthi \| Senior Data Engineer”, description from the LinkedIn headline, canonical, Open Graph + Twitter tags, `public/og-image.png` (1200×630), `public/favicon.svg` (the old `/vite.svg` icon never existed). |
 | Hero | Elias author hero: `src/components/EliasHero.jsx` (props from `portfolioData.site.eliasHero`) renders the vendored `src/components/ui/elias-author-hero.tsx`. Splash intro, navbar (About, Pipelines, Projects, Contact; Resume CTA = `site.hero.resume.href`; status “Now · Senior Data Engineer, Curi”), giant name RITHVIK / PANCHUMARTHI (the page's only `<h1>`; sized by `nameScale`), placeholder intro copy, data-oil quote as description, featured projects 7/5/2/1 as the book carousel, social links from `site.header.socialLinks`. Portrait off (`portrait: null`) until the owner supplies a cut-out; the “letter to tomorrow” is hidden until the owner writes it. Building with AI (`BuilderStats`) renders in its own section right after. |
 | Header | None. `Header.jsx`, `Hero.jsx`, `useActiveSection`, `useScrollVisibility` and `--header-height` were removed (2026-11-25); the Elias navbar is the only nav and does not stick. `site.header` in data is still read for the quote and social links. |
@@ -44,6 +44,13 @@ Last updated: 2026-12-03
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2026-12-03 — [Claude] Pipelines section polish (Modern Web Guidance)
+
+- Owner asked to apply Modern Web Guidance to Pipelines. Guides: tabs, scoped-component-transitions, directional-navigation-transitions.
+- `PipelineArchitecture.jsx`: layer cards became `role="tab"` buttons in a `role="tablist"` (connectors are presentational), with one Tab stop, Arrow / Home / End keys and selection following focus. Each tab is named by its layer and described by its summary. Each layer has its own `role="tabpanel"`; the panels are stacked in one grid cell, so the box keeps the tallest panel's height. Inactive panels are `inert` and `visibility: hidden`. The noisy `aria-live` on the whole detail box was removed. The selected tab shows a charcoal frame plus a 3px pseudo-element bar (not colour alone). The panel fades and slides 12px in the direction of travel; reduced motion turns that off. No new dependency: `focusgroup` is Chrome 150+ only, and its polyfill would be a new package.
+- Data: `site.pipelines.tablistLabel`. The focus-ring rule in `index.css` now also covers `.pipelines-section` and tab panels.
+- Checked with playwright-core + Chrome at 1440, 390 and 1440 reduced motion: one tabbable tab, focus lands on the selected tab, Arrow / End / wrap-around select and focus the right layer, Tab moves on to the panel, clicking works, panel box height constant across layers, no horizontal scroll, no console errors. `npm run build` passes.
 
 ### 2026-12-03 — [Claude] Contact section polish (Modern Web Guidance)
 

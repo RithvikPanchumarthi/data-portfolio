@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { portfolioData } from '../data/portfolioData.js';
 import Reveal from './Reveal';
 import SectionHeader from './SectionHeader';
@@ -14,19 +14,53 @@ const toneBar = {
   gold: 'bg-gold',
 };
 
+const tabId = (key) => `pipeline-tab-${key}`;
+const panelId = (key) => `pipeline-panel-${key}`;
+
 const Connector = () => (
-  <li aria-hidden="true" className="flex items-center justify-center text-muted-foreground/70 text-lg lg:px-1">
+  <li role="presentation" aria-hidden="true" className="flex items-center justify-center text-muted-foreground/70 text-lg lg:px-1">
     <span className="lg:hidden">↓</span>
     <span className="hidden lg:inline">→</span>
   </li>
 );
 
+/**
+ * The medallion layers are an ARIA tabs widget (Modern Web Guidance: tabs): one Tab stop, arrow keys /
+ * Home / End move between layers and selection follows focus. All panels share one grid cell, so the
+ * detail box keeps the tallest panel's height and switching layers never moves the page.
+ */
 const PipelineArchitecture = () => {
   const [activeKey, setActiveKey] = useState(defaultStageKey);
-  const active = pipelineStages.find((stage) => stage.key === activeKey) ?? pipelineStages[0];
+  const [direction, setDirection] = useState(1);
+  const tabRefs = useRef({});
+  const activeIndex = Math.max(0, pipelineStages.findIndex((stage) => stage.key === activeKey));
+  const active = pipelineStages[activeIndex];
+
+  const select = (index, { focus = false } = {}) => {
+    const stage = pipelineStages[index];
+    if (!stage) return;
+    setDirection(index >= activeIndex ? 1 : -1);
+    setActiveKey(stage.key);
+    if (focus) tabRefs.current[stage.key]?.focus();
+  };
+
+  const onKeyDown = (e) => {
+    const last = pipelineStages.length - 1;
+    const moves = {
+      ArrowRight: activeIndex === last ? 0 : activeIndex + 1,
+      ArrowDown: activeIndex === last ? 0 : activeIndex + 1,
+      ArrowLeft: activeIndex === 0 ? last : activeIndex - 1,
+      ArrowUp: activeIndex === 0 ? last : activeIndex - 1,
+      Home: 0,
+      End: last,
+    };
+    if (!(e.key in moves)) return;
+    e.preventDefault();
+    select(moves[e.key], { focus: true });
+  };
 
   return (
-    <section id="pipelines" className="section-padding">
+    <section id="pipelines" className="pipelines-section section-padding">
       <div className="container-max">
         <SectionHeader
           label={copy.label}
@@ -39,24 +73,37 @@ const PipelineArchitecture = () => {
             {pipelineContext.role} · {copy.selectHint}
           </p>
 
-          <ol className="flex flex-col lg:flex-row lg:items-stretch gap-3 lg:gap-2">
+          <ol
+            role="tablist"
+            aria-label={copy.tablistLabel}
+            onKeyDown={onKeyDown}
+            className="flex flex-col lg:flex-row lg:items-stretch gap-3 lg:gap-2"
+          >
             {pipelineStages.map((stage, index) => {
               const selected = stage.key === active.key;
               return (
                 <React.Fragment key={stage.key}>
                   {index > 0 && <Connector />}
-                  <li className="lg:flex-1">
+                  <li role="presentation" className="lg:flex-1">
                     <button
+                      ref={(el) => { tabRefs.current[stage.key] = el; }}
                       type="button"
-                      onClick={() => setActiveKey(stage.key)}
-                      aria-pressed={selected}
-                      className={`w-full h-full text-left border transition-colors p-5 ${
-                        selected ? 'border-foreground bg-card' : 'border-border bg-background hover:bg-secondary'
-                      }`}
+                      role="tab"
+                      id={tabId(stage.key)}
+                      aria-selected={selected}
+                      aria-labelledby={`${tabId(stage.key)}-name`}
+                      aria-describedby={`${tabId(stage.key)}-summary`}
+                      tabIndex={selected ? 0 : -1}
+                      onClick={() => select(index)}
+                      className="stage-tab w-full h-full text-left border p-5"
                     >
-                      <span className={`block h-1 w-10 mb-4 ${toneBar[stage.tone]}`} />
-                      <span className="block font-display text-3xl md:text-4xl text-foreground">{stage.name}</span>
-                      <span className="block mt-2 text-sm text-muted-foreground leading-relaxed">{stage.summary}</span>
+                      <span aria-hidden="true" className={`block h-1 w-10 mb-4 ${toneBar[stage.tone]}`} />
+                      <span id={`${tabId(stage.key)}-name`} className="block font-display text-3xl md:text-4xl text-foreground">
+                        {stage.name}
+                      </span>
+                      <span id={`${tabId(stage.key)}-summary`} className="block mt-2 text-sm text-muted-foreground leading-relaxed">
+                        {stage.summary}
+                      </span>
                     </button>
                   </li>
                 </React.Fragment>
@@ -64,29 +111,45 @@ const PipelineArchitecture = () => {
             })}
           </ol>
 
-          <div
-            className="mt-6 border border-border bg-card p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8"
-            aria-live="polite"
-          >
-            <div className="lg:col-span-4">
-              <p className="text-xs text-muted-foreground tracking-widest uppercase mb-3">{copy.layerLabel}</p>
-              <p className="font-display text-5xl text-foreground">{active.name}</p>
-              <div className="flex flex-wrap gap-2 mt-6">
-                {active.tech.map((tech) => (
-                  <span key={tech} className="px-3 py-1 text-xs text-muted-foreground border border-border rounded-full">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <ul className="lg:col-span-8 space-y-4 text-sm lg:text-base text-muted-foreground leading-relaxed">
-              {active.points.map((point) => (
-                <li key={point} className="flex gap-4">
-                  <span aria-hidden="true" className={`mt-2.5 h-px w-4 shrink-0 ${toneBar[active.tone]}`} />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
+          <div className="stage-panels mt-6 border border-border bg-card" style={{ '--stage-dir': direction }}>
+            {pipelineStages.map((stage) => {
+              const selected = stage.key === active.key;
+              return (
+                <div
+                  key={stage.key}
+                  role="tabpanel"
+                  id={panelId(stage.key)}
+                  aria-labelledby={tabId(stage.key)}
+                  tabIndex={selected ? 0 : undefined}
+                  data-active={selected}
+                  inert={selected ? undefined : ''}
+                  className="stage-panel p-6 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8"
+                >
+                  <div className="lg:col-span-4">
+                    <p className="text-xs text-muted-foreground tracking-widest uppercase mb-3">{copy.layerLabel}</p>
+                    <p className="font-display text-5xl text-foreground">{stage.name}</p>
+                    <ul className="flex flex-wrap gap-1.5 mt-6" aria-label="Technologies">
+                      {stage.tech.map((tech) => (
+                        <li
+                          key={tech}
+                          className="px-2.5 py-0.5 text-[11px] tracking-wide text-muted-foreground bg-secondary border border-border rounded-full"
+                        >
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <ul className="lg:col-span-8 space-y-4 text-sm lg:text-base text-muted-foreground leading-relaxed">
+                    {stage.points.map((point) => (
+                      <li key={point} className="flex gap-4">
+                        <span aria-hidden="true" className={`mt-2.5 h-px w-4 shrink-0 ${toneBar[stage.tone]}`} />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
 
           <dl className="mt-12 grid grid-cols-1 md:grid-cols-3 border-t border-border">

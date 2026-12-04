@@ -813,6 +813,7 @@ export const portfolioData = {
         "PIPELINES"
       ],
       "selectHint": "select a layer",
+      "tablistLabel": "Medallion pipeline layers",
       "layerLabel": "Layer"
     },
     "projects": {
