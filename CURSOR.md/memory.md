@@ -38,7 +38,7 @@ Last updated: 2026-12-01
 
 - Content is `src/data/portfolioData.js` (`portfolioData`, `hasExperience`). Split files `profile.js`, `projects.js`, `pipelines.js`, `learning.js`, and `aiStats.js` are gone. `github.json` and `logos.js` remain.
 - Deploy is GitHub Actions only. `netlify.toml` and the `gh-pages` script/devDependency are gone. `deploy.yml` is unchanged.
-- PRs #3–#19 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro, deploy runs succeeded).
+- PRs #3–#20 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro; 2026-12-03: #20 chat widget, deploy incl. the “Build chat knowledge” step succeeded).
 - Elias author hero at the top (no sticky header), Building with AI section after it, cream-light editorial below, About without project plates, no AI Builder nav.
 - The remote `claude` and `claude-cloud-session` branches are gone (2026-11-18: only `main` on origin), so `claude/*` branch names work again.
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
