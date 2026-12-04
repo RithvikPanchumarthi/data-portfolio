@@ -38,7 +38,7 @@ Last updated: 2026-12-03
 
 - Content is `src/data/portfolioData.js` (`portfolioData`, `hasExperience`). Split files `profile.js`, `projects.js`, `pipelines.js`, `learning.js`, and `aiStats.js` are gone. `github.json` and `logos.js` remain.
 - Deploy is GitHub Actions only. `netlify.toml` and the `gh-pages` script/devDependency are gone. `deploy.yml` is unchanged.
-- PRs #3–#24 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro; 2026-12-03: #20 chat widget, deploy incl. the “Build chat knowledge” step succeeded; #22 Projects UI polish, deploy succeeded and the live bundle has the new labels; #24 Contact polish, deploy succeeded and the live bundle has the new form copy).
+- PRs #3–#26 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro; 2026-12-03: #20 chat widget, deploy incl. the “Build chat knowledge” step succeeded; #22 Projects UI polish, deploy succeeded and the live bundle has the new labels; #24 Contact polish, deploy succeeded and the live bundle has the new form copy; #26 Pipelines tabs, deploy succeeded and the live bundle has the new tablist label).
 - Elias author hero at the top (no sticky header), Building with AI section after it, cream-light editorial below, About without project plates, no AI Builder nav.
 - The remote `claude` and `claude-cloud-session` branches are gone (2026-11-18: only `main` on origin), so `claude/*` branch names work again.
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
@@ -50,7 +50,7 @@ Last updated: 2026-12-03
 - Owner asked to apply Modern Web Guidance to Pipelines. Guides: tabs, scoped-component-transitions, directional-navigation-transitions.
 - `PipelineArchitecture.jsx`: layer cards became `role="tab"` buttons in a `role="tablist"` (connectors are presentational), with one Tab stop, Arrow / Home / End keys and selection following focus. Each tab is named by its layer and described by its summary. Each layer has its own `role="tabpanel"`; the panels are stacked in one grid cell, so the box keeps the tallest panel's height. Inactive panels are `inert` and `visibility: hidden`. The noisy `aria-live` on the whole detail box was removed. The selected tab shows a charcoal frame plus a 3px pseudo-element bar (not colour alone). The panel fades and slides 12px in the direction of travel; reduced motion turns that off. No new dependency: `focusgroup` is Chrome 150+ only, and its polyfill would be a new package.
 - Data: `site.pipelines.tablistLabel`. The focus-ring rule in `index.css` now also covers `.pipelines-section` and tab panels.
-- Checked with playwright-core + Chrome at 1440, 390 and 1440 reduced motion: one tabbable tab, focus lands on the selected tab, Arrow / End / wrap-around select and focus the right layer, Tab moves on to the panel, clicking works, panel box height constant across layers, no horizontal scroll, no console errors. `npm run build` passes.
+- Checked with playwright-core + Chrome at 1440, 390 and 1440 reduced motion: one tabbable tab, focus lands on the selected tab, Arrow / End / wrap-around select and focus the right layer, Tab moves on to the panel, clicking works, panel box height constant across layers, no horizontal scroll, no console errors. `npm run build` passes. Merged as #26 (2026-12-03); the GitHub Pages deploy succeeded.
 
 ### 2026-12-03 — [Claude] Contact section polish (Modern Web Guidance)
 
