@@ -38,7 +38,7 @@ Last updated: 2026-12-03
 
 - Content is `src/data/portfolioData.js` (`portfolioData`, `hasExperience`). Split files `profile.js`, `projects.js`, `pipelines.js`, `learning.js`, and `aiStats.js` are gone. `github.json` and `logos.js` remain.
 - Deploy is GitHub Actions only. `netlify.toml` and the `gh-pages` script/devDependency are gone. `deploy.yml` is unchanged.
-- PRs #3–#20 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro; 2026-12-03: #20 chat widget, deploy incl. the “Build chat knowledge” step succeeded).
+- PRs #3–#22 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro; 2026-12-03: #20 chat widget, deploy incl. the “Build chat knowledge” step succeeded; #22 Projects UI polish, deploy succeeded and the live bundle has the new labels).
 - Elias author hero at the top (no sticky header), Building with AI section after it, cream-light editorial below, About without project plates, no AI Builder nav.
 - The remote `claude` and `claude-cloud-session` branches are gone (2026-11-18: only `main` on origin), so `claude/*` branch names work again.
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
@@ -50,7 +50,7 @@ Last updated: 2026-12-03
 - Owner installed the GoogleChrome `modern-web-guidance` Claude Code plugin and asked for Projects UI tweaks using it; chose a11y/focus, stable image layout, animated filters and a visual refresh. Guides used: group-element-transitions, dynamic-sort, card, natural-interactions, scrollability-affordance-hints.
 - `Projects.jsx`: pill filter chips with counts (horizontal scroll + edge fade on phones), `role="status"` result count, empty state, view-transition filter changes (element-scoped → document → plain; skipped for reduced motion), stretched title button as the single card/row target (duplicate row Details button removed; “Details →” is a visual hint), visually hidden “(opens in a new tab)” on external links, `width`/`height`/`decoding` on images and logos. `Reveal` gained a `still` prop so cards don't replay the scroll fade after a filter change.
 - Data: `imageSize` on the 6 image projects; `site.projects.resultsLabel`, `emptyLabel`, `newTabLabel`. No project facts changed.
-- Checked with playwright-core + Chrome at 1440, 390 and 1440 reduced motion: CLS 0 in `#projects`, no horizontal scroll, filter + status + `aria-pressed` work, all cards visible after re-filtering, card focus ring, card click opens the modal and Escape returns focus, no console errors or failed requests. `npm run build` passes. Branch `claude/projects-ui-polish`, not pushed.
+- Checked with playwright-core + Chrome at 1440, 390 and 1440 reduced motion: CLS 0 in `#projects`, no horizontal scroll, filter + status + `aria-pressed` work, all cards visible after re-filtering, card focus ring, card click opens the modal and Escape returns focus, no console errors or failed requests. `npm run build` passes. Merged as #22 (2026-12-03); the GitHub Pages deploy succeeded.
 
 ### 2026-12-01 — [Claude] “Ask about me” chat widget
 
