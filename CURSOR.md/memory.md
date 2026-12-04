@@ -38,7 +38,7 @@ Last updated: 2026-12-03
 
 - Content is `src/data/portfolioData.js` (`portfolioData`, `hasExperience`). Split files `profile.js`, `projects.js`, `pipelines.js`, `learning.js`, and `aiStats.js` are gone. `github.json` and `logos.js` remain.
 - Deploy is GitHub Actions only. `netlify.toml` and the `gh-pages` script/devDependency are gone. `deploy.yml` is unchanged.
-- PRs #3–#22 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro; 2026-12-03: #20 chat widget, deploy incl. the “Build chat knowledge” step succeeded; #22 Projects UI polish, deploy succeeded and the live bundle has the new labels).
+- PRs #3–#24 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro; 2026-12-03: #20 chat widget, deploy incl. the “Build chat knowledge” step succeeded; #22 Projects UI polish, deploy succeeded and the live bundle has the new labels; #24 Contact polish, deploy succeeded and the live bundle has the new form copy).
 - Elias author hero at the top (no sticky header), Building with AI section after it, cream-light editorial below, About without project plates, no AI Builder nav.
 - The remote `claude` and `claude-cloud-session` branches are gone (2026-11-18: only `main` on origin), so `claude/*` branch names work again.
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
@@ -50,7 +50,7 @@ Last updated: 2026-12-03
 - Owner asked to apply Modern Web Guidance to Contact. Guides: forms, validate-input-after-interaction, required-field-feedback, accessible-error-announcement, natural-interactions.
 - Form: `autocomplete` / `enterkeyhint` / no autocorrect on email, `maxlength`, 16px+ inputs with 48px targets, resizable message, `action` + `method="POST"` fallback, visual-only `*` plus “Fields marked * are required.”, inline errors after interaction (native bubble suppressed; focus goes to the first invalid field), result message in a `role="status"`, `_gotcha` honeypot, charcoal focus underline. Rows and links: accent hover rule, focus ring, “(opens in a new tab)” for screen readers.
 - Data: `site.contact.fields.*.error`, `requiredNote`, `newTabLabel`. Focus-ring rule in `index.css` now covers `.contact-section` too.
-- Checked with playwright-core + Chrome at 1440 and 390 (Formspree mocked, nothing sent): no errors before interaction, empty submit shows all four errors with `aria-invalid` and focuses Name without posting, bad email announced once on blur and cleared when fixed, success and 500 paths show the right status, honeypot posts empty, no horizontal scroll. `npm run build` passes.
+- Checked with playwright-core + Chrome at 1440 and 390 (Formspree mocked, nothing sent): no errors before interaction, empty submit shows all four errors with `aria-invalid` and focuses Name without posting, bad email announced once on blur and cleared when fixed, success and 500 paths show the right status, honeypot posts empty, no horizontal scroll. `npm run build` passes. Merged as #24 (2026-12-03); the GitHub Pages deploy succeeded. A real Formspree send was not tested (owner to send one).
 
 ### 2026-12-03 — [Claude] Projects section UI polish (Modern Web Guidance)
 
