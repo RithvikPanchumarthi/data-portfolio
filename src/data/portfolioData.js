@@ -907,21 +907,27 @@ export const portfolioData = {
       "fields": {
         "name": {
           "label": "Name *",
-          "placeholder": "Your full name"
+          "placeholder": "Your full name",
+          "error": "Enter your name."
         },
         "email": {
           "label": "Email *",
-          "placeholder": "your.email@example.com"
+          "placeholder": "your.email@example.com",
+          "error": "Enter an email address in the format you@example.com."
         },
         "subject": {
           "label": "Subject *",
-          "placeholder": "What's this about?"
+          "placeholder": "What's this about?",
+          "error": "Enter a subject."
         },
         "message": {
           "label": "Message *",
-          "placeholder": "Tell me about your project or opportunity..."
+          "placeholder": "Tell me about your project or opportunity...",
+          "error": "Enter a message."
         }
       },
+      "requiredNote": "Fields marked * are required.",
+      "newTabLabel": "(opens in a new tab)",
       "submitLabel": "Send Message",
       "sendingLabel": "Sending…",
       "successMessage": "Thank you! Your message has been sent successfully. I'll get back to you soon!",
