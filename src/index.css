@@ -26,6 +26,9 @@
     --input: 36 20% 80%;
     --ring: 45 72% 48%;
 
+    /* Form errors (Contact): ~6:1 on the cream page */
+    --destructive: 4 62% 40%;
+
     /* Medallion layer swatches (PipelineArchitecture) */
     --bronze: 26 52% 46%;
     --silver: 30 6% 62%;
@@ -169,7 +172,7 @@
  * ------------------------------------------------------------------------- */
 
 /* Keyboard focus: charcoal on cream (well over 3:1); hidden on mouse clicks. */
-.projects-section :where(a, button):focus-visible {
+:where(.projects-section, .contact-section) :where(a, button):focus-visible {
   outline: 2px solid hsl(var(--foreground));
   outline-offset: 3px;
   border-radius: 2px;
@@ -340,5 +343,115 @@
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Contact section (#contact). Patterns follow Modern Web Guidance:
+ * forms, validate-input-after-interaction, required-field-feedback,
+ * accessible-error-announcement, natural-interactions.
+ * ------------------------------------------------------------------------- */
+
+.contact-input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0;
+  font: inherit;
+  font-size: max(1rem, 1em); /* at least 16px, so iOS doesn't zoom on focus */
+  color: hsl(var(--foreground));
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid hsl(var(--input));
+  border-radius: 0;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.contact-input::placeholder {
+  color: hsl(var(--muted-foreground) / 0.6);
+}
+
+.contact-input:hover {
+  border-bottom-color: hsl(var(--muted-foreground));
+}
+
+/* Focus: a thicker charcoal underline (no layout shift, well over 3:1), not just a colour change. */
+.contact-input:focus {
+  outline: none;
+  border-bottom-color: hsl(var(--foreground));
+  box-shadow: 0 1px 0 0 hsl(var(--foreground));
+}
+
+/* Errors only after the user has finished with a field or tried to submit. */
+.field-error {
+  display: none;
+  color: hsl(var(--destructive));
+}
+
+.contact-input:is(:user-invalid, .user-invalid-fallback) {
+  border-bottom-color: hsl(var(--destructive));
+  box-shadow: 0 1px 0 0 hsl(var(--destructive));
+}
+
+.contact-input:is(:user-invalid, .user-invalid-fallback) ~ .field-error {
+  display: block;
+}
+
+.contact-field:has(.contact-input:user-invalid) label {
+  color: hsl(var(--destructive));
+}
+
+.field-error-box {
+  color: hsl(var(--destructive));
+  border-color: hsl(var(--destructive));
+}
+
+.contact-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.contact-submit {
+  min-height: 48px;
+  transition: color 150ms ease-out, scale 150ms ease-out;
+}
+
+.contact-submit:active:not(:disabled) {
+  scale: 0.97;
+}
+
+.contact-row {
+  transition: background-color 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+a.contact-row:is(:hover, :focus-visible) {
+  background-color: hsl(var(--secondary));
+  box-shadow: inset 2px 0 0 hsl(var(--accent));
+}
+
+a.contact-row:is(:hover, :focus-visible) .contact-row-value {
+  color: hsl(var(--foreground));
+}
+
+.contact-row-arrow {
+  transition: translate 200ms ease-out;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a.contact-row:hover .contact-row-arrow {
+    translate: 2px -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-input,
+  .contact-submit,
+  .contact-row,
+  .contact-row-arrow {
+    transition: none;
   }
 }
