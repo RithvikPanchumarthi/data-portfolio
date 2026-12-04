@@ -234,6 +234,10 @@ export const portfolioData = {
       ],
       "github": "https://github.com/RithvikPanchumarthi/WorkwithSQL/blob/main/SQL.ipynb",
       "image": "/data-portfolio/Data-Exploration.jpg",
+      "imageSize": {
+        "width": 556,
+        "height": 419
+      },
       "featured": true
     },
     {
@@ -249,6 +253,10 @@ export const portfolioData = {
       ],
       "github": "https://github.com/RithvikPanchumarthi/WorkwithSQL/blob/main/SQL2.ipynb",
       "image": "/data-portfolio/Data_Cleaning.png",
+      "imageSize": {
+        "width": 838,
+        "height": 456
+      },
       "featured": true
     },
     {
@@ -266,6 +274,10 @@ export const portfolioData = {
       ],
       "github": "https://github.com/RithvikPanchumarthi/python",
       "image": "/data-portfolio/Python.png",
+      "imageSize": {
+        "width": 1031,
+        "height": 496
+      },
       "featured": true
     },
     {
@@ -283,6 +295,10 @@ export const portfolioData = {
       "github": "https://public.tableau.com/app/profile/rithvik.sai.panchumarthi",
       "demo": "https://public.tableau.com/app/profile/rithvik.sai.panchumarthi",
       "image": "/data-portfolio/TABLEAU.jpg",
+      "imageSize": {
+        "width": 2695,
+        "height": 1414
+      },
       "featured": false
     },
     {
@@ -300,6 +316,10 @@ export const portfolioData = {
       ],
       "github": "https://github.com/RithvikPanchumarthi/Visualization_with_PowerBI",
       "image": "/data-portfolio/Power_BI.jpg",
+      "imageSize": {
+        "width": 474,
+        "height": 266
+      },
       "featured": false
     },
     {
@@ -386,6 +406,10 @@ export const portfolioData = {
       ],
       "github": "https://github.com/RithvikPanchumarthi/WorkwithExcel",
       "image": "/data-portfolio/Excel.png",
+      "imageSize": {
+        "width": 618,
+        "height": 348
+      },
       "featured": false
     }
   ],
@@ -801,6 +825,9 @@ export const portfolioData = {
       "liveDemoLabel": "Live Demo",
       "morePrompt": "Interested in seeing more of my work or discussing a collaboration?",
       "githubCta": "View All on GitHub",
+      "resultsLabel": "Showing {count} of {total} projects",
+      "emptyLabel": "No projects match this filter yet.",
+      "newTabLabel": "(opens in a new tab)",
       "filters": [
         {
           "key": "all",

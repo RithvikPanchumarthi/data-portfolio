@@ -1,4 +1,5 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { portfolioData } from '../data/portfolioData.js';
 import { logos } from '../data/logos.js';
 import DetailModal from './DetailModal';
@@ -24,6 +25,7 @@ const ProjectImage = ({ project }) => {
 
   if ((!project.image || failed) && projectLogos.length > 0) {
     const single = projectLogos.length === 1;
+    const logoSize = single ? 96 : 48;
     return (
       <div
         role="img"
@@ -41,6 +43,9 @@ const ProjectImage = ({ project }) => {
               <img
                 src={src}
                 alt=""
+                width={logoSize}
+                height={logoSize}
+                decoding="async"
                 className={single ? 'h-16 w-16 md:h-24 md:w-24' : 'h-8 w-8 md:h-12 md:w-12'}
               />
             </span>
@@ -67,7 +72,10 @@ const ProjectImage = ({ project }) => {
       <img
         src={project.image}
         alt={project.title}
+        width={project.imageSize?.width}
+        height={project.imageSize?.height}
         loading="lazy"
+        decoding="async"
         onError={() => setFailed(true)}
         className="w-full h-auto img-editorial"
       />
@@ -102,9 +110,43 @@ const filters = copy.filters.map((filter) => {
   return { ...filter, match: () => true };
 });
 
+const filterCounts = Object.fromEntries(
+  filters.map((option) => [option.key, projects.filter(option.match).length])
+);
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+/** Runs a state update inside a view transition: scoped to the section where supported, then document-level, then plain. */
+const withViewTransition = (scope, update) => {
+  if (prefersReducedMotion()) {
+    update();
+    return;
+  }
+  const run = () => flushSync(update);
+  if (scope?.startViewTransition) {
+    scope.startViewTransition(run);
+  } else if (document.startViewTransition) {
+    document.startViewTransition(run);
+  } else {
+    update();
+  }
+};
+
+const ExternalLink = ({ href, children, className = '' }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+    {children}
+    <span aria-hidden="true"> ↗</span>
+    <span className="sr-only"> {copy.newTabLabel}</span>
+  </a>
+);
+
 const Projects = () => {
   const [filter, setFilter] = useState('all');
+  // After the first filter change, cards enter through the view transition instead of the scroll reveal.
+  const [filtered, setFiltered] = useState(false);
   const [selected, setSelected] = useState(null);
+  const sectionRef = useRef(null);
   const closeModal = useCallback(() => setSelected(null), []);
 
   const activeFilter = filters.find((option) => option.key === filter) ?? filters[0];
@@ -113,8 +155,20 @@ const Projects = () => {
   const featured = filteredProjects.filter((project) => project.featured);
   const rest = filteredProjects.filter((project) => !project.featured);
 
+  const changeFilter = (key) => {
+    if (key === filter) return;
+    withViewTransition(sectionRef.current, () => {
+      setFilter(key);
+      setFiltered(true);
+    });
+  };
+
+  const status = copy.resultsLabel
+    .replace('{count}', filteredProjects.length)
+    .replace('{total}', projects.length);
+
   return (
-    <section id="projects" className="section-padding">
+    <section id="projects" ref={sectionRef} className="projects-section section-padding">
       <div className="container-max">
         <SectionHeader
           label={copy.label}
@@ -122,79 +176,90 @@ const Projects = () => {
           subtitle={copy.subtitle}
         />
 
-        <div className="flex flex-wrap gap-6 mb-16 lg:mb-24" role="group" aria-label="Filter projects">
-          {filters.map((option) => (
-            <button
-              key={option.key}
-              type="button"
-              onClick={() => setFilter(option.key)}
-              aria-pressed={filter === option.key}
-              className={`text-sm tracking-widest uppercase transition-colors ${
-                filter === option.key
-                  ? 'text-foreground underline decoration-accent underline-offset-8'
-                  : 'text-muted-foreground hover:text-accent'
-              }`}
-            >
-              {option.label}
-            </button>
-          ))}
+        <div
+          className="filter-scroller flex gap-3 mb-12 lg:mb-20 -mx-2 px-2 py-2 overflow-x-auto md:flex-wrap md:overflow-visible"
+          role="group"
+          aria-label="Filter projects"
+        >
+          {filters.map((option) => {
+            const active = filter === option.key;
+            return (
+              <button
+                key={option.key}
+                type="button"
+                onClick={() => changeFilter(option.key)}
+                aria-pressed={active}
+                className={`filter-chip shrink-0 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs tracking-widest uppercase whitespace-nowrap ${
+                  active
+                    ? 'border-accent/70 bg-accent/15 text-foreground'
+                    : 'border-border text-muted-foreground hover:text-foreground hover:border-muted'
+                }`}
+              >
+                {option.label}
+                <span className={`tabular-nums ${active ? 'text-foreground/70' : 'text-muted-foreground/70'}`}>
+                  {filterCounts[option.key]}
+                </span>
+              </button>
+            );
+          })}
         </div>
+        <p role="status" className="sr-only">{status}</p>
+
+        {filteredProjects.length === 0 && (
+          <p className="project-card text-muted-foreground" style={{ viewTransitionName: 'projects-empty' }}>
+            {copy.emptyLabel}
+          </p>
+        )}
 
         <div className="space-y-24 lg:space-y-32">
           {featured.map((project, index) => (
             <Reveal
               as="article"
               key={project.id}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24"
+              still={filtered}
+              style={{ viewTransitionName: `project-${project.id}` }}
+              className="project-card grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24"
             >
               <div className={index % 2 === 1 ? 'lg:order-2' : ''}>
                 <ProjectImage project={project} />
               </div>
               <div className={`flex flex-col justify-center ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
-                {project.featured && (
-                  <p className="text-xs text-muted-foreground tracking-widest uppercase mb-4">{copy.featuredLabel}</p>
-                )}
-                <h3 className="text-2xl md:text-3xl font-light text-foreground mb-4">{project.title}</h3>
-                <p className="text-muted-foreground leading-relaxed text-sm lg:text-base mb-6">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-2 mb-8">
-                  {project.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-3 py-1 text-xs text-muted-foreground border border-border rounded-full"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex flex-wrap gap-6 text-sm tracking-widest uppercase">
+                <p className="text-xs text-muted-foreground tracking-widest uppercase mb-3">{copy.featuredLabel}</p>
+                <h3 className="text-2xl md:text-3xl font-light text-foreground mb-4">
                   <button
                     type="button"
                     onClick={() => setSelected(toModalItem(project))}
-                    className="text-muted-foreground hover:text-accent transition-colors underline underline-offset-4"
+                    className="card-link text-left"
                   >
-                    {copy.detailsLabel}
+                    <span className="card-title">{project.title}</span>
                   </button>
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-accent transition-colors"
+                </h3>
+                <p className="text-muted-foreground leading-relaxed text-sm lg:text-base mb-5">
+                  {project.description}
+                </p>
+                <ul className="flex flex-wrap gap-1.5 mb-7" aria-label="Technologies">
+                  {project.technologies.map((tech) => (
+                    <li
+                      key={tech}
+                      className="px-2.5 py-0.5 text-[11px] tracking-wide text-muted-foreground bg-secondary border border-border rounded-full"
                     >
-                      {copy.viewCodeLabel} ↗
-                    </a>
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex flex-wrap items-center gap-6 text-sm tracking-widest uppercase">
+                  <span aria-hidden="true" className="card-hint text-foreground underline decoration-accent underline-offset-4">
+                    {copy.detailsLabel} <span className="card-arrow inline-block">→</span>
+                  </span>
+                  {project.github && (
+                    <ExternalLink href={project.github} className="text-muted-foreground hover:text-accent transition-colors">
+                      {copy.viewCodeLabel}
+                    </ExternalLink>
                   )}
                   {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-accent transition-colors"
-                    >
-                      {copy.liveDemoLabel} ↗
-                    </a>
+                    <ExternalLink href={project.demo} className="text-muted-foreground hover:text-accent transition-colors">
+                      {copy.liveDemoLabel}
+                    </ExternalLink>
                   )}
                 </div>
               </div>
@@ -203,40 +268,41 @@ const Projects = () => {
         </div>
 
         {rest.length > 0 && (
-          <div className="mt-24 lg:mt-32 space-y-0">
+          <div className={featured.length > 0 ? 'mt-24 lg:mt-32' : ''}>
             {rest.map((project, index) => (
               <Reveal
+                as="article"
                 key={project.id}
+                still={filtered}
                 delay={index * 0.06}
-                className="border-t border-border py-6 md:py-8 group hover:bg-secondary transition-colors px-4 -mx-4"
+                style={{ viewTransitionName: `project-${project.id}` }}
+                className="project-card project-row border-t border-border py-6 md:py-8 px-4 -mx-4"
               >
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                  <button
-                    type="button"
-                    onClick={() => setSelected(toModalItem(project))}
-                    className="text-left"
-                  >
-                    <h3 className="text-lg md:text-xl lg:text-2xl text-foreground font-light group-hover:text-accent transition-colors">
-                      {project.title}
+                  <div>
+                    <h3 className="text-lg md:text-xl lg:text-2xl text-foreground font-light">
+                      <button
+                        type="button"
+                        onClick={() => setSelected(toModalItem(project))}
+                        className="card-link text-left"
+                      >
+                        <span className="card-title">{project.title}</span>
+                      </button>
                     </h3>
                     <p className="text-sm text-muted-foreground mt-1 md:mt-2 line-clamp-2">
                       {project.description}
                     </p>
-                  </button>
+                  </div>
                   <div className="flex items-center gap-6 shrink-0 text-sm text-muted-foreground">
-                    <button
-                      type="button"
-                      onClick={() => setSelected(toModalItem(project))}
-                      className="hover:text-accent transition-colors tracking-widest uppercase"
-                    >
-                      {copy.detailsLabel}
-                    </button>
+                    <span aria-hidden="true" className="card-hint tracking-widest uppercase">
+                      {copy.detailsLabel} <span className="card-arrow inline-block">→</span>
+                    </span>
                     {project.github && (
                       <a
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`${project.title} on GitHub`}
+                        aria-label={`${project.title} on GitHub ${copy.newTabLabel}`}
                         className="hover:text-accent transition-colors"
                       >
                         ↗
@@ -246,22 +312,20 @@ const Projects = () => {
                 </div>
               </Reveal>
             ))}
-            <div className="border-t border-border" />
+            <div className="border-t border-border" style={{ viewTransitionName: 'projects-rule' }} />
           </div>
         )}
 
-        <div className="mt-16 lg:mt-24">
+        <div className="mt-16 lg:mt-24" style={{ viewTransitionName: 'projects-more' }}>
           <p className="text-muted-foreground mb-6">
             {copy.morePrompt}
           </p>
-          <a
+          <ExternalLink
             href={site.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
             className="text-sm tracking-widest uppercase text-foreground hover:text-accent transition-colors underline underline-offset-4"
           >
-            {copy.githubCta} ↗
-          </a>
+            {copy.githubCta}
+          </ExternalLink>
         </div>
       </div>
 

@@ -1,12 +1,15 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
-/** Fades its children in when they scroll into view (skipped for reduced motion). */
-const Reveal = ({ as = 'div', className = '', children, delay = 0, ...rest }) => {
+/**
+ * Fades its children in when they scroll into view (skipped for reduced motion).
+ * `still` renders a plain element, e.g. when another animation (a view transition) already handles entry.
+ */
+const Reveal = ({ as = 'div', className = '', children, delay = 0, still = false, ...rest }) => {
   const reduceMotion = useReducedMotion();
   const MotionTag = motion[as] ?? motion.div;
 
-  if (reduceMotion) {
+  if (reduceMotion || still) {
     const Tag = as;
     return (
       <Tag className={className} {...rest}>
