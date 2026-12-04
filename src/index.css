@@ -161,3 +161,184 @@
     @apply max-w-7xl mx-auto;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Projects section (#projects). Patterns follow Modern Web Guidance:
+ * focus rings (natural-interactions), stretched-link cards (card),
+ * filter view transitions (group-element-transitions, dynamic-sort).
+ * ------------------------------------------------------------------------- */
+
+/* Keyboard focus: charcoal on cream (well over 3:1); hidden on mouse clicks. */
+.projects-section :where(a, button):focus-visible {
+  outline: 2px solid hsl(var(--foreground));
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.filter-chip {
+  transition: color 150ms ease-out, border-color 150ms ease-out, background-color 150ms ease-out, scale 150ms ease-out;
+}
+
+.filter-chip:focus-visible {
+  border-radius: 9999px;
+}
+
+.filter-chip:active {
+  scale: 0.97;
+}
+
+.filter-scroller {
+  /* Keep the scrollbar: the edge fade below is only a supplementary hint. */
+  scrollbar-width: thin;
+  scroll-padding-inline: 2.5rem;
+}
+
+/* Fade the chip row's edges on phones only while there is more to scroll (scroll-driven; no fade where unsupported). */
+@property --chip-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --chip-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@media (max-width: 767px) {
+  @supports (animation-timeline: scroll()) {
+    .filter-scroller {
+      --chip-fade: 2.5rem;
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to right, black, transparent) 0 0 / var(--chip-fade-start) 100% no-repeat no-clip,
+        linear-gradient(to right, transparent, black) 100% 0 / var(--chip-fade-end) 100% no-repeat no-clip;
+      animation: chip-fade-start linear both, chip-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: 0 var(--chip-fade), calc(100% - var(--chip-fade)) 100%;
+    }
+  }
+}
+
+@keyframes chip-fade-start {
+  to { --chip-fade-start: var(--chip-fade); }
+}
+
+@keyframes chip-fade-end {
+  from { --chip-fade-end: var(--chip-fade); }
+}
+
+/* Cards: the title button is the one click target, stretched over the card. */
+.project-card {
+  position: relative;
+  view-transition-class: project-card;
+}
+
+.project-card .card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.project-card :where(a, button):not(.card-link) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Draw the focus ring on the card, not the stretched button. */
+.project-card .card-link:focus-visible {
+  outline: none;
+}
+
+.project-card:has(.card-link:focus-visible) {
+  outline: 2px solid hsl(var(--foreground));
+  outline-offset: 8px;
+}
+
+.project-card .card-title {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 200ms ease-out;
+}
+
+.project-card:is(:has(.card-link:hover), :has(.card-link:focus-visible)) .card-title {
+  text-decoration-color: hsl(var(--accent));
+}
+
+.project-card:is(:has(.card-link:hover), :has(.card-link:focus-visible)) .img-editorial {
+  filter: grayscale(20%) brightness(1);
+}
+
+.project-card .img-plate {
+  transition: translate 300ms ease-out, box-shadow 300ms ease-out;
+}
+
+.project-card .card-arrow {
+  transition: translate 200ms ease-out;
+}
+
+.project-row {
+  transition: background-color 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.project-row:is(:has(.card-link:hover), :has(.card-link:focus-visible)) {
+  background-color: hsl(var(--secondary));
+  box-shadow: inset 2px 0 0 hsl(var(--accent));
+}
+
+.project-row:is(:has(.card-link:hover), :has(.card-link:focus-visible)) .card-hint {
+  color: hsl(var(--foreground));
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card:has(.card-link:hover) .img-plate {
+    translate: 0 -4px;
+    box-shadow: 0 12px 28px -18px hsl(var(--foreground) / 0.45);
+  }
+
+  .project-card:has(.card-link:hover) .card-arrow {
+    translate: 4px 0;
+  }
+}
+
+/* Filter changes: cards glide to new positions, enter and leave with a short fade.
+ * Only named elements animate; the page itself has no root transition and stays interactive. */
+:root {
+  view-transition-name: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(.project-card) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+::view-transition-new(.project-card):only-child {
+  animation: project-in 0.35s ease-out both;
+}
+
+::view-transition-old(.project-card):only-child {
+  animation: project-out 0.2s ease-in both;
+}
+
+@keyframes project-in {
+  from { opacity: 0; translate: 0 16px; }
+}
+
+@keyframes project-out {
+  to { opacity: 0; translate: 0 -8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
