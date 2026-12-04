@@ -38,6 +38,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # Chat widget answers: rebuilt from portfolioData + the fresh github.json (python3 ships on ubuntu-latest).
+      - name: Build chat knowledge
+        run: npm run build:knowledge
+
       - name: Build
         run: npm run build
         

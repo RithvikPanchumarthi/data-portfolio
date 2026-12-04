@@ -1,0 +1,233 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowUp, MessageCircle, X } from 'lucide-react';
+import { BorderBeam } from './ui/border-beam';
+import { askRithvik, chatGreeting, chatSuggestions } from '../utils/askRithvik';
+
+// "Ask about Rithvik": a glowing bubble in the bottom-right corner that opens a small dark chat panel.
+// Answers come from askRithvik (local knowledge file today, an API later). Styling follows the
+// border-beam demo: #1d1d1d glass panel, inset hairlines, colorful traveling beam.
+
+const PANEL = {
+  width: 348,
+  maxWidth: 'calc(100vw - 32px)',
+  borderRadius: 20,
+  background: '#1d1d1d',
+  boxShadow: 'inset 0 0 0 1px rgba(44,47,54,0.52), inset 0 0 50px 0 rgba(255,255,255,0.02), 0 24px 60px -20px rgba(0,0,0,0.55)',
+  overflow: 'hidden',
+  position: 'relative',
+  fontFamily: 'system-ui, -apple-system, sans-serif',
+};
+
+const CHIP = {
+  borderRadius: 36,
+  background: 'rgba(255,255,255,0.04)',
+  boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.02), inset 0 1px 0 0 rgba(255,255,255,0.04)',
+};
+
+const isInternal = (href) => href.startsWith('#');
+
+const ChatWidget = () => {
+  const reduceMotion = useReducedMotion();
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState('');
+  const [thinking, setThinking] = useState(false);
+  const [messages, setMessages] = useState([{ from: 'bot', text: chatGreeting, links: [] }]);
+
+  const bubbleRef = useRef(null);
+  const inputRef = useRef(null);
+  const listRef = useRef(null);
+
+  const close = () => {
+    setOpen(false);
+    window.requestAnimationFrame(() => bubbleRef.current?.focus());
+  };
+
+  useEffect(() => {
+    if (open) inputRef.current?.focus();
+  }, [open]);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (list) list.scrollTop = list.scrollHeight;
+  }, [messages, thinking]);
+
+  const send = async (text) => {
+    const question = text.trim();
+    if (!question || thinking) return;
+    setDraft('');
+    setMessages((previous) => [...previous, { from: 'user', text: question, links: [] }]);
+    setThinking(true);
+    const answer = await askRithvik(question);
+    // A short beat so the reply reads as a reply, not a flash.
+    if (!reduceMotion) await new Promise((resolve) => window.setTimeout(resolve, 350));
+    setMessages((previous) => [...previous, { from: 'bot', text: answer.text, links: answer.links || [] }]);
+    setThinking(false);
+  };
+
+  const onKeyDown = (event) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      send(draft);
+    }
+  };
+
+  const showSuggestions = messages.length === 1;
+
+  return (
+    <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3 md:bottom-6 md:right-6">
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            key="panel"
+            initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            style={{ transformOrigin: 'bottom right' }}
+          >
+            <BorderBeam size="md" colorVariant="colorful">
+              <div
+                role="dialog"
+                aria-label="Ask about Rithvik"
+                style={PANEL}
+                onKeyDown={(event) => event.key === 'Escape' && close()}
+              >
+                <div className="flex items-center justify-between px-4 pb-2 pt-3">
+                  <div>
+                    <p className="text-[13px] font-medium leading-4 text-[#e6e7ea]">Ask about Rithvik</p>
+                    <p className="text-[11px] leading-4 text-[#6b6e75]">Answers come from this site's content</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={close}
+                    aria-label="Close chat"
+                    className="flex h-7 w-7 items-center justify-center text-[#8b9099] transition-colors hover:text-[#e6e7ea]"
+                    style={CHIP}
+                  >
+                    <X size={14} aria-hidden="true" />
+                  </button>
+                </div>
+
+                <div
+                  ref={listRef}
+                  aria-live="polite"
+                  className="flex flex-col gap-2 overflow-y-auto px-3 pb-2"
+                  style={{ maxHeight: 'min(52svh, 380px)' }}
+                >
+                  {messages.map((message, index) => (
+                    <div
+                      key={index}
+                      className={`max-w-[88%] px-3 py-2 text-[13px] leading-[18px] ${
+                        message.from === 'user' ? 'self-end text-[#1d1d1d]' : 'self-start text-[#caccd2]'
+                      }`}
+                      style={
+                        message.from === 'user'
+                          ? { borderRadius: 14, background: '#e6e7ea' }
+                          : { borderRadius: 14, ...CHIP }
+                      }
+                    >
+                      <p className="whitespace-pre-line">{message.text}</p>
+                      {message.links.length > 0 && (
+                        <div className="mt-2 flex flex-wrap gap-1.5">
+                          {message.links.map((item) => (
+                            <a
+                              key={item.href}
+                              href={item.href}
+                              onClick={isInternal(item.href) ? close : undefined}
+                              {...(isInternal(item.href) || item.href.startsWith('mailto:')
+                                ? {}
+                                : { target: '_blank', rel: 'noreferrer' })}
+                              className="inline-flex h-6 items-center px-2.5 text-[12px] text-[#e6e7ea] underline-offset-2 hover:underline"
+                              style={CHIP}
+                            >
+                              {item.label}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                  {thinking && (
+                    <div className="self-start px-3 py-2 text-[13px] text-[#6b6e75]" style={{ borderRadius: 14, ...CHIP }}>
+                      Thinking…
+                    </div>
+                  )}
+                  {showSuggestions && (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {chatSuggestions.map((suggestion) => (
+                        <button
+                          key={suggestion}
+                          type="button"
+                          onClick={() => send(suggestion)}
+                          className="h-6 px-2.5 text-[12px] leading-[14px] text-[#caccd2] transition-colors hover:text-white"
+                          style={CHIP}
+                        >
+                          {suggestion}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <form
+                  className="m-2 mt-1 flex items-end gap-2 p-1.5 pl-3"
+                  style={{ borderRadius: 14, background: 'rgba(255,255,255,0.03)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.05)' }}
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    send(draft);
+                  }}
+                >
+                  <label htmlFor="ask-rithvik-input" className="sr-only">
+                    Your question
+                  </label>
+                  <textarea
+                    id="ask-rithvik-input"
+                    ref={inputRef}
+                    rows={1}
+                    value={draft}
+                    onChange={(event) => setDraft(event.target.value)}
+                    onKeyDown={onKeyDown}
+                    placeholder="Ask anything about Rithvik..."
+                    className="max-h-24 min-h-[28px] flex-1 resize-none bg-transparent py-1.5 text-[13px] leading-4 text-[#e6e7ea] placeholder:text-[#4e4e4e] focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Send"
+                    disabled={!draft.trim() || thinking}
+                    className="flex h-7 w-7 shrink-0 items-center justify-center text-[#8b8b8b] transition-colors enabled:hover:text-white disabled:opacity-50"
+                    style={CHIP}
+                  >
+                    <ArrowUp size={16} aria-hidden="true" />
+                  </button>
+                </form>
+              </div>
+            </BorderBeam>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <BorderBeam size="sm" colorVariant="colorful">
+        <button
+          ref={bubbleRef}
+          type="button"
+          onClick={() => (open ? close() : setOpen(true))}
+          aria-label={open ? 'Close chat' : 'Ask about Rithvik'}
+          aria-expanded={open}
+          className="flex h-[52px] items-center gap-2 px-4 text-[13px] font-medium text-[#e6e7ea]"
+          style={{
+            borderRadius: 26,
+            background: '#1d1d1d',
+            boxShadow: 'inset 0 0 0 1px rgba(44,47,54,0.52), 0 12px 32px -12px rgba(0,0,0,0.5)',
+            fontFamily: 'system-ui, -apple-system, sans-serif',
+          }}
+        >
+          {open ? <X size={18} aria-hidden="true" /> : <MessageCircle size={18} aria-hidden="true" />}
+          <span className="hidden sm:inline">{open ? 'Close' : 'Ask about me'}</span>
+        </button>
+      </BorderBeam>
+    </div>
+  );
+};
+
+export default ChatWidget;

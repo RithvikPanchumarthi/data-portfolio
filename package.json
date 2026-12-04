@@ -7,9 +7,11 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "sync:github": "node scripts/sync-github.mjs"
+    "sync:github": "node scripts/sync-github.mjs",
+    "build:knowledge": "python3 scripts/build_knowledge.py"
   },
   "dependencies": {
+    "border-beam": "^1.4.1",
     "framer-motion": "^11.18.2",
     "lucide-react": "^0.263.1",
     "react": "^18.2.0",

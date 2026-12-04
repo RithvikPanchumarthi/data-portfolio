@@ -1,0 +1,716 @@
+{
+  "generatedAt": "2026-12-02T04:49:59Z",
+  "greeting": "Hi! Ask me about Rithvik: his current role, projects, skills, certifications or how to reach him.",
+  "suggestions": [
+    "Current role",
+    "Projects",
+    "Skills",
+    "Certifications",
+    "Contact"
+  ],
+  "fallback": {
+    "answer": "I don't have that one yet. Try asking about his role, projects, skills or certifications, or reach Rithvik directly.",
+    "links": [
+      {
+        "label": "Contact form",
+        "href": "#contact"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/rithvikpanchumarthi/"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "intro",
+      "topic": "Who is Rithvik",
+      "keywords": [
+        "who",
+        "introduce",
+        "introduction",
+        "summary",
+        "overview",
+        "background",
+        "yourself",
+        "bio"
+      ],
+      "answer": "Rithvik Panchumarthi is a Senior Data Engineer based in Minneapolis, MN, USA (Open to Relocation). Data & Analytics Engineering: End-to-end data solutions from pipeline engineering to analytical insights. Cloud Architecture Expertise: Azure certified with hands-on experience in Snowflake, GCP, and multi-cloud solutions. Core stack: SQL, Azure, Databricks, Snowflake, Python, GCP, BI.",
+      "links": [
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/rithvikpanchumarthi/"
+        }
+      ]
+    },
+    {
+      "id": "current-role",
+      "topic": "Current role",
+      "keywords": [
+        "current",
+        "currently",
+        "now",
+        "today",
+        "job",
+        "work",
+        "works",
+        "working",
+        "role",
+        "company",
+        "employer",
+        "position",
+        "curi",
+        "senior",
+        "data",
+        "engineer"
+      ],
+      "answer": "Rithvik is a Senior Data Engineer at Curi (since Oct 2025). Built an analytical platform on Databricks/AWS for Investment Management, Medical and Insurance datasets, using Apache Spark and Airflow to improve scalability and security. Engineered 10+ SQL conversion notebooks with DDL and INSERT pipelines that populate silver-layer Delta tables (entity, address, phone, claim, policy, risk, coverage) in a Databricks medallion architecture.",
+      "links": [
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/rithvikpanchumarthi/"
+        }
+      ]
+    },
+    {
+      "id": "experience-0",
+      "topic": "Senior Data Engineer at Curi",
+      "keywords": [
+        "experience",
+        "curi",
+        "senior",
+        "data",
+        "engineer",
+        "greater",
+        "minneapolis",
+        "st",
+        "paul",
+        "area"
+      ],
+      "answer": "Senior Data Engineer at Curi (Oct 2025 – present, Greater Minneapolis-St. Paul Area). Built an analytical platform on Databricks/AWS for Investment Management, Medical and Insurance datasets, using Apache Spark and Airflow to improve scalability and security. Engineered 10+ SQL conversion notebooks with DDL and INSERT pipelines that populate silver-layer Delta tables (entity, address, phone, claim, policy, risk, coverage) in a Databricks medallion architecture. Added primary-key uniqueness, NOT NULL, foreign-key orphan and row-count reconciliation checks to keep migrations reliable into gold-layer pipelines. Optimized high-volume insurance transformations with anti-joins and ROW_NUMBER() partitioning to prevent fan-out and duplicates. Maintained CI/CD with Git and GitHub for schema migrations, and led requirements and pull-request reviews in Agile sprints.",
+      "links": []
+    },
+    {
+      "id": "experience-1",
+      "topic": "Data Consultant at On-Demand Group",
+      "keywords": [
+        "experience",
+        "demand",
+        "group",
+        "data",
+        "consultant"
+      ],
+      "answer": "Data Consultant at On-Demand Group (Oct 2025 – Jun 2026). Represented On-Demand Group as a data consultant on modern data platforms for Curi. Developed SQL and Databricks expertise and implemented CI/CD deployments to streamline project workflows.",
+      "links": []
+    },
+    {
+      "id": "experience-2",
+      "topic": "Software Engineer at Cloud IT Tec Inc",
+      "keywords": [
+        "experience",
+        "cloud",
+        "it",
+        "tec",
+        "inc",
+        "software",
+        "engineer"
+      ],
+      "answer": "Software Engineer at Cloud IT Tec Inc (Sep 2025 – Oct 2025).",
+      "links": []
+    },
+    {
+      "id": "experience-3",
+      "topic": "Data Engineer at Midtown Consulting Group",
+      "keywords": [
+        "experience",
+        "midtown",
+        "consulting",
+        "group",
+        "data",
+        "engineer"
+      ],
+      "answer": "Data Engineer at Midtown Consulting Group (Jan 2025 – Jun 2025). Designed end-to-end Azure pipelines: Data Factory for ingestion, Synapse Analytics for large-scale processing, and Data Lake Storage for storage. Used Databricks on Azure for advanced transformation and ML workloads, and automated orchestration with ADF pipelines and Logic Apps. Ran CI/CD through Azure DevOps and supported reporting with SQL managed instances and Synapse serverless SQL pools.",
+      "links": []
+    },
+    {
+      "id": "experience-4",
+      "topic": "Data Analyst at Midtown Consulting Group",
+      "keywords": [
+        "experience",
+        "midtown",
+        "consulting",
+        "group",
+        "data",
+        "analyst",
+        "orlando",
+        "florida",
+        "united",
+        "states"
+      ],
+      "answer": "Data Analyst at Midtown Consulting Group (Nov 2023 – Dec 2024, Orlando, Florida, United States). Built Power BI dashboards and Azure Analysis Services models for leadership KPI tracking. Added data validation rules and Azure Purview governance, reducing data discrepancies by 15%. Automated SQL and Power BI reporting, speeding student feedback turnaround by 40%.",
+      "links": []
+    },
+    {
+      "id": "experience-5",
+      "topic": "Graduate Research Assistant at St. Cloud State University",
+      "keywords": [
+        "experience",
+        "st",
+        "cloud",
+        "state",
+        "university",
+        "graduate",
+        "research",
+        "assistant",
+        "minnesota",
+        "united",
+        "states"
+      ],
+      "answer": "Graduate Research Assistant at St. Cloud State University (Jan 2022 – Dec 2022, St Cloud, Minnesota, United States). Automated course evaluation reporting with SQL and Python, cutting report generation time by 60%. Built Tableau dashboards that helped faculty improve student engagement by 15%.",
+      "links": []
+    },
+    {
+      "id": "experience-6",
+      "topic": "Data Analyst at Aarleo technologies",
+      "keywords": [
+        "experience",
+        "aarleo",
+        "technologies",
+        "data",
+        "analyst"
+      ],
+      "answer": "Data Analyst at Aarleo technologies (Mar 2019 – Jul 2021). Engineered AWS ETL workflows with Glue, S3 and Redshift, with Snowflake as the primary data warehouse. Orchestrated pipelines with Apache Airflow on AWS, plus Lambda and Step Functions for serverless ingestion and validation. Tuned Snowflake and Redshift schemas and queries for 30% faster response times. Built Power BI and Tableau dashboards on Snowflake data, increasing marketing campaign responsiveness by 70%.",
+      "links": []
+    },
+    {
+      "id": "experience",
+      "topic": "Work history",
+      "keywords": [
+        "experience",
+        "history",
+        "career",
+        "previous",
+        "past",
+        "roles",
+        "jobs",
+        "worked",
+        "years",
+        "resume",
+        "cv"
+      ],
+      "answer": "Work history, newest first: Senior Data Engineer, Curi (Oct 2025 – present); Data Consultant, On-Demand Group (Oct 2025 – Jun 2026); Software Engineer, Cloud IT Tec Inc (Sep 2025 – Oct 2025); Data Engineer, Midtown Consulting Group (Jan 2025 – Jun 2025); Data Analyst, Midtown Consulting Group (Nov 2023 – Dec 2024); Graduate Research Assistant, St. Cloud State University (Jan 2022 – Dec 2022); Data Analyst, Aarleo technologies (Mar 2019 – Jul 2021).",
+      "links": [
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/rithvikpanchumarthi/"
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "topic": "Education",
+      "keywords": [
+        "education",
+        "degree",
+        "degrees",
+        "university",
+        "college",
+        "school",
+        "study",
+        "studied",
+        "masters",
+        "master's",
+        "bachelor",
+        "btech",
+        "st",
+        "cloud",
+        "state",
+        "university",
+        "jawaharlal",
+        "nehru",
+        "technological"
+      ],
+      "answer": "Education: Master's degree, Computer and Information Systems Security/Information Assurance, St. Cloud State University (Aug 2021 – May 2023); Bachelor of Technology (BTech), Computer Science, Jawaharlal Nehru Technological University (2016 – 2020).",
+      "links": []
+    },
+    {
+      "id": "certifications",
+      "topic": "Certifications",
+      "keywords": [
+        "certification",
+        "certifications",
+        "certified",
+        "certificate",
+        "certificates",
+        "cert",
+        "certs",
+        "dp-203",
+        "dp-900",
+        "dp-600",
+        "dp203",
+        "dp900",
+        "dp600",
+        "microsoft",
+        "azure"
+      ],
+      "answer": "Certifications: Microsoft Azure DP-203 (Microsoft); Microsoft Azure DP-900 (Microsoft); Microsoft DP-600 (Microsoft); DataOps with Apache Iceberg using Spark, Nessie, and Dremio; Data Analytics and Visualization Virtual Experience; Microsoft Excel Skills Virtual Experience Program; Google Analytics Beginner; 30-Minute Resume Refresh.",
+      "links": [
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/rithvikpanchumarthi/"
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "topic": "Skills",
+      "keywords": [
+        "skills",
+        "skill",
+        "tools",
+        "stack",
+        "technologies",
+        "tech",
+        "expertise",
+        "know",
+        "languages",
+        "good",
+        "azure",
+        "data",
+        "factory",
+        "synapse",
+        "databricks",
+        "snowflake",
+        "gcp",
+        "bigquery",
+        "cloud",
+        "storage",
+        "aws",
+        "s3",
+        "etl",
+        "elt",
+        "pipelines",
+        "apache",
+        "spark",
+        "modeling",
+        "airflow",
+        "dbt",
+        "sql",
+        "advanced",
+        "python",
+        "statistical",
+        "analysis",
+        "validation",
+        "power",
+        "bi",
+        "tableau",
+        "excel",
+        "jupyter",
+        "notebooks"
+      ],
+      "answer": "Skills: Azure (Data Factory, Synapse, Databricks), Snowflake, GCP (BigQuery, Cloud Storage), AWS S3, ETL/ELT Pipelines, Apache Spark, Data Modeling, Apache Airflow, dbt, SQL (Advanced), Python, Statistical Analysis, Data Validation, Power BI, Tableau, Excel (Advanced), Jupyter Notebooks.",
+      "links": []
+    },
+    {
+      "id": "project-7",
+      "topic": "Snowflake Cloud Data Warehouse & Governance",
+      "keywords": [
+        "project",
+        "snowflake",
+        "cloud",
+        "data",
+        "warehouse",
+        "governance",
+        "warehousing",
+        "rbac",
+        "masking",
+        "resource",
+        "monitors",
+        "cost",
+        "sql",
+        "architecture"
+      ],
+      "answer": "Snowflake Cloud Data Warehouse & Governance: Architected a multi-layer Snowflake data warehouse (raw, harmonized, and analytics schemas) for the Tasty Bytes dataset, loading raw POS and customer data from S3 stages and building harmonized/analytics views that join orders, menu, location, and customer loyalty data. Designed a full RBAC role hierarchy (admin, data engineer, data scientist, BI, dev) with granular current and future object grants, and applied dynamic data masking policies with tag-based classification to protect PII. Implemented financial governance controls including resource monitors with tiered credit-quota alerts, warehouse auto-suspend/resume, statement and queued timeout limits, and on-demand warehouse scaling to balance query performance against compute cost. Built with Snowflake, Data Warehousing, RBAC, Data Masking, Resource Monitors, Cost Governance, SQL, Cloud Architecture.",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/RithvikPanchumarthi/Snowflake"
+        }
+      ]
+    },
+    {
+      "id": "project-5",
+      "topic": "COVID-19 Data Intelligence System",
+      "keywords": [
+        "project",
+        "covid",
+        "19",
+        "data",
+        "intelligence",
+        "system",
+        "python",
+        "sql",
+        "pandas",
+        "sqlite",
+        "analysis",
+        "statistical"
+      ],
+      "answer": "COVID-19 Data Intelligence System: Developed a full-stack analytics pipeline using Python, Pandas, and SQLite to process and analyze COVID-19 spread and vaccination trends across multiple regions. Implemented optimized SQL queries and data extraction processes that increased insight accuracy by 30%, supporting more reliable public health recommendations. Built with Python, SQL, Pandas, SQLite, Data Analysis, Statistical Analysis.",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/RithvikPanchumarthi/WorkwithSQL/blob/main/SQL.ipynb"
+        }
+      ]
+    },
+    {
+      "id": "project-2",
+      "topic": "Advanced SQL Data Processing",
+      "keywords": [
+        "project",
+        "advanced",
+        "sql",
+        "data",
+        "processing",
+        "server",
+        "profiling",
+        "etl",
+        "validation",
+        "performance",
+        "optimization"
+      ],
+      "answer": "Advanced SQL Data Processing: Comprehensive data cleaning and transformation pipeline using SQL Server with performance-optimized queries. Developed automated data validation routines and quality checks that improved data integrity and reduced processing time for analytical workloads. Built with SQL Server, Data Profiling, ETL, Data Validation, Performance Optimization.",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/RithvikPanchumarthi/WorkwithSQL/blob/main/SQL2.ipynb"
+        }
+      ]
+    },
+    {
+      "id": "project-1",
+      "topic": "Python Data Engineering Suite",
+      "keywords": [
+        "project",
+        "python",
+        "data",
+        "engineering",
+        "suite",
+        "pandas",
+        "numpy",
+        "matplotlib",
+        "seaborn",
+        "web",
+        "scraping",
+        "api",
+        "integration"
+      ],
+      "answer": "Python Data Engineering Suite: Advanced data manipulation and web scraping projects featuring automated data collection, processing, and analysis. Implemented scalable Python solutions for Amazon price tracking and cryptocurrency analysis using modern data science libraries and best practices. Built with Python, Pandas, NumPy, Matplotlib, Seaborn, Web Scraping, API Integration.",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/RithvikPanchumarthi/python"
+        }
+      ]
+    },
+    {
+      "id": "project-4",
+      "topic": "Marketing Campaign Analytics Platform",
+      "keywords": [
+        "project",
+        "marketing",
+        "campaign",
+        "analytics",
+        "platform",
+        "tableau",
+        "etl",
+        "pipelines",
+        "data",
+        "cleaning",
+        "business",
+        "intelligence",
+        "visualization"
+      ],
+      "answer": "Marketing Campaign Analytics Platform: Engineered an end-to-end analytics solution combining data pipeline development with advanced visualization capabilities. Built robust ETL processes to clean and transform Airbnb dataset, then created comprehensive Tableau dashboards that enabled marketing teams to identify high-value demographics and optimize campaign targeting strategies. Built with Tableau, ETL Pipelines, Data Cleaning, Business Intelligence, Campaign Analytics, Visualization.",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://public.tableau.com/app/profile/rithvik.sai.panchumarthi"
+        },
+        {
+          "label": "Live demo",
+          "href": "https://public.tableau.com/app/profile/rithvik.sai.panchumarthi"
+        }
+      ]
+    },
+    {
+      "id": "project-6",
+      "topic": "Sales Performance Analytics Dashboard",
+      "keywords": [
+        "project",
+        "sales",
+        "performance",
+        "analytics",
+        "dashboard",
+        "power",
+        "bi",
+        "excel",
+        "dax",
+        "data",
+        "modeling",
+        "kpi",
+        "dashboards",
+        "financial",
+        "analysis",
+        "visualization"
+      ],
+      "answer": "Sales Performance Analytics Dashboard: Transformed raw customer data through comprehensive cleaning and validation processes in Excel, significantly improving data reliability for downstream financial analysis. Designed and deployed interactive Power BI dashboards that visualized sales performance across multiple dimensions, resulting in 25% increased stakeholder engagement. Built with Power BI, Excel, DAX, Data Modeling, KPI Dashboards, Financial Analysis, Visualization.",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/RithvikPanchumarthi/Visualization_with_PowerBI"
+        }
+      ]
+    },
+    {
+      "id": "project-8",
+      "topic": "WorkVibe — Talent Matching SaaS",
+      "keywords": [
+        "project",
+        "workvibe",
+        "talent",
+        "matching",
+        "saas",
+        "next.js",
+        "typescript",
+        "supabase",
+        "postgresql",
+        "prisma",
+        "stripe",
+        "tailwind",
+        "css"
+      ],
+      "answer": "WorkVibe — Talent Matching SaaS: Built for the DataExpert.io Vibe Coding Challenge: a Next.js 15 SaaS that replaces keyword job search with a weighted \"Vibe Match\" score. Candidates rank skills on a 5-10-5 hierarchy (high confidence, moderate, aware) weighted at 100%, 60% and 20%, so employers see real proficiency in required skills. Includes Supabase auth with GitHub OAuth, Stripe webhooks for premium accounts, premium listings sorted via PostgreSQL indexing, and structured-output skill extraction from PDF resumes. Built with Next.js, TypeScript, Supabase, PostgreSQL, Prisma, Stripe, Tailwind CSS.",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/RithvikPanchumarthi/Vibing-with-ZACH-LI"
+        },
+        {
+          "label": "Live demo",
+          "href": "https://vibing-with-zach-li-guvx.vercel.app/"
+        }
+      ]
+    },
+    {
+      "id": "project-9",
+      "topic": "Martian Dynamics — Multi-Agent Data Team",
+      "keywords": [
+        "project",
+        "martian",
+        "dynamics",
+        "multi",
+        "agent",
+        "data",
+        "team",
+        "duckdb",
+        "warehousing",
+        "medallion",
+        "architecture",
+        "star",
+        "schema",
+        "orchestration",
+        "quality",
+        "gates",
+        "forecasting"
+      ],
+      "answer": "Martian Dynamics — Multi-Agent Data Team: A multi-agent data team: an orchestrator coordinates Architect, Engineer, Analyst, BI, Data Scientist, ML Engineer and QA bots that build a DuckDB medallion pipeline (bronze, silver and gold star schema) with automated QA gates. The showcase is the Mars Warehouse #88 demo on synthetic data: members, bulk products, sales, inventory, Earth-to-Mars supply shipments, an emergency-stock dashboard and a 30-day forecast. Built with DuckDB, Data Warehousing, Medallion Architecture, Star Schema, Multi-Agent Orchestration, Data Quality Gates, Forecasting.",
+      "links": []
+    },
+    {
+      "id": "project-3",
+      "topic": "Enterprise Excel Analytics Solutions",
+      "keywords": [
+        "project",
+        "enterprise",
+        "excel",
+        "analytics",
+        "solutions",
+        "microsoft",
+        "financial",
+        "modeling",
+        "business",
+        "intelligence",
+        "automated",
+        "reporting"
+      ],
+      "answer": "Enterprise Excel Analytics Solutions: Built comprehensive business analytics solutions using advanced Excel features including complex formulas, pivot tables, and automated reporting. Developed financial modeling templates and interactive dashboards that streamlined business decision-making processes. Built with Microsoft Excel, Financial Modeling, Business Intelligence, Automated Reporting.",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/RithvikPanchumarthi/WorkwithExcel"
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "topic": "Projects",
+      "keywords": [
+        "projects",
+        "project",
+        "portfolio",
+        "built",
+        "build",
+        "examples",
+        "showcase",
+        "featured"
+      ],
+      "answer": "Featured projects: Snowflake Cloud Data Warehouse & Governance; COVID-19 Data Intelligence System; Advanced SQL Data Processing; Python Data Engineering Suite. Also: Marketing Campaign Analytics Platform; Sales Performance Analytics Dashboard; WorkVibe — Talent Matching SaaS; Martian Dynamics — Multi-Agent Data Team; Enterprise Excel Analytics Solutions. Ask about any of them by name.",
+      "links": [
+        {
+          "label": "Projects section",
+          "href": "#projects"
+        }
+      ]
+    },
+    {
+      "id": "pipelines",
+      "topic": "Data pipelines",
+      "keywords": [
+        "pipeline",
+        "pipelines",
+        "medallion",
+        "bronze",
+        "silver",
+        "gold",
+        "databricks",
+        "spark",
+        "airflow",
+        "architecture",
+        "etl",
+        "elt",
+        "delta",
+        "lakehouse"
+      ],
+      "answer": "Senior Data Engineer, Curi: Analytical platform on Databricks / AWS for investment management, medical and insurance datasets, built with Apache Spark and orchestrated with Airflow. Stages: Sources → Bronze → Silver → Quality gate → Gold.",
+      "links": [
+        {
+          "label": "Pipelines section",
+          "href": "#pipelines"
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "topic": "GitHub",
+      "keywords": [
+        "github",
+        "repo",
+        "repos",
+        "repositories",
+        "code",
+        "source",
+        "open"
+      ],
+      "answer": "19 public repositories on GitHub. Recently active: data-portfolio, Vibing-with-ZACH-LI, python-for-data-engineering, LM_Engineering, Visualization_with_PowerBI, Rithvik-s-Portfolio-with-HTML, Spark, pythonAlevar.",
+      "links": [
+        {
+          "label": "GitHub",
+          "href": "https://github.com/RithvikPanchumarthi"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "topic": "Building with AI",
+      "keywords": [
+        "ai",
+        "agent",
+        "agents",
+        "agentic",
+        "cursor",
+        "claude",
+        "llm",
+        "tokens",
+        "models",
+        "genai"
+      ],
+      "answer": "Builds with AI coding agents. Cursor stats (as of 2026-10-11): 95.5M tokens, 5 agents, longest-running agent 7.5h, models Grok 4.6, Claude Opus 5.5.",
+      "links": []
+    },
+    {
+      "id": "contact",
+      "topic": "Contact",
+      "keywords": [
+        "contact",
+        "reach",
+        "email",
+        "mail",
+        "hire",
+        "hiring",
+        "message",
+        "connect",
+        "touch",
+        "linkedin",
+        "talk",
+        "available",
+        "availability",
+        "opportunity",
+        "opportunities"
+      ],
+      "answer": "Reach Rithvik through the contact form on this page, by email, or on LinkedIn.",
+      "links": [
+        {
+          "label": "Contact form",
+          "href": "#contact"
+        },
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/rithvikpanchumarthi/"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/RithvikPanchumarthi"
+        },
+        {
+          "label": "Email",
+          "href": "mailto:rithvikpanchumarthi@gmail.com"
+        }
+      ]
+    },
+    {
+      "id": "resume",
+      "topic": "Resume",
+      "keywords": [
+        "resume",
+        "cv",
+        "download",
+        "links"
+      ],
+      "answer": "Resume and links are on his Linktree.",
+      "links": [
+        {
+          "label": "Resume & Links",
+          "href": "https://linktr.ee/rithvikpanchumarthi"
+        }
+      ]
+    },
+    {
+      "id": "location",
+      "topic": "Location",
+      "keywords": [
+        "location",
+        "located",
+        "based",
+        "live",
+        "lives",
+        "city",
+        "relocate",
+        "relocation",
+        "remote"
+      ],
+      "answer": "Based in Minneapolis, MN, USA (Open to Relocation).",
+      "links": []
+    }
+  ]
+}

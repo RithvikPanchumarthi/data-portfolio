@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import GrainOverlay from './components/GrainOverlay';
 import PoolIntro from './components/PoolIntro';
@@ -11,6 +11,9 @@ import Projects from './components/Projects';
 import GitHubActivity from './components/GitHubActivity';
 import LearningJourney from './components/LearningJourney';
 import Contact from './components/Contact';
+
+// Loaded on its own chunk (border-beam + the knowledge file) once the intro is done.
+const ChatWidget = lazy(() => import('./components/ChatWidget'));
 
 // Visitors who ask for reduced motion skip the pool intro (the Elias splash skips itself too).
 const prefersReducedMotion = () =>
@@ -47,6 +50,11 @@ function App() {
           <LearningJourney />
           <Contact />
         </main>
+      )}
+      {poolDone && (
+        <Suspense fallback={null}>
+          <ChatWidget />
+        </Suspense>
       )}
     </div>
   );
