@@ -172,7 +172,7 @@
  * ------------------------------------------------------------------------- */
 
 /* Keyboard focus: charcoal on cream (well over 3:1); hidden on mouse clicks. */
-:where(.projects-section, .contact-section) :where(a, button):focus-visible {
+:where(.projects-section, .contact-section, .pipelines-section) :where(a, button, [role="tabpanel"]):focus-visible {
   outline: 2px solid hsl(var(--foreground));
   outline-offset: 3px;
   border-radius: 2px;
@@ -452,6 +452,83 @@ a.contact-row:is(:hover, :focus-visible) .contact-row-value {
   .contact-submit,
   .contact-row,
   .contact-row-arrow {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Pipelines section (#pipelines). Patterns follow Modern Web Guidance:
+ * tabs (selected state from aria-selected, not colour alone, no size change),
+ * natural-interactions (hover / press / focus feedback, reduced motion).
+ * ------------------------------------------------------------------------- */
+
+.stage-tab {
+  position: relative;
+  border-color: hsl(var(--border));
+  background-color: hsl(var(--background));
+  transition: background-color 200ms ease-out, border-color 200ms ease-out, scale 150ms ease-out;
+}
+
+.stage-tab:hover {
+  background-color: hsl(var(--secondary));
+}
+
+.stage-tab:active {
+  scale: 0.99;
+}
+
+/* Selected: charcoal frame plus a 3px bar along the bottom. A border on a pseudo-element
+   survives forced-colours mode and takes no space. */
+.stage-tab[aria-selected="true"] {
+  border-color: hsl(var(--foreground));
+  background-color: hsl(var(--card));
+}
+
+.stage-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto -1px -1px;
+  border-block-end: 3px solid hsl(var(--foreground));
+}
+
+/* All panels share one grid cell: the box is as tall as the tallest panel, so switching never shifts the page. */
+.stage-panels {
+  display: grid;
+}
+
+.stage-panel {
+  grid-area: 1 / 1;
+}
+
+.stage-panel[data-active="false"] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage-panel {
+    transition: opacity 250ms ease-out, translate 250ms ease-out, visibility 0s linear 0s;
+  }
+
+  .stage-panel[data-active="false"] {
+    translate: calc(var(--stage-dir, 1) * -12px) 0;
+    transition: opacity 150ms ease-in, translate 150ms ease-in, visibility 0s linear 150ms;
+  }
+
+  .stage-panel[data-active="true"] {
+    animation: stage-in 250ms ease-out;
+  }
+}
+
+@keyframes stage-in {
+  from {
+    opacity: 0;
+    translate: calc(var(--stage-dir, 1) * 12px) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-tab {
     transition: none;
   }
 }
