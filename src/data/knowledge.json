@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T04:49:59Z",
+  "generatedAt": "2026-12-21T04:48:51Z",
   "greeting": "Hi! Ask me about Rithvik: his current role, projects, skills, certifications or how to reach him.",
   "suggestions": [
     "Current role",
@@ -147,7 +147,7 @@
         "united",
         "states"
       ],
-      "answer": "Data Analyst at Midtown Consulting Group (Nov 2023 – Dec 2024, Orlando, Florida, United States). Built Power BI dashboards and Azure Analysis Services models for leadership KPI tracking. Added data validation rules and Azure Purview governance, reducing data discrepancies by 15%. Automated SQL and Power BI reporting, speeding student feedback turnaround by 40%.",
+      "answer": "Data Analyst at Midtown Consulting Group (Nov 2023 – Dec 2024, Orlando, Florida, United States). Built Power BI dashboards and Azure Analysis Services models for leadership KPI tracking. Added data validation rules and Azure Purview governance to catch data discrepancies. Automated SQL and Power BI reporting for student feedback turnaround.",
       "links": []
     },
     {
@@ -166,7 +166,7 @@
         "united",
         "states"
       ],
-      "answer": "Graduate Research Assistant at St. Cloud State University (Jan 2022 – Dec 2022, St Cloud, Minnesota, United States). Automated course evaluation reporting with SQL and Python, cutting report generation time by 60%. Built Tableau dashboards that helped faculty improve student engagement by 15%.",
+      "answer": "Graduate Research Assistant at St. Cloud State University (Jan 2022 – Dec 2022, St Cloud, Minnesota, United States). Automated course evaluation reporting with SQL and Python. Built Tableau dashboards for faculty to monitor student engagement.",
       "links": []
     },
     {
@@ -179,7 +179,7 @@
         "data",
         "analyst"
       ],
-      "answer": "Data Analyst at Aarleo technologies (Mar 2019 – Jul 2021). Engineered AWS ETL workflows with Glue, S3 and Redshift, with Snowflake as the primary data warehouse. Orchestrated pipelines with Apache Airflow on AWS, plus Lambda and Step Functions for serverless ingestion and validation. Tuned Snowflake and Redshift schemas and queries for 30% faster response times. Built Power BI and Tableau dashboards on Snowflake data, increasing marketing campaign responsiveness by 70%.",
+      "answer": "Data Analyst at Aarleo technologies (Mar 2019 – Jul 2021). Engineered AWS ETL workflows with Glue, S3 and Redshift, with Snowflake as the primary data warehouse. Orchestrated pipelines with Apache Airflow on AWS, plus Lambda and Step Functions for serverless ingestion and validation. Tuned Snowflake and Redshift schemas and queries. Built Power BI and Tableau dashboards on Snowflake data for marketing campaign reporting.",
       "links": []
     },
     {
@@ -339,6 +339,61 @@
       ]
     },
     {
+      "id": "project-9",
+      "topic": "Martian Dynamics — Multi-Agent Data Team",
+      "keywords": [
+        "project",
+        "martian",
+        "dynamics",
+        "multi",
+        "agent",
+        "data",
+        "team",
+        "duckdb",
+        "warehousing",
+        "medallion",
+        "architecture",
+        "star",
+        "schema",
+        "orchestration",
+        "quality",
+        "gates",
+        "forecasting"
+      ],
+      "answer": "Martian Dynamics — Multi-Agent Data Team: A multi-agent data team: an orchestrator coordinates Architect, Engineer, Analyst, BI, Data Scientist, ML Engineer and QA bots that build a DuckDB medallion pipeline (bronze, silver and gold star schema) with automated QA gates. The showcase is the Mars Warehouse #88 demo on synthetic data: members, bulk products, sales, inventory, Earth-to-Mars supply shipments, an emergency-stock dashboard and a 30-day forecast. Built with DuckDB, Data Warehousing, Medallion Architecture, Star Schema, Multi-Agent Orchestration, Data Quality Gates, Forecasting.",
+      "links": []
+    },
+    {
+      "id": "project-8",
+      "topic": "WorkVibe — Talent Matching SaaS",
+      "keywords": [
+        "project",
+        "workvibe",
+        "talent",
+        "matching",
+        "saas",
+        "next.js",
+        "typescript",
+        "supabase",
+        "postgresql",
+        "prisma",
+        "stripe",
+        "tailwind",
+        "css"
+      ],
+      "answer": "WorkVibe — Talent Matching SaaS: Built for the DataExpert.io Vibe Coding Challenge: a Next.js 15 SaaS that replaces keyword job search with a weighted \"Vibe Match\" score. Candidates rank skills on a 5-10-5 hierarchy (high confidence, moderate, aware) weighted at 100%, 60% and 20%, so employers see real proficiency in required skills. Includes Supabase auth with GitHub OAuth, Stripe webhooks for premium accounts, premium listings sorted via PostgreSQL indexing, and structured-output skill extraction from PDF resumes. Built with Next.js, TypeScript, Supabase, PostgreSQL, Prisma, Stripe, Tailwind CSS.",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/RithvikPanchumarthi/Vibing-with-ZACH-LI"
+        },
+        {
+          "label": "Live demo",
+          "href": "https://vibing-with-zach-li-guvx.vercel.app/"
+        }
+      ]
+    },
+    {
       "id": "project-5",
       "topic": "COVID-19 Data Intelligence System",
       "keywords": [
@@ -473,61 +528,6 @@
       ]
     },
     {
-      "id": "project-8",
-      "topic": "WorkVibe — Talent Matching SaaS",
-      "keywords": [
-        "project",
-        "workvibe",
-        "talent",
-        "matching",
-        "saas",
-        "next.js",
-        "typescript",
-        "supabase",
-        "postgresql",
-        "prisma",
-        "stripe",
-        "tailwind",
-        "css"
-      ],
-      "answer": "WorkVibe — Talent Matching SaaS: Built for the DataExpert.io Vibe Coding Challenge: a Next.js 15 SaaS that replaces keyword job search with a weighted \"Vibe Match\" score. Candidates rank skills on a 5-10-5 hierarchy (high confidence, moderate, aware) weighted at 100%, 60% and 20%, so employers see real proficiency in required skills. Includes Supabase auth with GitHub OAuth, Stripe webhooks for premium accounts, premium listings sorted via PostgreSQL indexing, and structured-output skill extraction from PDF resumes. Built with Next.js, TypeScript, Supabase, PostgreSQL, Prisma, Stripe, Tailwind CSS.",
-      "links": [
-        {
-          "label": "Code",
-          "href": "https://github.com/RithvikPanchumarthi/Vibing-with-ZACH-LI"
-        },
-        {
-          "label": "Live demo",
-          "href": "https://vibing-with-zach-li-guvx.vercel.app/"
-        }
-      ]
-    },
-    {
-      "id": "project-9",
-      "topic": "Martian Dynamics — Multi-Agent Data Team",
-      "keywords": [
-        "project",
-        "martian",
-        "dynamics",
-        "multi",
-        "agent",
-        "data",
-        "team",
-        "duckdb",
-        "warehousing",
-        "medallion",
-        "architecture",
-        "star",
-        "schema",
-        "orchestration",
-        "quality",
-        "gates",
-        "forecasting"
-      ],
-      "answer": "Martian Dynamics — Multi-Agent Data Team: A multi-agent data team: an orchestrator coordinates Architect, Engineer, Analyst, BI, Data Scientist, ML Engineer and QA bots that build a DuckDB medallion pipeline (bronze, silver and gold star schema) with automated QA gates. The showcase is the Mars Warehouse #88 demo on synthetic data: members, bulk products, sales, inventory, Earth-to-Mars supply shipments, an emergency-stock dashboard and a 30-day forecast. Built with DuckDB, Data Warehousing, Medallion Architecture, Star Schema, Multi-Agent Orchestration, Data Quality Gates, Forecasting.",
-      "links": []
-    },
-    {
       "id": "project-3",
       "topic": "Enterprise Excel Analytics Solutions",
       "keywords": [
@@ -565,7 +565,7 @@
         "showcase",
         "featured"
       ],
-      "answer": "Featured projects: Snowflake Cloud Data Warehouse & Governance; COVID-19 Data Intelligence System; Advanced SQL Data Processing; Python Data Engineering Suite. Also: Marketing Campaign Analytics Platform; Sales Performance Analytics Dashboard; WorkVibe — Talent Matching SaaS; Martian Dynamics — Multi-Agent Data Team; Enterprise Excel Analytics Solutions. Ask about any of them by name.",
+      "answer": "Featured projects: Snowflake Cloud Data Warehouse & Governance; Martian Dynamics — Multi-Agent Data Team; WorkVibe — Talent Matching SaaS; Advanced SQL Data Processing. Also: COVID-19 Data Intelligence System; Python Data Engineering Suite; Marketing Campaign Analytics Platform; Sales Performance Analytics Dashboard; Enterprise Excel Analytics Solutions. Ask about any of them by name.",
       "links": [
         {
           "label": "Projects section",

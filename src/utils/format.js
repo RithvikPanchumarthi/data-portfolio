@@ -22,6 +22,17 @@ export const relativeTime = (iso, now = Date.now()) => {
   return 'just now';
 };
 
-/** ISO date -> "Oct 11, 2026". */
-export const formatDate = (iso) =>
-  new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/**
+ * ISO date -> "Oct 11, 2026".
+ * Date-only strings (`YYYY-MM-DD`) are calendar dates, not UTC midnights — parse in local
+ * civil time so they do not shift back a day west of UTC.
+ */
+export const formatDate = (iso) => {
+  const dateOnly = DATE_ONLY.exec(String(iso ?? ''));
+  const date = dateOnly
+    ? new Date(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3]))
+    : new Date(iso);
+  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+};

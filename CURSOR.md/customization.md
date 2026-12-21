@@ -30,9 +30,9 @@ Rules:
 - Optional `architecture: { flow: [{ label, note }], controls: [{ label, note }] }` draws a flow diagram in the Details modal (used by Snowflake, id 7). Only restate what the description already says.
 - Filter labels and case-insensitive technology patterns live in `portfolioData.site.projects.filters`. `Projects.jsx` turns each `pattern` into a match function.
 
-## Pipelines section
+## Pipelines / workbench
 
-`src/components/PipelineArchitecture.jsx` renders `portfolioData.pipelines` (medallion layers from the Curi role in `portfolioData.profile`). Add a platform or tool there only when it is in `portfolioData.profile` or confirmed by the owner.
+`src/components/Workbench.jsx` renders `portfolioData.pipelines` plus `portfolioData.workbench` (Silver entity DDL keys and quality gates). Add a platform, column, metric, or tool only when it is in `portfolioData.profile` or confirmed by the owner. `#pipelines` is an alias inside `#workbench`.
 
 ## Link previews and favicon
 
@@ -55,14 +55,10 @@ Never invent values: a `null` stat or empty list keeps its tile or section hidde
 
 ## Hero / about
 
-- The top of the page is the Elias author hero. Edit its copy in `portfolioData.site.eliasHero` (brand, name, `nameScale`, nav links, CTA label, status, intro roles and headline, book covers). The description is `site.header.quote`, the CTA link is `site.hero.resume.href`, the socials are `site.header.socialLinks`, and the books are the featured projects listed in `eliasHero.books`.
-- If you change the name, retune `nameScale` (first / last) and check at 1440 and 390 px that neither line is clipped and the first line clears the book card.
-- Portrait: save a transparent cut-out cropped at the waist as `public/portrait.webp`, then set `eliasHero.portrait` to `{ "src": "/data-portfolio/portrait.webp", "alt": "Rithvik Panchumarthi", "width": <px>, "height": <px> }`.
-- Letter to tomorrow: hidden. To show it, pass a `letter` prop in `src/components/EliasHero.jsx` (fields in `EliasLetter` in the .tsx file) with owner-written text.
-- The hero's colors and fonts are its own `--color-ea-*` / `--font-ea-*` tokens in `BLOCK_CSS` inside `src/components/ui/elias-author-hero.tsx`.
+- The top of the page is a sticky workbench header (`site.header`: name, role, nav, socials) and the medallion console (`site.workbench` + `workbench` + `pipelines`). The header name is the page's only H1. Resume CTA is `site.hero.resume`.
+- Martian Dynamics walkthrough copy is the existing project id 9 plus `site.martian`.
 - About is text + skills from `portfolioData.site.about`. Skills use `logos` keys (`logos.js`) or a Lucide `icon` key. The unverified 30% / 25% pull quote stays removed. Project screenshots belong in `Projects.jsx` only.
-- The data-oil quote is the hero intro description, not the Contact footer.
-- Nav is the Elias navbar (`eliasHero.navLinks`); there is no sticky header and no AI Builder item.
+- Nav is `site.header.nav`; no AI Builder item.
 
 ## Contact information
 

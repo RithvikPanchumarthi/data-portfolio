@@ -1,4 +1,7 @@
 import React, { useEffect, useRef } from 'react';
+import { portfolioData } from '../data/portfolioData.js';
+
+const modalCopy = portfolioData.site.modal;
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -11,7 +14,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
 const Architecture = ({ flow, controls = [] }) => (
   <figure className="mt-8 border border-border bg-background p-4 sm:p-6">
     <figcaption className="text-xs text-muted-foreground tracking-widest uppercase mb-4">
-      Architecture
+      {modalCopy.architectureLabel}
     </figcaption>
     <ol className="flex flex-col sm:flex-row sm:items-stretch gap-2">
       {flow.map((step, index) => (
@@ -96,10 +99,10 @@ const DetailModal = ({ item, onClose }) => {
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close details"
+          aria-label={modalCopy.closeLabel}
           className="absolute top-4 right-4 text-sm text-muted-foreground hover:text-accent transition-colors"
         >
-          Close
+          {modalCopy.closeLabel}
         </button>
 
         <h3 id="detail-modal-title" className="text-2xl md:text-3xl font-light text-foreground pr-16">

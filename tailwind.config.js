@@ -39,6 +39,7 @@ export default {
       fontFamily: {
         display: ['Bebas Neue', 'sans-serif'],
         body: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['IBM Plex Mono', 'ui-monospace', 'monospace'],
       },
       fontSize: {
         hero: 'clamp(4rem, 15vw, 12rem)',

@@ -52,6 +52,16 @@
     overflow-x: hidden;
   }
 
+  :focus-visible {
+    outline: 2px solid hsl(var(--foreground));
+    outline-offset: 3px;
+  }
+
+  section[id],
+  #main {
+    scroll-margin-top: 4.25rem;
+  }
+
   ::selection {
     background-color: hsl(var(--accent) / 0.28);
     color: hsl(var(--foreground));
@@ -119,18 +129,34 @@
 }
 
 .section-padding {
-  padding: 8rem 2rem;
+  padding: 4.5rem 1.5rem;
 }
 
 @media (min-width: 768px) {
   .section-padding {
-    padding: 12rem 4rem;
+    padding: 5.5rem 3rem;
   }
 }
 
 @media (min-width: 1024px) {
   .section-padding {
-    padding: 16rem 6rem;
+    padding: 6.5rem 4rem;
+  }
+}
+
+.section-padding-tight {
+  padding: 3.5rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding-tight {
+    padding: 4.5rem 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-padding-tight {
+    padding: 5rem 4rem;
   }
 }
 
@@ -171,11 +197,143 @@
  * filter view transitions (group-element-transitions, dynamic-sort).
  * ------------------------------------------------------------------------- */
 
-/* Keyboard focus: charcoal on cream (well over 3:1); hidden on mouse clicks. */
-:where(.projects-section, .contact-section, .pipelines-section) :where(a, button, [role="tabpanel"]):focus-visible {
-  outline: 2px solid hsl(var(--foreground));
-  outline-offset: 3px;
-  border-radius: 2px;
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.5rem 0.75rem;
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+  outline: 2px solid hsl(var(--accent));
+  outline-offset: 2px;
+}
+
+.reveal {
+  opacity: 0;
+  translate: 0 16px;
+  transition: opacity 0.45s ease-out var(--reveal-delay, 0s), translate 0.45s ease-out var(--reveal-delay, 0s);
+}
+
+.reveal.is-shown {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
+.workbench-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: hsl(var(--background) / 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.workbench-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+}
+
+.workbench-brand {
+  min-width: 0;
+}
+
+.workbench-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  min-height: 28rem;
+}
+
+@media (min-width: 768px) {
+  .workbench-shell {
+    grid-template-columns: minmax(13rem, 0.9fr) minmax(0, 1.6fr) minmax(14rem, 1fr);
+    min-height: 32rem;
+  }
+}
+
+.workbench-pane {
+  padding: 1rem;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+@media (min-width: 768px) {
+  .workbench-pane {
+    border-bottom: 0;
+    border-right: 1px solid hsl(var(--border));
+  }
+
+  .workbench-pane:last-child {
+    border-right: 0;
+  }
+}
+
+.workbench-pane-label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+  margin-bottom: 0.75rem;
+}
+
+.sql-view {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  border: 1px solid hsl(var(--border));
+  padding: 0.85rem;
+  overflow-x: auto;
+}
+
+.sql-kw {
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+
+.sql-comment {
+  color: hsl(var(--muted-foreground));
+  font-style: italic;
+}
+
+.sql-str {
+  color: hsl(var(--bronze));
+}
+
+.github-drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.builder-strip {
+  border-top: 1px solid hsl(var(--border));
+  background: hsl(var(--secondary));
+}
+
+.font-mono {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 .filter-chip {
