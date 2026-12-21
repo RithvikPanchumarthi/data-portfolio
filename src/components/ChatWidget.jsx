@@ -3,10 +3,10 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUp, MessageCircle, X } from 'lucide-react';
 import { BorderBeam } from './ui/border-beam';
 import { askRithvik, chatGreeting, chatSuggestions } from '../utils/askRithvik';
+import { portfolioData } from '../data/portfolioData.js';
 
-// "Ask about Rithvik": a glowing bubble in the bottom-right corner that opens a small dark chat panel.
-// Answers come from askRithvik (local knowledge file today, an API later). Styling follows the
-// border-beam demo: #1d1d1d glass panel, inset hairlines, colorful traveling beam.
+const copy = portfolioData.site.chat;
+const FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, [tabindex]:not([tabindex="-1"])';
 
 const PANEL = {
   width: 348,
@@ -35,6 +35,7 @@ const ChatWidget = () => {
   const [messages, setMessages] = useState([{ from: 'bot', text: chatGreeting, links: [] }]);
 
   const bubbleRef = useRef(null);
+  const panelRef = useRef(null);
   const inputRef = useRef(null);
   const listRef = useRef(null);
 
@@ -44,7 +45,34 @@ const ChatWidget = () => {
   };
 
   useEffect(() => {
-    if (open) inputRef.current?.focus();
+    if (!open) return undefined;
+    inputRef.current?.focus();
+    const panel = panelRef.current;
+    if (!panel) return undefined;
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        close();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const focusable = [...panel.querySelectorAll(FOCUSABLE)].filter(
+        (node) => !node.hasAttribute('disabled') && node.getAttribute('aria-hidden') !== 'true'
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
   useEffect(() => {
@@ -59,7 +87,6 @@ const ChatWidget = () => {
     setMessages((previous) => [...previous, { from: 'user', text: question, links: [] }]);
     setThinking(true);
     const answer = await askRithvik(question);
-    // A short beat so the reply reads as a reply, not a flash.
     if (!reduceMotion) await new Promise((resolve) => window.setTimeout(resolve, 350));
     setMessages((previous) => [...previous, { from: 'bot', text: answer.text, links: answer.links || [] }]);
     setThinking(false);
@@ -88,20 +115,23 @@ const ChatWidget = () => {
           >
             <BorderBeam size="md" colorVariant="colorful">
               <div
+                ref={panelRef}
                 role="dialog"
-                aria-label="Ask about Rithvik"
+                aria-modal="true"
+                aria-labelledby="ask-rithvik-title"
                 style={PANEL}
-                onKeyDown={(event) => event.key === 'Escape' && close()}
               >
                 <div className="flex items-center justify-between px-4 pb-2 pt-3">
                   <div>
-                    <p className="text-[13px] font-medium leading-4 text-[#e6e7ea]">Ask about Rithvik</p>
-                    <p className="text-[11px] leading-4 text-[#6b6e75]">Answers come from this site's content</p>
+                    <p id="ask-rithvik-title" className="text-[13px] font-medium leading-4 text-[#e6e7ea]">
+                      {copy.title}
+                    </p>
+                    <p className="text-[11px] leading-4 text-[#6b6e75]">{copy.subtitle}</p>
                   </div>
                   <button
                     type="button"
                     onClick={close}
-                    aria-label="Close chat"
+                    aria-label={copy.closeLabel}
                     className="flex h-7 w-7 items-center justify-center text-[#8b9099] transition-colors hover:text-[#e6e7ea]"
                     style={CHIP}
                   >
@@ -150,7 +180,7 @@ const ChatWidget = () => {
                   ))}
                   {thinking && (
                     <div className="self-start px-3 py-2 text-[13px] text-[#6b6e75]" style={{ borderRadius: 14, ...CHIP }}>
-                      Thinking…
+                      {copy.thinking}
                     </div>
                   )}
                   {showSuggestions && (
@@ -179,7 +209,7 @@ const ChatWidget = () => {
                   }}
                 >
                   <label htmlFor="ask-rithvik-input" className="sr-only">
-                    Your question
+                    {copy.questionLabel}
                   </label>
                   <textarea
                     id="ask-rithvik-input"
@@ -188,12 +218,12 @@ const ChatWidget = () => {
                     value={draft}
                     onChange={(event) => setDraft(event.target.value)}
                     onKeyDown={onKeyDown}
-                    placeholder="Ask anything about Rithvik..."
+                    placeholder={copy.placeholder}
                     className="max-h-24 min-h-[28px] flex-1 resize-none bg-transparent py-1.5 text-[13px] leading-4 text-[#e6e7ea] placeholder:text-[#4e4e4e] focus:outline-none"
                   />
                   <button
                     type="submit"
-                    aria-label="Send"
+                    aria-label={copy.sendLabel}
                     disabled={!draft.trim() || thinking}
                     className="flex h-7 w-7 shrink-0 items-center justify-center text-[#8b8b8b] transition-colors enabled:hover:text-white disabled:opacity-50"
                     style={CHIP}
@@ -212,7 +242,7 @@ const ChatWidget = () => {
           ref={bubbleRef}
           type="button"
           onClick={() => (open ? close() : setOpen(true))}
-          aria-label={open ? 'Close chat' : 'Ask about Rithvik'}
+          aria-label={open ? copy.closeLabel : copy.openLabel}
           aria-expanded={open}
           className="flex h-[52px] items-center gap-2 px-4 text-[13px] font-medium text-[#e6e7ea]"
           style={{
@@ -223,7 +253,7 @@ const ChatWidget = () => {
           }}
         >
           {open ? <X size={18} aria-hidden="true" /> : <MessageCircle size={18} aria-hidden="true" />}
-          <span className="hidden sm:inline">{open ? 'Close' : 'Ask about me'}</span>
+          <span className="hidden sm:inline">{open ? copy.closeShort : copy.openShort}</span>
         </button>
       </BorderBeam>
     </div>

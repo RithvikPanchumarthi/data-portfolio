@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T04:49:59Z",
+  "generatedAt": "2026-12-21T05:03:03Z",
   "greeting": "Hi! Ask me about Rithvik: his current role, projects, skills, certifications or how to reach him.",
   "suggestions": [
     "Current role",
@@ -147,7 +147,7 @@
         "united",
         "states"
       ],
-      "answer": "Data Analyst at Midtown Consulting Group (Nov 2023 – Dec 2024, Orlando, Florida, United States). Built Power BI dashboards and Azure Analysis Services models for leadership KPI tracking. Added data validation rules and Azure Purview governance, reducing data discrepancies by 15%. Automated SQL and Power BI reporting, speeding student feedback turnaround by 40%.",
+      "answer": "Data Analyst at Midtown Consulting Group (Nov 2023 – Dec 2024, Orlando, Florida, United States). Built Power BI dashboards and Azure Analysis Services models for leadership KPI tracking. Added data validation rules and Azure Purview governance to catch data discrepancies. Automated SQL and Power BI reporting for student feedback turnaround.",
       "links": []
     },
     {
@@ -166,7 +166,7 @@
         "united",
         "states"
       ],
-      "answer": "Graduate Research Assistant at St. Cloud State University (Jan 2022 – Dec 2022, St Cloud, Minnesota, United States). Automated course evaluation reporting with SQL and Python, cutting report generation time by 60%. Built Tableau dashboards that helped faculty improve student engagement by 15%.",
+      "answer": "Graduate Research Assistant at St. Cloud State University (Jan 2022 – Dec 2022, St Cloud, Minnesota, United States). Automated course evaluation reporting with SQL and Python. Built Tableau dashboards for faculty to monitor student engagement.",
       "links": []
     },
     {
@@ -179,7 +179,7 @@
         "data",
         "analyst"
       ],
-      "answer": "Data Analyst at Aarleo technologies (Mar 2019 – Jul 2021). Engineered AWS ETL workflows with Glue, S3 and Redshift, with Snowflake as the primary data warehouse. Orchestrated pipelines with Apache Airflow on AWS, plus Lambda and Step Functions for serverless ingestion and validation. Tuned Snowflake and Redshift schemas and queries for 30% faster response times. Built Power BI and Tableau dashboards on Snowflake data, increasing marketing campaign responsiveness by 70%.",
+      "answer": "Data Analyst at Aarleo technologies (Mar 2019 – Jul 2021). Engineered AWS ETL workflows with Glue, S3 and Redshift, with Snowflake as the primary data warehouse. Orchestrated pipelines with Apache Airflow on AWS, plus Lambda and Step Functions for serverless ingestion and validation. Tuned Snowflake and Redshift schemas and queries. Built Power BI and Tableau dashboards on Snowflake data for marketing campaign reporting.",
       "links": []
     },
     {
@@ -312,6 +312,31 @@
       "links": []
     },
     {
+      "id": "project-9",
+      "topic": "Martian Dynamics — Multi-Agent Data Team",
+      "keywords": [
+        "project",
+        "martian",
+        "dynamics",
+        "multi",
+        "agent",
+        "data",
+        "team",
+        "duckdb",
+        "warehousing",
+        "medallion",
+        "architecture",
+        "star",
+        "schema",
+        "orchestration",
+        "quality",
+        "gates",
+        "forecasting"
+      ],
+      "answer": "Martian Dynamics — Multi-Agent Data Team: A multi-agent data team: an orchestrator coordinates Architect, Engineer, Analyst, BI, Data Scientist, ML Engineer and QA bots that build a DuckDB medallion pipeline (bronze, silver and gold star schema) with automated QA gates. The showcase is the Mars Warehouse #88 demo on synthetic data: members, bulk products, sales, inventory, Earth-to-Mars supply shipments, an emergency-stock dashboard and a 30-day forecast. Built with DuckDB, Data Warehousing, Medallion Architecture, Star Schema, Multi-Agent Orchestration, Data Quality Gates, Forecasting.",
+      "links": []
+    },
+    {
       "id": "project-7",
       "topic": "Snowflake Cloud Data Warehouse & Governance",
       "keywords": [
@@ -335,81 +360,6 @@
         {
           "label": "Code",
           "href": "https://github.com/RithvikPanchumarthi/Snowflake"
-        }
-      ]
-    },
-    {
-      "id": "project-5",
-      "topic": "COVID-19 Data Intelligence System",
-      "keywords": [
-        "project",
-        "covid",
-        "19",
-        "data",
-        "intelligence",
-        "system",
-        "python",
-        "sql",
-        "pandas",
-        "sqlite",
-        "analysis",
-        "statistical"
-      ],
-      "answer": "COVID-19 Data Intelligence System: Developed a full-stack analytics pipeline using Python, Pandas, and SQLite to process and analyze COVID-19 spread and vaccination trends across multiple regions. Implemented optimized SQL queries and data extraction processes that increased insight accuracy by 30%, supporting more reliable public health recommendations. Built with Python, SQL, Pandas, SQLite, Data Analysis, Statistical Analysis.",
-      "links": [
-        {
-          "label": "Code",
-          "href": "https://github.com/RithvikPanchumarthi/WorkwithSQL/blob/main/SQL.ipynb"
-        }
-      ]
-    },
-    {
-      "id": "project-2",
-      "topic": "Advanced SQL Data Processing",
-      "keywords": [
-        "project",
-        "advanced",
-        "sql",
-        "data",
-        "processing",
-        "server",
-        "profiling",
-        "etl",
-        "validation",
-        "performance",
-        "optimization"
-      ],
-      "answer": "Advanced SQL Data Processing: Comprehensive data cleaning and transformation pipeline using SQL Server with performance-optimized queries. Developed automated data validation routines and quality checks that improved data integrity and reduced processing time for analytical workloads. Built with SQL Server, Data Profiling, ETL, Data Validation, Performance Optimization.",
-      "links": [
-        {
-          "label": "Code",
-          "href": "https://github.com/RithvikPanchumarthi/WorkwithSQL/blob/main/SQL2.ipynb"
-        }
-      ]
-    },
-    {
-      "id": "project-1",
-      "topic": "Python Data Engineering Suite",
-      "keywords": [
-        "project",
-        "python",
-        "data",
-        "engineering",
-        "suite",
-        "pandas",
-        "numpy",
-        "matplotlib",
-        "seaborn",
-        "web",
-        "scraping",
-        "api",
-        "integration"
-      ],
-      "answer": "Python Data Engineering Suite: Advanced data manipulation and web scraping projects featuring automated data collection, processing, and analysis. Implemented scalable Python solutions for Amazon price tracking and cryptocurrency analysis using modern data science libraries and best practices. Built with Python, Pandas, NumPy, Matplotlib, Seaborn, Web Scraping, API Integration.",
-      "links": [
-        {
-          "label": "Code",
-          "href": "https://github.com/RithvikPanchumarthi/python"
         }
       ]
     },
@@ -444,31 +394,26 @@
       ]
     },
     {
-      "id": "project-6",
-      "topic": "Sales Performance Analytics Dashboard",
+      "id": "project-2",
+      "topic": "Advanced SQL Data Processing",
       "keywords": [
         "project",
-        "sales",
-        "performance",
-        "analytics",
-        "dashboard",
-        "power",
-        "bi",
-        "excel",
-        "dax",
+        "advanced",
+        "sql",
         "data",
-        "modeling",
-        "kpi",
-        "dashboards",
-        "financial",
-        "analysis",
-        "visualization"
+        "processing",
+        "server",
+        "profiling",
+        "etl",
+        "validation",
+        "performance",
+        "optimization"
       ],
-      "answer": "Sales Performance Analytics Dashboard: Transformed raw customer data through comprehensive cleaning and validation processes in Excel, significantly improving data reliability for downstream financial analysis. Designed and deployed interactive Power BI dashboards that visualized sales performance across multiple dimensions, resulting in 25% increased stakeholder engagement. Built with Power BI, Excel, DAX, Data Modeling, KPI Dashboards, Financial Analysis, Visualization.",
+      "answer": "Advanced SQL Data Processing: Comprehensive data cleaning and transformation pipeline using SQL Server with performance-optimized queries. Developed automated data validation routines and quality checks that improved data integrity and reduced processing time for analytical workloads. Built with SQL Server, Data Profiling, ETL, Data Validation, Performance Optimization.",
       "links": [
         {
           "label": "Code",
-          "href": "https://github.com/RithvikPanchumarthi/Visualization_with_PowerBI"
+          "href": "https://github.com/RithvikPanchumarthi/WorkwithSQL/blob/main/SQL2.ipynb"
         }
       ]
     },
@@ -503,29 +448,84 @@
       ]
     },
     {
-      "id": "project-9",
-      "topic": "Martian Dynamics — Multi-Agent Data Team",
+      "id": "project-6",
+      "topic": "Sales Performance Analytics Dashboard",
       "keywords": [
         "project",
-        "martian",
-        "dynamics",
-        "multi",
-        "agent",
+        "sales",
+        "performance",
+        "analytics",
+        "dashboard",
+        "power",
+        "bi",
+        "excel",
+        "dax",
         "data",
-        "team",
-        "duckdb",
-        "warehousing",
-        "medallion",
-        "architecture",
-        "star",
-        "schema",
-        "orchestration",
-        "quality",
-        "gates",
-        "forecasting"
+        "modeling",
+        "kpi",
+        "dashboards",
+        "financial",
+        "analysis",
+        "visualization"
       ],
-      "answer": "Martian Dynamics — Multi-Agent Data Team: A multi-agent data team: an orchestrator coordinates Architect, Engineer, Analyst, BI, Data Scientist, ML Engineer and QA bots that build a DuckDB medallion pipeline (bronze, silver and gold star schema) with automated QA gates. The showcase is the Mars Warehouse #88 demo on synthetic data: members, bulk products, sales, inventory, Earth-to-Mars supply shipments, an emergency-stock dashboard and a 30-day forecast. Built with DuckDB, Data Warehousing, Medallion Architecture, Star Schema, Multi-Agent Orchestration, Data Quality Gates, Forecasting.",
-      "links": []
+      "answer": "Sales Performance Analytics Dashboard: Transformed raw customer data through comprehensive cleaning and validation processes in Excel, significantly improving data reliability for downstream financial analysis. Designed and deployed interactive Power BI dashboards that visualized sales performance across multiple dimensions, resulting in 25% increased stakeholder engagement. Built with Power BI, Excel, DAX, Data Modeling, KPI Dashboards, Financial Analysis, Visualization.",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/RithvikPanchumarthi/Visualization_with_PowerBI"
+        }
+      ]
+    },
+    {
+      "id": "project-5",
+      "topic": "COVID-19 Data Intelligence System",
+      "keywords": [
+        "project",
+        "covid",
+        "19",
+        "data",
+        "intelligence",
+        "system",
+        "python",
+        "sql",
+        "pandas",
+        "sqlite",
+        "analysis",
+        "statistical"
+      ],
+      "answer": "COVID-19 Data Intelligence System: Developed a full-stack analytics pipeline using Python, Pandas, and SQLite to process and analyze COVID-19 spread and vaccination trends across multiple regions. Implemented optimized SQL queries and data extraction processes that increased insight accuracy by 30%, supporting more reliable public health recommendations. Built with Python, SQL, Pandas, SQLite, Data Analysis, Statistical Analysis.",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/RithvikPanchumarthi/WorkwithSQL/blob/main/SQL.ipynb"
+        }
+      ]
+    },
+    {
+      "id": "project-1",
+      "topic": "Python Data Engineering Suite",
+      "keywords": [
+        "project",
+        "python",
+        "data",
+        "engineering",
+        "suite",
+        "pandas",
+        "numpy",
+        "matplotlib",
+        "seaborn",
+        "web",
+        "scraping",
+        "api",
+        "integration"
+      ],
+      "answer": "Python Data Engineering Suite: Advanced data manipulation and web scraping projects featuring automated data collection, processing, and analysis. Implemented scalable Python solutions for Amazon price tracking and cryptocurrency analysis using modern data science libraries and best practices. Built with Python, Pandas, NumPy, Matplotlib, Seaborn, Web Scraping, API Integration.",
+      "links": [
+        {
+          "label": "Code",
+          "href": "https://github.com/RithvikPanchumarthi/python"
+        }
+      ]
     },
     {
       "id": "project-3",
@@ -565,7 +565,7 @@
         "showcase",
         "featured"
       ],
-      "answer": "Featured projects: Snowflake Cloud Data Warehouse & Governance; COVID-19 Data Intelligence System; Advanced SQL Data Processing; Python Data Engineering Suite. Also: Marketing Campaign Analytics Platform; Sales Performance Analytics Dashboard; WorkVibe — Talent Matching SaaS; Martian Dynamics — Multi-Agent Data Team; Enterprise Excel Analytics Solutions. Ask about any of them by name.",
+      "answer": "Featured projects: Martian Dynamics — Multi-Agent Data Team; Snowflake Cloud Data Warehouse & Governance; Marketing Campaign Analytics Platform; Advanced SQL Data Processing. Also: WorkVibe — Talent Matching SaaS; Sales Performance Analytics Dashboard; COVID-19 Data Intelligence System; Python Data Engineering Suite; Enterprise Excel Analytics Solutions. Ask about any of them by name.",
       "links": [
         {
           "label": "Projects section",

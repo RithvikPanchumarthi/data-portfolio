@@ -36,11 +36,10 @@ Edit both when relevant:
 
 ### Update header / hero / about copy
 
-- **Hero is the Elias author hero.** Copy lives in `portfolioData.site.eliasHero`; see `CURSOR.md/customization.md` (Hero / about) for the name scale, portrait and letter. Its giant name is the page's only H1.
-- Building with AI stats (`BuilderStats` / `portfolioData.aiStats`) render in their own section after the hero.
+- **Two views, one data module.** Toggle labels live in `portfolioData.site.views`. Workbench copy is `site.workbench` / `workbench` / `pipelines`; Editorial hero copy is `site.eliasHero`. Only the active view mounts an `<h1>`.
+- Building with AI stats (`BuilderStats` / `portfolioData.aiStats`) are a compact strip in Workbench and a full section after Projects in Editorial.
 - About: text + skills from `portfolioData.site.about` only. **No project screenshot plates** — Tableau / COVID / Power BI images stay in `Projects.jsx`. The unverified 30% / 25% pull quote stays removed.
-- The data-oil quote (`site.header.quote`) is the hero intro description. Do not re-add it to the Contact footer.
-- Nav is the Elias navbar (`eliasHero.navLinks`). There is no sticky header and no AI Builder nav item.
+- Workbench nav is `site.header.nav`. Editorial nav is `site.eliasHero.navLinks`. No AI Builder nav item.
 
 ### Colors / type
 

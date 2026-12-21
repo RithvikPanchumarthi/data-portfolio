@@ -1,0 +1,42 @@
+import React from 'react';
+import EliasHero from '../components/EliasHero';
+import About from '../components/About';
+import Experience from '../components/Experience';
+import PipelineArchitecture from '../components/PipelineArchitecture';
+import Projects from '../components/Projects';
+import BuilderStats from '../components/BuilderStats';
+import GitHubActivity from '../components/GitHubActivity';
+import LearningJourney from '../components/LearningJourney';
+import Contact from '../components/Contact';
+import ViewToggle from '../components/ViewToggle';
+import { portfolioData } from '../data/portfolioData.js';
+
+const copy = portfolioData.site.header;
+
+const EditorialView = () => (
+  <>
+    <header className="editorial-chrome">
+      <div className="editorial-chrome-inner">
+        <a href="#top" className="editorial-chrome-brand">
+          {copy.name}
+        </a>
+        <ViewToggle />
+      </div>
+    </header>
+    <main id="main-content">
+      <EliasHero />
+      <About />
+      <Experience />
+      <PipelineArchitecture />
+      <Projects />
+      <section aria-label={portfolioData.site.builder.label} className="pt-24 md:pt-32">
+        <BuilderStats />
+      </section>
+      <GitHubActivity />
+      <LearningJourney />
+      <Contact />
+    </main>
+  </>
+);
+
+export default EditorialView;

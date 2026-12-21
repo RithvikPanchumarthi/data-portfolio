@@ -6,6 +6,7 @@ import SectionHeader from './SectionHeader';
 const { context: pipelineContext, stages: pipelineStages, rails: pipelineRails, defaultStageKey } =
   portfolioData.pipelines;
 const copy = portfolioData.site.pipelines;
+const silverEntities = pipelineStages.find((stage) => stage.key === 'silver')?.entities ?? [];
 
 const toneBar = {
   neutral: 'bg-muted',
@@ -69,9 +70,30 @@ const PipelineArchitecture = () => {
         />
 
         <Reveal>
-          <p className="text-xs text-muted-foreground tracking-widest uppercase mb-8">
-            {pipelineContext.role} · {copy.selectHint}
+          <p className="text-xs text-muted-foreground tracking-widest uppercase mb-6">
+            {copy.caseLabel} · {pipelineContext.role} · {copy.selectHint}
           </p>
+
+          {silverEntities.length > 0 && (
+              <div className="entity-schema mb-8">
+                <p className="text-xs text-muted-foreground tracking-widest uppercase mb-3">
+                  {copy.entitiesLabel}
+                </p>
+                <ul className="flex flex-wrap gap-2" aria-label={copy.entitiesLabel}>
+                  {silverEntities.map((name) => (
+                    <li
+                      key={name}
+                      className="entity-chip px-3 py-1 text-xs tracking-wide text-foreground bg-secondary border border-border rounded-full"
+                    >
+                      {name}
+                    </li>
+                  ))}
+                </ul>
+                {copy.entitiesHint && (
+                  <p className="mt-3 text-sm text-muted-foreground">{copy.entitiesHint}</p>
+                )}
+              </div>
+          )}
 
           <ol
             role="tablist"
@@ -128,7 +150,7 @@ const PipelineArchitecture = () => {
                   <div className="lg:col-span-4">
                     <p className="text-xs text-muted-foreground tracking-widest uppercase mb-3">{copy.layerLabel}</p>
                     <p className="font-display text-5xl text-foreground">{stage.name}</p>
-                    <ul className="flex flex-wrap gap-1.5 mt-6" aria-label="Technologies">
+                    <ul className="flex flex-wrap gap-1.5 mt-6" aria-label={copy.techAria ?? copy.layerLabel}>
                       {stage.tech.map((tech) => (
                         <li
                           key={tech}

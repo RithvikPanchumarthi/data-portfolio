@@ -179,7 +179,7 @@ const Projects = () => {
         <div
           className="filter-scroller flex gap-3 mb-12 lg:mb-20 -mx-2 px-2 py-2 overflow-x-auto md:flex-wrap md:overflow-visible"
           role="group"
-          aria-label="Filter projects"
+          aria-label={copy.filterAria}
         >
           {filters.map((option) => {
             const active = filter === option.key;
@@ -237,7 +237,7 @@ const Projects = () => {
                 <p className="text-muted-foreground leading-relaxed text-sm lg:text-base mb-5">
                   {project.description}
                 </p>
-                <ul className="flex flex-wrap gap-1.5 mb-7" aria-label="Technologies">
+                <ul className="flex flex-wrap gap-1.5 mb-7" aria-label={copy.techAria}>
                   {project.technologies.map((tech) => (
                     <li
                       key={tech}

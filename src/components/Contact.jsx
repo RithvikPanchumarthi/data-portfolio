@@ -41,7 +41,7 @@ const FieldLabel = ({ htmlFor, label }) => {
 
 const FieldError = ({ id, children }) => (
   <p id={id} className="field-error mt-2 text-sm">
-    <span role="img" aria-label="Error">⚠</span> {children}
+    <span aria-hidden="true">⚠</span> {children}
   </p>
 );
 
@@ -312,7 +312,7 @@ const Contact = () => {
               )}
               {submitStatus === 'error' && (
                 <p className="field-error-box text-sm border-l-2 pl-4">
-                  <span role="img" aria-label="Error">⚠</span> {copy.errorMessage}
+                  <span aria-hidden="true">⚠</span> {copy.errorMessage}
                 </p>
               )}
             </div>

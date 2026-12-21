@@ -50,8 +50,8 @@ const SkillMark = ({ logos: markLogos, Icon, color }) => (
 );
 
 const About = () => (
-  <section id="about">
-    <div className="section-padding">
+    <section id="about">
+    <div className="section-padding-tight">
       <div className="container-max">
         <SectionHeader label={about.label} />
 

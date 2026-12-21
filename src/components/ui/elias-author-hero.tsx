@@ -1,16 +1,16 @@
-'use client'
-
 /**
  * Elias: an editorial author hero. A giant outlined name, a cut-out portrait, a hardcover book carousel, a letter
  * to tomorrow that writes itself, an ink splash intro and an ink-spotlight cursor.
  *
  * Vendored from the Elias template. Local changes (keep them when pulling upstream updates):
+ * - no `'use client'` (Vite / Rollup warn on module-level Next.js directives)
  * - imports from 'framer-motion' (v11) instead of 'motion/react', so no extra dependency
  * - root wrapper is a <div>, not <main> (the app already renders <main>)
  * - Tailwind v3: h-19 became h-[76px]
  * - portrait <img> uses lowercase fetchpriority (React 18 warns on fetchPriority)
  * - nameScale prop (--ea-first-scale / --ea-last-scale) so longer names than ELIAS / MONROE fit
  * - without a portrait, the mobile paper block is hidden (.ea-no-portrait)
+ * - :focus-visible rings on nav links, logo, and CTA; five-item nav (About / Experience / Pipelines / Projects / Contact)
  *
  * Content lives in props (see EliasProps). The site wiring is src/components/EliasHero.jsx.
  * Fonts: Inter (900), Figtree (300-600) and IBM Plex Mono (400), loaded in index.html.
@@ -1852,14 +1852,14 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 /**
- * Navbar below 1024px: the logo centred on the first row with the contact button at its right end, and the four
- * links spread across the second row with equal space between them (the two link lists dissolve into the grid,
- * which spaces its four columns evenly). From 1024px it becomes a single row.
+ * Navbar below 1024px: the logo centred on the first row with the contact button at its right end, and the
+ * links wrapping across the second row (the two link lists dissolve into the grid). From 640px it becomes
+ * a single row around the wordmark.
  */
 .ea-nav {
   container-type: inline-size;
   display: grid;
-  grid-template-columns: repeat(4, auto);
+  grid-template-columns: repeat(3, auto);
   justify-content: space-between;
   align-items: center;
   row-gap: 6px;
@@ -1949,6 +1949,12 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   letter-spacing: 0.06em;
 }
 
+.ea-nav-link:focus-visible,
+.ea-nav-logo:focus-visible {
+  outline: 2px solid var(--color-ea-ink);
+  outline-offset: 3px;
+}
+
 .ea-nav-link[aria-current='page']::before {
   content: '';
   width: 6px;
@@ -2015,12 +2021,18 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 @media (min-width: 1024px) {
   .ea-nav {
-    --ea-nav-gap: clamp(36px, 64 * var(--ea-nav-u), 80px);
+    --ea-nav-gap: clamp(20px, 40 * var(--ea-nav-u), 48px);
   }
 }
 
-/* The navbar's status note needs the room a wider screen gives, so it appears from 1280px */
-@media (min-width: 1280px) {
+@media (min-width: 1440px) {
+  .ea-nav {
+    --ea-nav-gap: clamp(28px, 52 * var(--ea-nav-u), 64px);
+  }
+}
+
+/* Status shares the left grid with three nav links; wait until they have room. */
+@media (min-width: 1600px) {
   .ea-nav-status {
     grid-area: left;
     justify-self: start;
