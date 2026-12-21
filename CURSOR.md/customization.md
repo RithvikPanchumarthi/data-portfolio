@@ -62,7 +62,8 @@ Never invent values: a `null` stat or empty list keeps its tile or section hidde
 - The hero's colors and fonts are its own `--color-ea-*` / `--font-ea-*` tokens in `BLOCK_CSS` inside `src/components/ui/elias-author-hero.tsx`.
 - About is text + skills from `portfolioData.site.about`. Skills use `logos` keys (`logos.js`) or a Lucide `icon` key. The unverified 30% / 25% pull quote stays removed. Project screenshots belong in `Projects.jsx` only.
 - The data-oil quote is the hero intro description, not the Contact footer.
-- Nav is the Elias navbar (`eliasHero.navLinks`); there is no sticky header and no AI Builder item.
+- Nav is the Elias navbar (`eliasHero.navLinks`: About, Experience, Pipelines, Projects, Contact); there is no sticky header and no AI Builder item. Building with AI renders after Projects.
+- `index.html` also has JSON-LD `Person` aligned with `profile.headline`.
 
 ## Contact information
 

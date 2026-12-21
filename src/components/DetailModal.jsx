@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from 'react';
+import { portfolioData } from '../data/portfolioData.js';
 
-const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const copy = portfolioData.site.modal;
+const FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
 
 /**
  * Accessible detail dialog shared by project and repo cards.
@@ -11,7 +13,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
 const Architecture = ({ flow, controls = [] }) => (
   <figure className="mt-8 border border-border bg-background p-4 sm:p-6">
     <figcaption className="text-xs text-muted-foreground tracking-widest uppercase mb-4">
-      Architecture
+      {copy.architectureLabel}
     </figcaption>
     <ol className="flex flex-col sm:flex-row sm:items-stretch gap-2">
       {flow.map((step, index) => (
@@ -96,10 +98,10 @@ const DetailModal = ({ item, onClose }) => {
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close details"
+          aria-label={copy.closeLabel}
           className="absolute top-4 right-4 text-sm text-muted-foreground hover:text-accent transition-colors"
         >
-          Close
+          {copy.close}
         </button>
 
         <h3 id="detail-modal-title" className="text-2xl md:text-3xl font-light text-foreground pr-16">

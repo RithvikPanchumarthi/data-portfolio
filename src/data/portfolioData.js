@@ -57,6 +57,7 @@ export const portfolioData = {
         "start": "Sep 2025",
         "end": "Oct 2025",
         "location": null,
+        // Hidden from Experience until the owner supplies GCP Dataproc wording.
         "highlights": []
       },
       {
@@ -79,8 +80,8 @@ export const portfolioData = {
         "location": "Orlando, Florida, United States",
         "highlights": [
           "Built Power BI dashboards and Azure Analysis Services models for leadership KPI tracking.",
-          "Added data validation rules and Azure Purview governance, reducing data discrepancies by 15%.",
-          "Automated SQL and Power BI reporting, speeding student feedback turnaround by 40%."
+          "Added data validation rules and Azure Purview governance to reduce data discrepancies.",
+          "Automated SQL and Power BI reporting to speed student feedback turnaround."
         ]
       },
       {
@@ -90,8 +91,8 @@ export const portfolioData = {
         "end": "Dec 2022",
         "location": "St Cloud, Minnesota, United States",
         "highlights": [
-          "Automated course evaluation reporting with SQL and Python, cutting report generation time by 60%.",
-          "Built Tableau dashboards that helped faculty improve student engagement by 15%."
+          "Automated course evaluation reporting with SQL and Python to shorten report generation time.",
+          "Built Tableau dashboards that helped faculty track student engagement."
         ]
       },
       {
@@ -103,8 +104,8 @@ export const portfolioData = {
         "highlights": [
           "Engineered AWS ETL workflows with Glue, S3 and Redshift, with Snowflake as the primary data warehouse.",
           "Orchestrated pipelines with Apache Airflow on AWS, plus Lambda and Step Functions for serverless ingestion and validation.",
-          "Tuned Snowflake and Redshift schemas and queries for 30% faster response times.",
-          "Built Power BI and Tableau dashboards on Snowflake data, increasing marketing campaign responsiveness by 70%."
+          "Tuned Snowflake and Redshift schemas and queries to improve response times.",
+          "Built Power BI and Tableau dashboards on Snowflake data for marketing campaign reporting."
         ]
       }
     ],
@@ -126,17 +127,20 @@ export const portfolioData = {
       {
         "name": "Microsoft Azure DP-203",
         "issuer": "Microsoft",
-        "date": null
+        "date": null,
+        "featured": true
       },
       {
         "name": "Microsoft Azure DP-900",
         "issuer": "Microsoft",
-        "date": null
+        "date": null,
+        "featured": true
       },
       {
         "name": "Microsoft DP-600",
         "issuer": "Microsoft",
-        "date": null
+        "date": null,
+        "featured": true
       },
       {
         "name": "DataOps with Apache Iceberg using Spark, Nessie, and Dremio",
@@ -152,20 +156,59 @@ export const portfolioData = {
         "name": "Microsoft Excel Skills Virtual Experience Program",
         "issuer": null,
         "date": null
-      },
-      {
-        "name": "Google Analytics Beginner",
-        "issuer": null,
-        "date": null
-      },
-      {
-        "name": "30-Minute Resume Refresh",
-        "issuer": null,
-        "date": null
       }
     ]
   },
   "projects": [
+    {
+      "id": 9,
+      "title": "Martian Dynamics — Multi-Agent Data Team",
+      "description": "A multi-agent data team: an orchestrator coordinates Architect, Engineer, Analyst, BI, Data Scientist, ML Engineer and QA bots that build a DuckDB medallion pipeline (bronze, silver and gold star schema) with automated QA gates. The showcase is the Mars Warehouse #88 demo on synthetic data: members, bulk products, sales, inventory, Earth-to-Mars supply shipments, an emergency-stock dashboard and a 30-day forecast.",
+      "technologies": [
+        "DuckDB",
+        "Data Warehousing",
+        "Medallion Architecture",
+        "Star Schema",
+        "Multi-Agent Orchestration",
+        "Data Quality Gates",
+        "Forecasting"
+      ],
+      "architecture": {
+        "flow": [
+          {
+            "label": "Orchestrator",
+            "note": "Coordinates Architect, Engineer, Analyst, BI, Data Scientist, ML Engineer and QA bots"
+          },
+          {
+            "label": "BRONZE",
+            "note": "Raw synthetic Mars Warehouse #88 data"
+          },
+          {
+            "label": "SILVER",
+            "note": "Middle medallion layer"
+          },
+          {
+            "label": "GOLD",
+            "note": "Star schema in DuckDB"
+          }
+        ],
+        "controls": [
+          {
+            "label": "QA gates",
+            "note": "Automated checks run by the QA bot"
+          },
+          {
+            "label": "Outputs",
+            "note": "Emergency-stock dashboard and 30-day forecast"
+          },
+          {
+            "label": "Data",
+            "note": "Synthetic demo: members, bulk products, sales, inventory, Earth-to-Mars shipments"
+          }
+        ]
+      },
+      "featured": true
+    },
     {
       "id": 7,
       "title": "Snowflake Cloud Data Warehouse & Governance",
@@ -221,22 +264,23 @@ export const portfolioData = {
       "featured": true
     },
     {
-      "id": 5,
-      "title": "COVID-19 Data Intelligence System",
-      "description": "Developed a full-stack analytics pipeline using Python, Pandas, and SQLite to process and analyze COVID-19 spread and vaccination trends across multiple regions. Implemented optimized SQL queries and data extraction processes that increased insight accuracy by 30%, supporting more reliable public health recommendations.",
+      "id": 4,
+      "title": "Marketing Campaign Analytics Platform",
+      "description": "Engineered an end-to-end analytics solution combining data pipeline development with advanced visualization capabilities. Built robust ETL processes to clean and transform Airbnb dataset, then created comprehensive Tableau dashboards that enabled marketing teams to identify high-value demographics and optimize campaign targeting strategies.",
       "technologies": [
-        "Python",
-        "SQL",
-        "Pandas",
-        "SQLite",
-        "Data Analysis",
-        "Statistical Analysis"
+        "Tableau",
+        "ETL Pipelines",
+        "Data Cleaning",
+        "Business Intelligence",
+        "Campaign Analytics",
+        "Visualization"
       ],
-      "github": "https://github.com/RithvikPanchumarthi/WorkwithSQL/blob/main/SQL.ipynb",
-      "image": "/data-portfolio/Data-Exploration.jpg",
+      "github": "https://public.tableau.com/app/profile/rithvik.sai.panchumarthi",
+      "demo": "https://public.tableau.com/app/profile/rithvik.sai.panchumarthi",
+      "image": "/data-portfolio/TABLEAU.jpg",
       "imageSize": {
-        "width": 556,
-        "height": 419
+        "width": 2695,
+        "height": 1414
       },
       "featured": true
     },
@@ -258,69 +302,6 @@ export const portfolioData = {
         "height": 456
       },
       "featured": true
-    },
-    {
-      "id": 1,
-      "title": "Python Data Engineering Suite",
-      "description": "Advanced data manipulation and web scraping projects featuring automated data collection, processing, and analysis. Implemented scalable Python solutions for Amazon price tracking and cryptocurrency analysis using modern data science libraries and best practices.",
-      "technologies": [
-        "Python",
-        "Pandas",
-        "NumPy",
-        "Matplotlib",
-        "Seaborn",
-        "Web Scraping",
-        "API Integration"
-      ],
-      "github": "https://github.com/RithvikPanchumarthi/python",
-      "image": "/data-portfolio/Python.png",
-      "imageSize": {
-        "width": 1031,
-        "height": 496
-      },
-      "featured": true
-    },
-    {
-      "id": 4,
-      "title": "Marketing Campaign Analytics Platform",
-      "description": "Engineered an end-to-end analytics solution combining data pipeline development with advanced visualization capabilities. Built robust ETL processes to clean and transform Airbnb dataset, then created comprehensive Tableau dashboards that enabled marketing teams to identify high-value demographics and optimize campaign targeting strategies.",
-      "technologies": [
-        "Tableau",
-        "ETL Pipelines",
-        "Data Cleaning",
-        "Business Intelligence",
-        "Campaign Analytics",
-        "Visualization"
-      ],
-      "github": "https://public.tableau.com/app/profile/rithvik.sai.panchumarthi",
-      "demo": "https://public.tableau.com/app/profile/rithvik.sai.panchumarthi",
-      "image": "/data-portfolio/TABLEAU.jpg",
-      "imageSize": {
-        "width": 2695,
-        "height": 1414
-      },
-      "featured": false
-    },
-    {
-      "id": 6,
-      "title": "Sales Performance Analytics Dashboard",
-      "description": "Transformed raw customer data through comprehensive cleaning and validation processes in Excel, significantly improving data reliability for downstream financial analysis. Designed and deployed interactive Power BI dashboards that visualized sales performance across multiple dimensions, resulting in 25% increased stakeholder engagement.",
-      "technologies": [
-        "Power BI",
-        "Excel",
-        "DAX",
-        "Data Modeling",
-        "KPI Dashboards",
-        "Financial Analysis",
-        "Visualization"
-      ],
-      "github": "https://github.com/RithvikPanchumarthi/Visualization_with_PowerBI",
-      "image": "/data-portfolio/Power_BI.jpg",
-      "imageSize": {
-        "width": 474,
-        "height": 266
-      },
-      "featured": false
     },
     {
       "id": 8,
@@ -346,51 +327,64 @@ export const portfolioData = {
       "featured": false
     },
     {
-      "id": 9,
-      "title": "Martian Dynamics — Multi-Agent Data Team",
-      "description": "A multi-agent data team: an orchestrator coordinates Architect, Engineer, Analyst, BI, Data Scientist, ML Engineer and QA bots that build a DuckDB medallion pipeline (bronze, silver and gold star schema) with automated QA gates. The showcase is the Mars Warehouse #88 demo on synthetic data: members, bulk products, sales, inventory, Earth-to-Mars supply shipments, an emergency-stock dashboard and a 30-day forecast.",
+      "id": 6,
+      "title": "Sales Performance Analytics Dashboard",
+      "description": "Transformed raw customer data through comprehensive cleaning and validation processes in Excel, improving data reliability for downstream financial analysis. Designed and deployed interactive Power BI dashboards that visualized sales performance across multiple dimensions.",
       "technologies": [
-        "DuckDB",
-        "Data Warehousing",
-        "Medallion Architecture",
-        "Star Schema",
-        "Multi-Agent Orchestration",
-        "Data Quality Gates",
-        "Forecasting"
+        "Power BI",
+        "Excel",
+        "DAX",
+        "Data Modeling",
+        "KPI Dashboards",
+        "Financial Analysis",
+        "Visualization"
       ],
-      "architecture": {
-        "flow": [
-          {
-            "label": "Orchestrator",
-            "note": "Coordinates Architect, Engineer, Analyst, BI, Data Scientist, ML Engineer and QA bots"
-          },
-          {
-            "label": "BRONZE",
-            "note": "Raw synthetic Mars Warehouse #88 data"
-          },
-          {
-            "label": "SILVER",
-            "note": "Middle medallion layer"
-          },
-          {
-            "label": "GOLD",
-            "note": "Star schema in DuckDB"
-          }
-        ],
-        "controls": [
-          {
-            "label": "QA gates",
-            "note": "Automated checks run by the QA bot"
-          },
-          {
-            "label": "Outputs",
-            "note": "Emergency-stock dashboard and 30-day forecast"
-          },
-          {
-            "label": "Data",
-            "note": "Synthetic demo: members, bulk products, sales, inventory, Earth-to-Mars shipments"
-          }
-        ]
+      "github": "https://github.com/RithvikPanchumarthi/Visualization_with_PowerBI",
+      "image": "/data-portfolio/Power_BI.jpg",
+      "imageSize": {
+        "width": 474,
+        "height": 266
+      },
+      "featured": false
+    },
+    {
+      "id": 5,
+      "title": "COVID-19 Data Intelligence System",
+      "description": "Developed a full-stack analytics pipeline using Python, Pandas, and SQLite to process and analyze COVID-19 spread and vaccination trends across multiple regions. Implemented optimized SQL queries and data extraction processes supporting more reliable public health recommendations.",
+      "technologies": [
+        "Python",
+        "SQL",
+        "Pandas",
+        "SQLite",
+        "Data Analysis",
+        "Statistical Analysis"
+      ],
+      "github": "https://github.com/RithvikPanchumarthi/WorkwithSQL/blob/main/SQL.ipynb",
+      "image": "/data-portfolio/Data-Exploration.jpg",
+      "imageSize": {
+        "width": 556,
+        "height": 419
+      },
+      "featured": false
+    },
+    {
+      "id": 1,
+      "title": "Python Data Engineering Suite",
+      "description": "Advanced data manipulation and web scraping projects featuring automated data collection, processing, and analysis. Implemented scalable Python solutions for Amazon price tracking and cryptocurrency analysis using modern data science libraries and best practices.",
+      "technologies": [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "Seaborn",
+        "Web Scraping",
+        "API Integration"
+      ],
+      "github": "https://github.com/RithvikPanchumarthi/python",
+      "image": "/data-portfolio/Python.png",
+      "imageSize": {
+        "width": 1031,
+        "height": 496
       },
       "featured": false
     },
@@ -413,6 +407,7 @@ export const portfolioData = {
       "featured": false
     }
   ],
+
   "pipelines": {
     "context": {
       "role": "Senior Data Engineer, Curi",
@@ -450,6 +445,15 @@ export const portfolioData = {
         "name": "Silver",
         "tone": "silver",
         "summary": "Cleaned, conformed entity tables.",
+        "entities": [
+          "entity",
+          "address",
+          "phone",
+          "claim",
+          "policy",
+          "risk",
+          "coverage"
+        ],
         "points": [
           "10+ SQL conversion notebooks with DDL and INSERT pipelines populate silver Delta tables: entity, address, phone, claim, policy, risk and coverage.",
           "Anti-joins and ROW_NUMBER() partitioning prevent fan-out and duplicates in high-volume insurance transformations."
@@ -611,7 +615,7 @@ export const portfolioData = {
       "tableau": "https://public.tableau.com/app/profile/rithvik.sai.panchumarthi"
     },
     "header": {
-      "identity": "Rithvik Panchumarthi | Agentic Data Engineer",
+      "identity": "Rithvik Panchumarthi | Senior Data Engineer",
       "quote": "Data is the new oil, but unlike oil, data is reusable and grows more valuable with use.",
       "socialLinks": [
         {
@@ -638,7 +642,7 @@ export const portfolioData = {
         "label": "Resume & Links"
       }
     },
-    // Elias author hero (src/components/EliasHero.jsx). Placeholder copy until the owner personalizes it.
+    // Elias author hero (src/components/EliasHero.jsx).
     // The quote, resume link and social links are read from site.header / site.hero, and the books
     // from the featured projects, so only hero-specific values live here.
     "eliasHero": {
@@ -649,6 +653,7 @@ export const portfolioData = {
       "navLinks": {
         "left": [
           { "label": "About", "href": "#about" },
+          { "label": "Experience", "href": "#experience" },
           { "label": "Pipelines", "href": "#pipelines" }
         ],
         "right": [
@@ -659,15 +664,15 @@ export const portfolioData = {
       "navCtaLabel": "Resume",
       "navStatus": { "label": "Now", "detail": "Senior Data Engineer, Curi" },
       "intro": {
-        "roles": ["Senior Data Engineer", "Minneapolis"],
-        "headline": ["Scalable data solutions,", "complex datasets,", "actionable insights."]
+        "roles": ["Senior Data Engineer", "Curi"],
+        "headline": ["Databricks medallion platforms,", "silver insurance entities,", "gold after the checks."]
       },
       // Featured project ids, in carousel order, with hand-set cover lines and cover art.
       "books": [
+        { "projectId": 9, "coverLines": ["Mar-", "tian", "Dy-", "namics"], "art": "path", "colors": { "cover": "#e2daf0", "type": "#171412", "spine": "#b4a6d8" } },
         { "projectId": 7, "coverLines": ["Snow-", "flake", "ware-", "house"], "art": "days", "colors": { "cover": "#d3e6f1", "type": "#171412", "spine": "#a3c8de" } },
-        { "projectId": 5, "coverLines": ["Covid", "data", "intel-", "ligence"], "art": "sunrise", "colors": { "cover": "#f8dccb", "type": "#171412", "spine": "#ff9f80" } },
-        { "projectId": 2, "coverLines": ["Advan-", "ced", "SQL"], "art": "lamp", "colors": { "cover": "#d3e3d2", "type": "#171412", "spine": "#8fb59a" } },
-        { "projectId": 1, "coverLines": ["Python", "data", "engin-", "eering"], "art": "path", "colors": { "cover": "#e2daf0", "type": "#171412", "spine": "#b4a6d8" } }
+        { "projectId": 4, "coverLines": ["Cam-", "paign", "ana-", "lytics"], "art": "sunrise", "colors": { "cover": "#f8dccb", "type": "#171412", "spine": "#ff9f80" } },
+        { "projectId": 2, "coverLines": ["Advan-", "ced", "SQL"], "art": "lamp", "colors": { "cover": "#d3e3d2", "type": "#171412", "spine": "#8fb59a" } }
       ],
       "bookLabel": "Featured project",
       "bookChapter": "Built with",
@@ -803,6 +808,7 @@ export const portfolioData = {
       "educationTitle": "EDUCATION",
       "certificationsLabel": "Credentials",
       "certificationsTitle": "CERTIFICATIONS",
+      "featuredCertsLabel": "Microsoft data engineering",
       "certifiedPrefix": "Certified",
       "linkedinCta": "Full profile on LinkedIn"
     },
@@ -814,7 +820,11 @@ export const portfolioData = {
       ],
       "selectHint": "select a layer",
       "tablistLabel": "Medallion pipeline layers",
-      "layerLabel": "Layer"
+      "layerLabel": "Layer",
+      "techAria": "Technologies",
+      "caseLabel": "Curi case",
+      "entitiesLabel": "Silver-layer entities",
+      "entitiesHint": "Seven verified Delta tables from the Curi medallion platform."
     },
     "projects": {
       "label": "Selected work",
@@ -829,6 +839,8 @@ export const portfolioData = {
       "resultsLabel": "Showing {count} of {total} projects",
       "emptyLabel": "No projects match this filter yet.",
       "newTabLabel": "(opens in a new tab)",
+      "filterAria": "Filter projects",
+      "techAria": "Technologies",
       "filters": [
         {
           "key": "all",
@@ -841,7 +853,7 @@ export const portfolioData = {
         {
           "key": "pipelines",
           "label": "Pipelines & Warehousing",
-          "pattern": "etl|warehous|snowflake|pipeline|data validation"
+          "pattern": "etl|warehous|snowflake|pipeline|data validation|medallion|duckdb|star schema"
         },
         {
           "key": "sql",
@@ -991,6 +1003,45 @@ export const portfolioData = {
       "footerName": "Rithvik Panchumarthi",
       "footerCredit": "Built with React & Tailwind CSS.",
       "linkedinCta": "Follow me on LinkedIn for data engineering updates"
+    },
+    "a11y": {
+      "skipToContent": "Skip to content"
+    },
+    "github": {
+      "label": "Public work",
+      "title": "GITHUB",
+      "subtitle": "Synced from my public repositories, most recently pushed first.",
+      "filterAria": "Filter repositories by language",
+      "allLanguages": "All",
+      "noLanguage": "No primary language",
+      "pushedPrefix": "last pushed",
+      "detailsLabel": "Details",
+      "repoLabel": "Repo",
+      "showFewer": "Show fewer",
+      "showAll": "Show all {count} repositories",
+      "noReadme": "No README yet.",
+      "viewOnGitHub": "View on GitHub",
+      "liveSite": "Live site",
+      "syncedPrefix": "Synced",
+      "syncedFrom": "from"
+    },
+    "chat": {
+      "dialogLabel": "Ask about Rithvik",
+      "title": "Ask about Rithvik",
+      "subtitle": "Answers come from this site's content",
+      "closeLabel": "Close chat",
+      "close": "Close",
+      "openLabel": "Ask about Rithvik",
+      "open": "Ask about me",
+      "thinking": "Thinking…",
+      "inputLabel": "Your question",
+      "placeholder": "Ask anything about Rithvik...",
+      "sendLabel": "Send"
+    },
+    "modal": {
+      "architectureLabel": "Architecture",
+      "closeLabel": "Close details",
+      "close": "Close"
     }
   }
 };

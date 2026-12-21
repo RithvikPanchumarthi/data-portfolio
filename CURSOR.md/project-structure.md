@@ -12,8 +12,8 @@ data-portfolio/
 ├── src/
 │   ├── components/
 │   │   ├── GrainOverlay.jsx # Film-grain overlay
-│   │   ├── ChatWidget.jsx   # “Ask about me” bubble + dark chat panel (lazy-loaded after the intro)
-│   │   ├── PoolIntro.jsx    # 2 s full-screen pool intro on load (skip on click / key), before the Elias splash
+│   │   ├── ChatWidget.jsx   # “Ask about me” bubble + dark chat panel (lazy-loaded)
+│   │   ├── PoolIntro.jsx    # Optional WebGL pool overlay; not in the default landing flow
 │   │   ├── EliasHero.jsx    # Maps portfolioData.site.eliasHero + featured projects into the Elias hero
 │   │   ├── About.jsx        # Editorial about + skills list (no project plates)
 │   │   ├── Experience.jsx   # LinkedIn data; hidden until portfolioData.profile is filled
@@ -21,7 +21,7 @@ data-portfolio/
 │   │   ├── Projects.jsx
 │   │   ├── GitHubActivity.jsx
 │   │   ├── LearningJourney.jsx
-│   │   ├── BuilderStats.jsx # Cursor / AI stats; own section right after the hero
+│   │   ├── BuilderStats.jsx # Cursor / AI stats; own section after Projects
 │   │   ├── Contact.jsx      # Formspree form + footer
 │   │   ├── DetailModal.jsx  # Shared accessible modal
 │   │   ├── Reveal.jsx       # Framer Motion scroll-reveal wrapper
@@ -53,6 +53,7 @@ data-portfolio/
 | Project cards, profile, pipelines, learning, AI stats, section copy | `src/data/portfolioData.js` |
 | GitHub section data | `npm run sync:github` (never edit `src/data/github.json`) |
 | Brand logos | `src/data/logos.js` and `src/assets/logos/` |
-| Nav items / section order | `sections` in `src/App.jsx` |
+| Nav items | `portfolioData.site.eliasHero.navLinks` |
+| Section order | `src/App.jsx` |
 | Colors / type | `tailwind.config.js`, `src/index.css` |
 | Deploy base path | `vite.config.js` |

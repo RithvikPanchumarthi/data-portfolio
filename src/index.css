@@ -171,8 +171,28 @@
  * filter view transitions (group-element-transitions, dynamic-sort).
  * ------------------------------------------------------------------------- */
 
+/* Skip link: first focusable control, on-screen only when focused. */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  z-index: 100;
+  padding: 0.5rem 0.75rem;
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+  transform: translateY(-120%);
+  transition: transform 150ms ease-out;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0.75rem);
+  outline: 2px solid hsl(var(--accent));
+  outline-offset: 3px;
+}
+
 /* Keyboard focus: charcoal on cream (well over 3:1); hidden on mouse clicks. */
-:where(.projects-section, .contact-section, .pipelines-section) :where(a, button, [role="tabpanel"]):focus-visible {
+:where(a, button, input, textarea, select, [role="tab"], [role="tabpanel"], [role="dialog"] button):focus-visible {
   outline: 2px solid hsl(var(--foreground));
   outline-offset: 3px;
   border-radius: 2px;
@@ -531,4 +551,9 @@ a.contact-row:is(:hover, :focus-visible) .contact-row-value {
   .stage-tab {
     transition: none;
   }
+}
+
+.entity-chip {
+  border-color: hsl(var(--silver));
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }

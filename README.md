@@ -1,203 +1,106 @@
-# Rithvik Panchumarthi - Data Portfolio
+# Rithvik Panchumarthi — Data Portfolio
 
-A modern, responsive portfolio website built with React, Vite, and Tailwind CSS showcasing data engineering expertise and projects.
+A cream-light editorial SPA for hiring managers: Senior Data Engineer & AI Data Platform Engineer work, built with React 18, Vite 4, and Tailwind 3.
 
-## 🌐 Live Demo
+## Live site
 
-Visit the live site: [https://rithvikpanchumarthi.github.io/data-portfolio/](https://rithvikpanchumarthi.github.io/data-portfolio/)
+[https://rithvikpanchumarthi.github.io/data-portfolio/](https://rithvikpanchumarthi.github.io/data-portfolio/)
 
-## 🚀 Features
+Vite `base` is `/data-portfolio/`. Local URLs must include that path.
 
-- **Modern React Architecture**: Component-based structure for maintainability
-- **Responsive Design**: Mobile-first approach with Tailwind CSS
-- **Smooth Animations**: Fade-in and slide-up effects for better UX
-- **Interactive Project Filtering**: Filter projects by technology and category
-- **Functional Contact Form**: Integrated with Formspree for email submissions
-- **Analytics Integration**: Google Analytics and Microsoft Clarity tracking
-- **Performance Optimized**: Built with Vite for fast development and builds
+## Stack
 
-## 🛠 Tech Stack
+- React 18 + Vite 4 + Tailwind 3
+- Framer Motion (hero splash + reveals)
+- Lucide React
+- Formspree (`portfolioData.site.contact.formspreeUrl`)
+- Google Analytics `G-HSZSSRQ2ST` and Microsoft Clarity (both in `index.html`)
 
-- **React 18** - Modern React with hooks
-- **Vite** - Fast build tool and dev server
-- **Tailwind CSS** - Utility-first CSS framework
-- **Lucide React** - Beautiful icon library
-- **Formspree** - Form handling service
+No backend, no database. Content lives in `src/data/portfolioData.js`.
 
-## 📋 Prerequisites
+## Prerequisites
 
-Before running this project, make sure you have:
+- Node.js 18+
+- npm
 
-- **Node.js** (version 18 or higher)
-- **npm** or **yarn** package manager
-
-### Installing Node.js
-
-**macOS (using Homebrew):**
-```bash
-brew install node
-```
-
-**Alternative - Download from official site:**
-Visit [nodejs.org](https://nodejs.org/) and download the LTS version.
-
-## 🚀 Getting Started
-
-1. **Navigate to the project directory:**
-   ```bash
-   cd portfolio-react
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server:**
-   ```bash
-   npm run dev
-   ```
-
-4. **Open your browser and visit:**
-   ```
-   http://localhost:5173
-   ```
-
-## 📁 Project Structure
-
-```
-portfolio-react/
-├── public/
-│   └── images/          # Project images and assets
-├── src/
-│   ├── components/      # React components
-│   │   ├── Header.jsx   # Navigation header
-│   │   ├── Hero.jsx     # Hero section
-│   │   ├── About.jsx    # About section
-│   │   ├── Projects.jsx # Projects showcase
-│   │   └── Contact.jsx  # Contact form
-│   ├── data/
-│   │   ├── portfolioData.js  # Profile, projects, pipelines, copy
-│   │   ├── github.json       # Generated GitHub snapshot
-│   │   └── logos.js          # Brand SVG import map
-│   ├── App.jsx          # Main app component
-│   ├── main.jsx         # React entry point
-│   └── index.css        # Global styles
-├── package.json         # Dependencies and scripts
-├── tailwind.config.js   # Tailwind configuration
-└── vite.config.js       # Vite configuration
-```
-
-## 🎨 Customization
-
-### Adding New Projects
-
-Edit `portfolioData.projects` in `src/data/portfolioData.js` to add or modify projects:
-
-```javascript
-{
-  id: 7,
-  title: "Your New Project",
-  description: "Project description...",
-  technologies: ["React", "Node.js", "MongoDB"],
-  github: "https://github.com/username/repo",
-  image: "/images/your-project.jpg",
-  featured: false
-}
-```
-
-### Updating Contact Information
-
-Modify contact details in `portfolioData.site.contact` and `portfolioData.site.header` (`src/data/portfolioData.js`).
-
-### Customizing Colors
-
-Update the color scheme in `tailwind.config.js`:
-
-```javascript
-colors: {
-  primary: {
-    50: '#eff6ff',
-    500: '#3b82f6',
-    600: '#2563eb',
-    700: '#1d4ed8',
-  }
-}
-```
-
-## 🚀 Deployment
-
-### Build for Production
+## Getting started
 
 ```bash
-npm run build
-```
-
-This creates a `dist` folder with optimized production files.
-
-### Deploy to GitHub Pages
-
-Pushes to `main` deploy through `.github/workflows/deploy.yml` (GitHub Actions, Pages `build_type: workflow`). The workflow also runs weekly and on manual dispatch. There is no `gh-pages` package or Netlify config.
-
-## 📊 Analytics
-
-The portfolio includes:
-- **Google Analytics 4** for traffic analysis
-- **Microsoft Clarity** for user behavior insights
-- **Form submission tracking** for contact form interactions
-
-## 🔧 Development Commands
-
-```bash
-# Start development server
+npm install
 npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
-
-# Install new dependency
-npm install package-name
-
-# Update dependencies
-npm update
 ```
 
-## 🎯 Performance Features
+Open the URL Vite prints, including the base path (default `http://localhost:5173/data-portfolio/`). If 5173 is taken, Vite falls forward (5174, …).
 
-- **Code Splitting**: Automatic code splitting with Vite
-- **Image Optimization**: Optimized image loading
-- **CSS Purging**: Unused CSS removed in production
-- **Modern JavaScript**: ES6+ features with automatic polyfills
+```bash
+npm run build
+npm run preview
+```
 
-## 📱 Responsive Design
+`index.html` asset hrefs use root paths such as `/favicon.svg`. Vite prepends the base. Do not write `%BASE_URL%` there (Vite 4 would double-prefix in dev).
 
-The portfolio is fully responsive with breakpoints:
-- **Mobile**: 320px - 767px
-- **Tablet**: 768px - 1023px
-- **Desktop**: 1024px and above
+## Scripts
 
-## 🤝 Contributing
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Vite dev server |
+| `npm run build` | Production build to `dist/` |
+| `npm run preview` | Serve `dist/` |
+| `npm run sync:github` | Refresh `src/data/github.json` from the GitHub API |
+| `npm run build:knowledge` | Rebuild `src/data/knowledge.json` for the chat widget |
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
+## Layout
 
-## 📄 License
+The Elias author hero is the top of the page (its own navbar, giant name H1, orange/ink palette). There is no sticky header. The rest of the site is cream-light editorial.
 
-This project is open source and available under the [MIT License](LICENSE).
+Section order: Hero → About → Experience → Pipelines → Projects → Building with AI → GitHub → Learning → Contact.
 
-## 📞 Support
+Deep links (`#pipelines`, `#projects`, `#contact`) resolve on first paint. The WebGL pool intro is not in the default landing flow.
 
-For questions or support, reach out via:
+## Source layout
+
+```
+data-portfolio/
+├── public/                  # Static assets (favicon, og-image, project images)
+├── scripts/
+│   ├── sync-github.mjs
+│   └── build_knowledge.py
+├── src/
+│   ├── components/          # Sections + shared UI (EliasHero, Experience, …)
+│   │   └── ui/              # Vendored Elias hero, chat border-beam
+│   ├── data/
+│   │   ├── portfolioData.js # Profile, projects, pipelines, copy
+│   │   ├── github.json      # Generated GitHub snapshot
+│   │   ├── knowledge.json   # Generated chat answers
+│   │   └── logos.js         # Brand SVG import map
+│   ├── utils/
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+├── .github/workflows/
+│   ├── deploy.yml           # GitHub Pages on push to main
+│   └── ci.yml               # PR: npm ci, build, favicon check, knowledge
+├── CURSOR.md/               # Agent / project docs
+├── package.json
+└── vite.config.js
+```
+
+Content edits go in `src/data/portfolioData.js`. Do not invent metrics. See `CURSOR.md/` for agent memory and customization.
+
+## Deploy
+
+Pushes to `main` deploy through `.github/workflows/deploy.yml` (GitHub Actions, Pages `build_type: workflow`). The workflow also runs weekly and on manual dispatch. Pull requests run `.github/workflows/ci.yml` and **do not deploy**.
+
+There is no `gh-pages` package and no Netlify config.
+
+## Analytics
+
+- Google Analytics 4
+- Microsoft Clarity
+- Form submission tracking on the contact form
+
+## Contact
+
 - Email: rithvikpanchumarthi@gmail.com
 - LinkedIn: [Rithvik Panchumarthi](https://www.linkedin.com/in/rithvikpanchumarthi/)
 - GitHub: [RithvikPanchumarthi](https://github.com/RithvikPanchumarthi)
-
----
-
-Built with ❤️ by Rithvik Panchumarthi

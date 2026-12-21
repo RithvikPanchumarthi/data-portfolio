@@ -1,44 +1,46 @@
 import React, { useCallback, useState } from 'react';
 import github from '../data/github.json';
+import { portfolioData } from '../data/portfolioData.js';
 import { formatDate, relativeTime } from '../utils/format.js';
 import SectionHeader from './SectionHeader';
 import DetailModal from './DetailModal';
 import Reveal from './Reveal';
 
+const copy = portfolioData.site.github;
 const INITIAL_COUNT = 6;
 const ownRepos = github.repos.filter((repo) => !repo.fork);
-const languages = ['All', ...new Set(ownRepos.map((repo) => repo.language).filter(Boolean))];
+const languages = [copy.allLanguages, ...new Set(ownRepos.map((repo) => repo.language).filter(Boolean))];
 
 const toModalItem = (repo) => ({
   title: repo.name,
-  subtitle: `${repo.language ?? 'No primary language'} · last pushed ${formatDate(repo.pushedAt)}`,
-  body: repo.excerpt || repo.description || 'No README yet.',
+  subtitle: `${repo.language ?? copy.noLanguage} · ${copy.pushedPrefix} ${formatDate(repo.pushedAt)}`,
+  body: repo.excerpt || repo.description || copy.noReadme,
   tags: repo.topics,
   links: [
-    { label: 'View on GitHub', href: repo.htmlUrl, kind: 'github' },
-    ...(repo.homepage ? [{ label: 'Live site', href: repo.homepage, kind: 'demo' }] : []),
+    { label: copy.viewOnGitHub, href: repo.htmlUrl, kind: 'github' },
+    ...(repo.homepage ? [{ label: copy.liveSite, href: repo.homepage, kind: 'demo' }] : []),
   ],
 });
 
 const GitHubActivity = () => {
-  const [language, setLanguage] = useState('All');
+  const [language, setLanguage] = useState(copy.allLanguages);
   const [showAll, setShowAll] = useState(false);
   const [selected, setSelected] = useState(null);
   const closeModal = useCallback(() => setSelected(null), []);
 
-  const filtered = language === 'All' ? ownRepos : ownRepos.filter((repo) => repo.language === language);
+  const filtered = language === copy.allLanguages ? ownRepos : ownRepos.filter((repo) => repo.language === language);
   const visible = showAll ? filtered : filtered.slice(0, INITIAL_COUNT);
 
   return (
     <section id="github" className="section-padding">
       <div className="container-max">
         <SectionHeader
-          label="Public work"
-          title="GITHUB"
-          subtitle="Synced from my public repositories, most recently pushed first."
+          label={copy.label}
+          title={copy.title}
+          subtitle={copy.subtitle}
         />
 
-        <div className="flex flex-wrap gap-6 mb-16" role="group" aria-label="Filter repositories by language">
+        <div className="flex flex-wrap gap-6 mb-16" role="group" aria-label={copy.filterAria}>
           {languages.map((lang) => (
             <button
               key={lang}
@@ -73,7 +75,7 @@ const GitHubActivity = () => {
                     {repo.name}
                   </h3>
                   <p className="text-sm text-muted-foreground mt-1 md:mt-2">
-                    {repo.language ?? 'No primary language'}
+                    {repo.language ?? copy.noLanguage}
                     {' · '}
                     <time dateTime={repo.pushedAt} title={formatDate(repo.pushedAt)}>
                       {relativeTime(repo.pushedAt)}
@@ -86,7 +88,7 @@ const GitHubActivity = () => {
                     onClick={() => setSelected(toModalItem(repo))}
                     className="hover:text-accent transition-colors"
                   >
-                    Details
+                    {copy.detailsLabel}
                   </button>
                   <a
                     href={repo.htmlUrl}
@@ -94,7 +96,7 @@ const GitHubActivity = () => {
                     rel="noopener noreferrer"
                     className="hover:text-accent transition-colors"
                   >
-                    Repo ↗
+                    {copy.repoLabel} ↗
                   </a>
                 </div>
               </div>
@@ -110,11 +112,11 @@ const GitHubActivity = () => {
               onClick={() => setShowAll((value) => !value)}
               className="text-sm tracking-widest uppercase text-foreground hover:text-accent transition-colors underline underline-offset-4"
             >
-              {showAll ? 'Show fewer' : `Show all ${filtered.length} repositories`}
+              {showAll ? copy.showFewer : copy.showAll.replace('{count}', filtered.length)}
             </button>
           )}
           <p className="text-xs text-muted-foreground">
-            Synced {formatDate(github.syncedAt)} from{' '}
+            {copy.syncedPrefix} {formatDate(github.syncedAt)} {copy.syncedFrom}{' '}
             <a
               href={github.user.htmlUrl}
               target="_blank"

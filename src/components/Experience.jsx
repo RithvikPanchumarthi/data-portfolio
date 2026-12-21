@@ -8,6 +8,33 @@ const copy = site.experience;
 
 const formatPeriod = (start, end) => `${start} — ${end ?? copy.presentLabel}`;
 
+const visibleRoles = profile.experience.filter((job) => job.highlights?.length > 0);
+const featuredCerts = profile.certifications.filter((cert) => cert.featured);
+const otherCerts = profile.certifications.filter((cert) => !cert.featured);
+
+const CertRow = ({ cert, delay, prominent }) => (
+  <Reveal delay={delay} className="border-t border-border py-6 md:py-8">
+    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-4">
+      <div>
+        <h3 className={prominent
+          ? 'text-xl md:text-2xl lg:text-3xl text-foreground font-light'
+          : 'text-lg md:text-xl lg:text-2xl text-foreground font-light'}
+        >
+          {cert.name}
+        </h3>
+        {cert.issuer && (
+          <p className="text-sm text-muted-foreground mt-1 md:mt-2">
+            {copy.certifiedPrefix} — {cert.issuer}
+          </p>
+        )}
+      </div>
+      {cert.date && (
+        <span className="text-sm text-muted-foreground/80">{cert.date}</span>
+      )}
+    </div>
+  </Reveal>
+);
+
 const Experience = () => {
   if (!hasExperience) return null;
 
@@ -22,7 +49,7 @@ const Experience = () => {
           />
 
           <div className="space-y-0">
-            {profile.experience.map((job, index) => (
+            {visibleRoles.map((job, index) => (
               <Reveal
                 as="article"
                 key={`${job.company}-${job.role}-${job.start}`}
@@ -99,28 +126,16 @@ const Experience = () => {
             <>
               <SectionHeader label={copy.certificationsLabel} title={copy.certificationsTitle} />
               <div className="space-y-0">
-                {profile.certifications.map((cert, index) => (
-                  <Reveal
-                    key={cert.name}
-                    delay={index * 0.06}
-                    className="border-t border-border py-6 md:py-8"
-                  >
-                    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-4">
-                      <div>
-                        <h3 className="text-lg md:text-xl lg:text-2xl text-foreground font-light">
-                          {cert.name}
-                        </h3>
-                        {cert.issuer && (
-                          <p className="text-sm text-muted-foreground mt-1 md:mt-2">
-                            {copy.certifiedPrefix} — {cert.issuer}
-                          </p>
-                        )}
-                      </div>
-                      {cert.date && (
-                        <span className="text-sm text-muted-foreground/80">{cert.date}</span>
-                      )}
-                    </div>
-                  </Reveal>
+                {featuredCerts.length > 0 && copy.featuredCertsLabel && (
+                  <p className="text-xs text-muted-foreground tracking-widest uppercase mb-2">
+                    {copy.featuredCertsLabel}
+                  </p>
+                )}
+                {featuredCerts.map((cert, index) => (
+                  <CertRow key={cert.name} cert={cert} delay={index * 0.06} prominent />
+                ))}
+                {otherCerts.map((cert, index) => (
+                  <CertRow key={cert.name} cert={cert} delay={(featuredCerts.length + index) * 0.06} />
                 ))}
                 <div className="border-t border-border" />
               </div>
