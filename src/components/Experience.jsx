@@ -6,7 +6,8 @@ import Reveal from './Reveal';
 const { profile, site } = portfolioData;
 const copy = site.experience;
 
-const formatPeriod = (start, end) => `${start} — ${end ?? copy.presentLabel}`;
+const formatPeriod = (start, end) =>
+  `${start}${copy.rangeSeparator}${end ?? copy.presentLabel}`;
 
 const jobs = profile.experience.filter((job) => (job.highlights?.length ?? 0) > 0);
 const featuredCerts = profile.certifications.filter((cert) => cert.featured && !cert.hidden);
@@ -87,7 +88,7 @@ const Experience = () => {
                   <div className="lg:col-span-5 lg:text-right">
                     {(edu.start || edu.end) && (
                       <p className="text-sm text-muted-foreground tracking-widest uppercase">
-                        {[edu.start, edu.end].filter(Boolean).join(' — ')}
+                        {[edu.start, edu.end].filter(Boolean).join(copy.rangeSeparator)}
                       </p>
                     )}
                   </div>
@@ -110,7 +111,7 @@ const Experience = () => {
                       <h3 className="text-lg md:text-xl text-foreground font-light">{cert.name}</h3>
                       {cert.issuer && (
                         <p className="text-sm text-muted-foreground mt-2">
-                          {copy.certifiedPrefix} — {cert.issuer}
+                          {copy.certifiedPrefix}{copy.certifiedJoiner} {cert.issuer}
                         </p>
                       )}
                     </li>
@@ -132,7 +133,7 @@ const Experience = () => {
                           </h3>
                           {cert.issuer && (
                             <p className="text-sm text-muted-foreground mt-1">
-                              {copy.certifiedPrefix} — {cert.issuer}
+                              {copy.certifiedPrefix}{copy.certifiedJoiner} {cert.issuer}
                             </p>
                           )}
                         </div>

@@ -4,9 +4,9 @@ Cursor-oriented docs for the data portfolio. Agents should read these before cha
 
 ## Start here
 
-1. [memory.md](memory.md) — ground truth, session log, open next steps
-2. Skill `portfolio-init` — full context refresh after a new chat / context reset
-3. Root [AGENTS.md](../AGENTS.md) — short agent entrypoint
+1. [memory.md](memory.md): ground truth, session log, open next steps
+2. Skill `portfolio-init`: full context refresh after a new chat / context reset
+3. Root [AGENTS.md](../AGENTS.md): short agent entrypoint
 
 | Doc | Use when |
 | --- | --- |
@@ -15,6 +15,7 @@ Cursor-oriented docs for the data portfolio. Agents should read these before cha
 | [getting-started.md](getting-started.md) | Install, run, preview locally |
 | [project-structure.md](project-structure.md) | Finding components or data files |
 | [customization.md](customization.md) | Projects, contact, colors, theme |
+| [copy.md](copy.md) | No em dashes; punctuation for user-visible copy |
 | [deployment.md](deployment.md) | Build and GitHub Pages deploy |
 | [roadmap.md](roadmap.md) | Long-term content/feature direction (GitHub activity feed, LinkedIn badge, project prioritization) |
 

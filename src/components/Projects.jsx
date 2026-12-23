@@ -91,10 +91,24 @@ const projectLinks = (project) => [
 const toModalItem = (project) => ({
   title: project.title,
   body: project.description,
+  highlights: project.highlights,
   tags: project.technologies,
   links: projectLinks(project),
   architecture: project.architecture,
 });
+
+const ProjectHighlights = ({ project, className = '' }) => {
+  if (!project.highlights?.length) return null;
+  return (
+    <ul className={`space-y-2 text-muted-foreground leading-relaxed text-sm ${className}`} aria-label={copy.highlightsAria}>
+      {project.highlights.map((point) => (
+        <li key={point} className="pl-4 relative before:content-[''] before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-accent">
+          {point}
+        </li>
+      ))}
+    </ul>
+  );
+};
 
 const filters = copy.filters.map((filter) => {
   if (filter.key === 'featured') {
@@ -234,9 +248,10 @@ const Projects = () => {
                     <span className="card-title">{project.title}</span>
                   </button>
                 </h3>
-                <p className="text-muted-foreground leading-relaxed text-sm lg:text-base mb-5">
+                <p className="text-muted-foreground leading-relaxed text-sm lg:text-base mb-4">
                   {project.description}
                 </p>
+                <ProjectHighlights project={project} className="mb-5" />
                 <ul className="flex flex-wrap gap-1.5 mb-7" aria-label={copy.techAria}>
                   {project.technologies.map((tech) => (
                     <li
@@ -292,6 +307,9 @@ const Projects = () => {
                     <p className="text-sm text-muted-foreground mt-1 md:mt-2 line-clamp-2">
                       {project.description}
                     </p>
+                    {project.highlights?.length > 0 && (
+                      <p className="sr-only">{project.highlights.join(' ')}</p>
+                    )}
                   </div>
                   <div className="flex items-center gap-6 shrink-0 text-sm text-muted-foreground">
                     <span aria-hidden="true" className="card-hint tracking-widest uppercase">
