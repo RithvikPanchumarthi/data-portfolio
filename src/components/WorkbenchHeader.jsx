@@ -24,7 +24,7 @@ const WorkbenchHeader = () => {
           <ViewToggle />
         </div>
 
-        <nav className="hidden lg:flex items-center gap-6" aria-label={copy.navLabel}>
+        <nav className="hidden lg:flex items-center gap-4" aria-label={copy.navLabel}>
           {copy.nav.map((item) => (
             <a
               key={item.href}

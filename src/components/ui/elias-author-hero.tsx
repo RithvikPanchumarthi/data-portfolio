@@ -13,7 +13,7 @@
  * - :focus-visible rings on nav links, logo, and CTA; five-item nav (About / Experience / Pipelines / Projects / Contact)
  * - hero section has no id="top" (the app shell already owns that id)
  * - featured books stay on the first card until the reader opens one (no auto-cycle)
- * - mobile nav links keep a gap; the resume CTA label stays visible below 1024px
+ * - mobile nav links wrap with gaps; the resume CTA label stays visible below 1024px and does not cover the wordmark
  * - book caption wraps so the arrow stays on screen; last name sits clear of the caption
  *
  * Content lives in props (see EliasProps). The site wiring is src/components/EliasHero.jsx.
@@ -1858,20 +1858,8 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 /**
  * Below 1024px the resume CTA keeps its visible label so a hiring viewer can find Resume & Links.
- * The five section links share one row with even gaps instead of packing together.
  */
 @media (max-width: 1023px) {
-  .ea-nav {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    column-gap: 8px;
-  }
-
-  .ea-nav-left > li,
-  .ea-nav-right > li {
-    justify-self: center;
-    text-align: center;
-  }
-
   .ea-nav-cta .ea-cta {
     gap: 8px;
     padding: 4px 8px 4px 10px;
@@ -1880,6 +1868,47 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   .ea-nav-cta .ea-cta-label {
     font-size: 11px;
     letter-spacing: 0.08em;
+  }
+}
+
+/**
+ * Phones: keep the wordmark and Resume & Links on one row without overlap, then wrap the
+ * section links with real gaps instead of packing five labels into equal columns.
+ */
+@media (max-width: 639px) {
+  .ea-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 12px;
+    row-gap: 12px;
+  }
+
+  .ea-nav-logo {
+    grid-column: auto;
+    justify-self: start;
+    order: 1;
+  }
+
+  .ea-nav-cta {
+    grid-column: auto;
+    justify-self: end;
+    order: 2;
+    margin-left: auto;
+  }
+
+  .ea-nav-left,
+  .ea-nav-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    order: 3;
+  }
+
+  .ea-nav-left > li,
+  .ea-nav-right > li {
+    grid-row: auto;
   }
 }
 
@@ -2767,7 +2796,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 
   .ea-name-last {
-    top: calc(var(--ea-last-top) - 0.136em + 18 * var(--ea-u));
+    top: calc(var(--ea-last-top) - 0.136em + 36 * var(--ea-u));
     right: -0.05em;
     margin: 0;
     font-size: calc(225 * var(--ea-u) * var(--ea-last-scale, 1));
@@ -2914,7 +2943,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     font-size: max(13px, 13 * var(--ea-u));
 
     /* Near the bottom edge, or just under the introduction when the screen is too short for that */
-    top: max(var(--ea-last-top) + 44 * var(--ea-u) + max(305 * var(--ea-u), 280px), 100% - 78 * var(--ea-u) - 40px);
+    top: max(var(--ea-last-top) + 44 * var(--ea-u) + max(360 * var(--ea-u), 330px), 100% - 78 * var(--ea-u) - 40px);
     left: 0;
   }
 }

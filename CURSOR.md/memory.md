@@ -18,8 +18,8 @@ Last updated: 2026-12-23
 | Views | Default `workbench`. Query `?view=workbench\|editorial` wins, then `localStorage` `portfolio_view_mode`, then workbench. Toggle labels in `site.views`. `history.replaceState` keeps shared hashes. Editorial is `React.lazy`. Only the active view mounts an `<h1>`. |
 | Pipelines | Workbench: `#workbench` 3-pane console (DAG + conceptual Silver DDL for 7 entities + 4 quality gates) with `#pipelines` alias. Editorial: `PipelineArchitecture.jsx` tabs plus Silver entity chips (`entity`, `address`, `phone`, `claim`, `policy`, `risk`, `coverage`). Same `portfolioData.pipelines`. No Fabric / AutoSys. Tokens `--bronze` / `--silver` / `--gold`. |
 | SEO / previews | `index.html`: title “Rithvik Panchumarthi \| Senior Data Engineer”, JSON-LD `Person`, canonical, Open Graph + Twitter tags, `public/og-image.png`, `public/favicon.svg` as `href="/favicon.svg"`. |
-| Hero | Workbench: sticky `WorkbenchHeader` H1 (name + Senior Data Engineer) + medallion console. Editorial: Elias author hero (`site.eliasHero`) with Curi/Databricks intro; sticky chrome holds the view toggle. Portrait off. |
-| Header | Workbench sticky header (H1 + ViewToggle + `site.header.nav`). Editorial sticky chrome (name + ViewToggle) above the Elias navbar. |
+| Hero | Workbench: sticky `WorkbenchHeader` H1 (name + Senior Data Engineer) + medallion console, with location and LinkedIn / Email on the intro. Editorial: Elias author hero (`site.eliasHero`) with Curi/Databricks intro; description uses `pipelines.context.summary`. Featured book starts on Martian Dynamics and does not auto-cycle. Portrait off. |
+| Header | Workbench sticky header (H1 + ViewToggle + `site.header.nav`, including About). Editorial sticky chrome (name + section links + Resume & Links + ViewToggle) above the Elias navbar. |
 | Intro | `PoolIntro` / `lazy-float-pool` are **not** on the landing path in either view, so `#projects` / `#contact` exist on first paint. |
 | Chat widget | `ChatWidget.jsx` lazy-loaded from `App.jsx`: `aria-modal="true"` + focus trap. Answers via `askRithvik.js` / `knowledge.json`. Copy in `site.chat`. |
 | Motion | `framer-motion` 11 is in the lazy Chat and Editorial chunks, not the Workbench main bundle. Grain overlay in `GrainOverlay.jsx`. Reveal is CSS. |
@@ -30,7 +30,7 @@ Last updated: 2026-12-23
 | Docs hub | `CURSOR.md/` |
 | Skills | `.cursor/skills/portfolio-init`, `portfolio-dev`, `portfolio-content`, `portfolio-sync` |
 | Claude Code | `CLAUDE.md` (imports `AGENTS.md` + this file); `.claude/skills/*` symlink to `.cursor/skills/*`; `.claude/settings.json`. Owner installed the `modern-web-guidance@googlechrome` plugin (user scope, not in the repo, 2026-12-03); run its CLI with `DISABLE_TELEMETRY=1`. |
-| Logos | Brand SVGs in `src/assets/logos/` (sources in its README), registered in `src/data/logos.js`. Used by About → Skills (logo per tool; `lucide-react` line icons for general skills and dbt) and by Projects: a project with `logos: [...]` and no `image` shows those logos on a plate (Snowflake id 7, WorkVibe id 8). |
+| Logos | Brand SVGs in `src/assets/logos/` (sources in its README), registered in `src/data/logos.js`. Used by About → Skills (logo per tool; `lucide-react` line icons for general skills and dbt) and by Projects: a project with `logos: [...]` and no `image` shows those logos on a plate (Martian Dynamics id 9, Snowflake id 7, WorkVibe id 8). |
 | Cursor rules | `.cursor/rules/portfolio-memory.mdc` (always-on): memory protocol + GrokBot Bridge (path lanes @Lew / @Roy / @Sam / @Val, data accuracy gate, no em dashes in user-visible copy). Copy punctuation: `CURSOR.md/copy.md`. `src/data/portfolioData.js` is the content module. **Planned** and not built: `/docs/contracts`, `/docs/architecture`, `/docs/ui/brief.md`, `/tests`, `/docs/qa-reports`, dark-mode toggle. |
 | Owner-verified facts | On the site: DP-203, DP-900, DP-600 (`portfolioData.profile`), Curi Databricks (including silver_stage, duplicate detection, GitHub CI/CD from the owner resume where it matches Curi), Martian Dynamics (`portfolioData.projects` id 9; Frontier I wording: 8-agent Git-backed team, PostgreSQL 17 / Supabase Bronze–Silver, DuckDB / MotherDuck Gold, FSB / Jade Kitchen, 653 demo orders over 90 days with 46/46 checks, FSB-User 19 merged PRs, Data-Software 177/164 PRs; no Mars Warehouse #88; no revenue or churn-model score). Project cards carry verified `highlights` (no 25%/30% project metrics). The unverified About pull quote (“30% efficiency / 25% query performance”) was removed. Pending owner wording: Cloud IT Tec GCP Dataproc, Curi MLflow, Midtown Fabric / Synapse ML, UCF DARE. Serverless E-Commerce ETL (GCP/Airflow/PySpark) is on the resume under Professional Development and is not a site project yet (no public repo URL). |
 | Roadmap | `CURSOR.md/roadmap.md` — Phases 1–3 shipped (Phase 1 re-rank 2026-11-04); Phase 4 is the ongoing low-maintenance cadence |
@@ -45,6 +45,13 @@ Last updated: 2026-12-23
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2026-12-23 [Cursor] Hiring-scan visual QA
+
+- Workbench first screen now shows location, LinkedIn, and Email. Header role is no longer truncated. Nav includes About. Mobile menu keeps LinkedIn and Email reachable. Console center label follows the selected layer. Mobile console defaults to DAG. Martian walkthrough keeps highlights and drops the repeated project paragraph. GitHub drawer opens by default.
+- Editorial sticky chrome keeps section links and Resume & Links after scroll. Hero book stays on Martian Dynamics. Intro quote replaced with the Curi Databricks summary. Duplicate `#top` removed. Mobile hero nav wraps with gaps; Resume & Links stays visible.
+- Shared: About is two columns on desktop. Martian Dynamics featured card uses PostgreSQL and Supabase logos. Contact fields and Send Message have stronger contrast. Chat clearance and scroll margin increased.
+- Checked locally at 1440 and 390 on both views. `npm run build` passes; favicon stays `/data-portfolio/favicon.svg`.
 
 ### 2026-12-23 [Cursor] No em dashes, verified project bullets, record PR #30
 
