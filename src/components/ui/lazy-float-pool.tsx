@@ -4,7 +4,7 @@
  * - the cast atlas is self-hosted at public/pool-cast.webp and passed in as castSrc by
  *   src/components/PoolIntro.jsx; ART below is only the upstream default
  *
- * The site wiring is src/components/PoolIntro.jsx (the 2-second intro before the Elias hero).
+ * Optional visual. Not imported on the default landing (App.jsx mounts the hero immediately).
  */
 
 import * as React from "react"

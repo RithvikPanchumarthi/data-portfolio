@@ -32,6 +32,10 @@ const books = hero.books
 
 const socialLinks = site.header.socialLinks.map(({ label, href }) => ({ label, href }));
 
+// Hash deep links skip the ink splash so overflow:hidden never blocks first-paint scroll.
+const skipSplashForDeepLink =
+  typeof window !== 'undefined' && Boolean(window.location.hash);
+
 const EliasHero = () => (
   <Elias
     brand={hero.brand}
@@ -45,6 +49,7 @@ const EliasHero = () => (
     books={books}
     bookCard={hero.bookCard}
     socialLinks={socialLinks}
+    {...(skipSplashForDeepLink ? { reducedMotion: true } : {})}
   />
 );
 
