@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 /**
  * Fades its children in when they scroll into view (skipped for reduced motion).
  * `still` renders a plain element, e.g. when another animation (a view transition) already handles entry.
- * CSS-only — keeps framer-motion out of the main bundle.
+ * CSS-only; keeps framer-motion out of the main bundle.
  */
 const Reveal = ({ as = 'div', className = '', children, delay = 0, still = false, style, ...rest }) => {
   const Tag = as;

@@ -7,7 +7,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
 
 /**
  * Accessible detail dialog shared by project and repo cards.
- * item: { title, subtitle?, body, tags?: [], links?: [{ label, href, kind: 'github' | 'demo' }],
+ * item: { title, subtitle?, body, highlights?: [], tags?: [], links?: [{ label, href, kind: 'github' | 'demo' }],
  *         architecture?: { flow: [{ label, note }], controls?: [{ label, note }] } }
  */
 /** Left-to-right data flow (top-to-bottom on phones) plus governance controls. */
@@ -113,6 +113,19 @@ const DetailModal = ({ item, onClose }) => {
         )}
 
         <p className="mt-6 leading-relaxed text-muted-foreground">{item.body}</p>
+
+        {item.highlights?.length > 0 && (
+          <ul className="mt-4 space-y-2 text-muted-foreground leading-relaxed text-sm">
+            {item.highlights.map((point) => (
+              <li
+                key={point}
+                className="pl-4 relative before:content-[''] before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-accent"
+              >
+                {point}
+              </li>
+            ))}
+          </ul>
+        )}
 
         {item.architecture && <Architecture {...item.architecture} />}
 

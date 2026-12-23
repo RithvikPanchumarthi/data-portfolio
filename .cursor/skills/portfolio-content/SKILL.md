@@ -22,10 +22,10 @@ description: >-
 ### Add / edit a project
 
 1. Open `portfolioData.projects` in `src/data/portfolioData.js`.
-2. Add or update an entry with: `id`, `title`, `description`, `technologies`, `github`, optional `demo`, `image`, `featured`.
+2. Add or update an entry with: `id`, `title`, `description`, optional `highlights`, `technologies`, `github`, optional `demo`, `image`, `featured`.
 3. Place new images in `public/` and set `image` to `/data-portfolio/<filename>`.
 4. Use the next unused numeric `id`.
-5. Keep descriptions concrete (what, stack, outcome).
+5. Keep descriptions and `highlights` concrete (what, stack, outcome). No em dashes (`—`). No invented metrics.
 
 ### Update contact / social
 

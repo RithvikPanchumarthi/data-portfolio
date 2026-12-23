@@ -52,7 +52,7 @@ const LearningJourney = () => (
                   </h3>
                   <p className="text-sm text-muted-foreground mt-1 md:mt-2">
                     {label}
-                    {item.summary ? ` — ${item.summary}` : ''}
+                    {item.summary ? `: ${item.summary}` : ''}
                   </p>
                   {item.repos.length > 0 && (
                     <div className="mt-3 flex flex-wrap gap-4">
