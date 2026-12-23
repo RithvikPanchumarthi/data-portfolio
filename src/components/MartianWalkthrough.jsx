@@ -55,9 +55,6 @@ const MartianWalkthrough = () => {
         <h2 id="martian-title" className="font-display text-4xl md:text-5xl lg:text-6xl text-foreground">
           {project.title}
         </h2>
-        <p className="mt-4 max-w-3xl text-sm md:text-base text-muted-foreground leading-relaxed">
-          {project.description}
-        </p>
         {project.highlights?.length > 0 && (
           <ul className="mt-4 max-w-3xl space-y-2 text-sm text-muted-foreground leading-relaxed">
             {project.highlights.map((point) => (

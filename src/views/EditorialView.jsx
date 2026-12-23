@@ -12,6 +12,11 @@ import ViewToggle from '../components/ViewToggle';
 import { portfolioData } from '../data/portfolioData.js';
 
 const copy = portfolioData.site.header;
+const resume = portfolioData.site.hero.resume;
+const heroNav = [
+  ...portfolioData.site.eliasHero.navLinks.left,
+  ...portfolioData.site.eliasHero.navLinks.right,
+];
 
 const EditorialView = () => (
   <>
@@ -20,7 +25,24 @@ const EditorialView = () => (
         <a href="#top" className="editorial-chrome-brand">
           {copy.name}
         </a>
-        <ViewToggle />
+        <nav className="editorial-chrome-nav" aria-label={copy.navLabel}>
+          {heroNav.map((item) => (
+            <a key={item.href} href={item.href} className="editorial-chrome-link">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <div className="editorial-chrome-actions">
+          <a
+            href={resume.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="editorial-chrome-resume"
+          >
+            {resume.label}
+          </a>
+          <ViewToggle />
+        </div>
       </div>
     </header>
     <main id="main-content">

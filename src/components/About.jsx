@@ -55,21 +55,14 @@ const About = () => (
       <div className="container-max">
         <SectionHeader label={about.label} />
 
-        <div className="mb-24 lg:mb-32 lg:max-w-[calc(50%-3rem)]">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
           <Reveal className="flex items-center">
             <div className="text-base lg:text-lg text-muted-foreground leading-relaxed space-y-6">
               {about.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+              <p>{about.current}</p>
             </div>
-          </Reveal>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
-          <Reveal className="flex items-center lg:text-right">
-            <p className="text-base lg:text-lg text-muted-foreground leading-relaxed">
-              {about.current}
-            </p>
           </Reveal>
 
           <Reveal delay={0.2} className="flex items-center">

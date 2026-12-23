@@ -229,6 +229,10 @@ export const portfolioData = {
           }
         ]
       },
+      "logos": [
+        "postgresql",
+        "supabase"
+      ],
       "featured": true
     },
     {
@@ -800,6 +804,7 @@ export const portfolioData = {
       "nav": [
         { "label": "Workbench", "href": "#workbench" },
         { "label": "Martian", "href": "#martian" },
+        { "label": "About", "href": "#about" },
         { "label": "Experience", "href": "#experience" },
         { "label": "Projects", "href": "#projects" },
         { "label": "Contact", "href": "#contact" }
@@ -850,7 +855,7 @@ export const portfolioData = {
           { "label": "Contact", "href": "#contact" }
         ]
       },
-      "navCtaLabel": "Resume",
+      "navCtaLabel": "Resume & Links",
       "navStatus": { "label": "Now", "detail": "Senior Data Engineer, Curi" },
       "intro": {
         "roles": ["Senior Data Engineer", "Curi"],
@@ -880,6 +885,13 @@ export const portfolioData = {
       "tablistLabel": "Medallion pipeline layers",
       "dagLabel": "Medallion DAG",
       "schemaLabel": "Silver schema / SQL DDL",
+      "paneLabels": {
+        "sources": "Sources",
+        "bronze": "Bronze layer",
+        "silver": "Silver schema / SQL DDL",
+        "quality": "Quality gate",
+        "gold": "Gold layer"
+      },
       "qualityLabel": "Quality gates",
       "qualityHint": "Gates that apply at the {layer} layer",
       "entityTablistLabel": "Silver entities",

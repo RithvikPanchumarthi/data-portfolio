@@ -11,6 +11,10 @@
  * - nameScale prop (--ea-first-scale / --ea-last-scale) so longer names than ELIAS / MONROE fit
  * - without a portrait, the mobile paper block is hidden (.ea-no-portrait)
  * - :focus-visible rings on nav links, logo, and CTA; five-item nav (About / Experience / Pipelines / Projects / Contact)
+ * - hero section has no id="top" (the app shell already owns that id)
+ * - featured books stay on the first card until the reader opens one (no auto-cycle)
+ * - mobile nav links keep a gap; the resume CTA label stays visible below 1024px
+ * - book caption wraps so the arrow stays on screen; last name sits clear of the caption
  *
  * Content lives in props (see EliasProps). The site wiring is src/components/EliasHero.jsx.
  * Fonts: Inter (900), Figtree (300-600) and IBM Plex Mono (400), loaded in index.html.
@@ -1226,17 +1230,12 @@ const FeaturedBook = () => {
   // Set once the first swap happens: from then on a book arrives by sliding in, without the page-load entrance
   const [cycled, setCycled] = useState(false)
 
-  // While the pointer is over the card the slideshow holds on the current book
-  const [hovered, setHovered] = useState(false)
-
   // Refs
   const swapRef = useRef< number | null >(null)
-  const shownRef = useRef< { index: number; ms: number } | null >(null)
 
   // Hooks
   const reduceMotion = useReduce()
   const started = useIntroStarted()
-  const onScreen = useHeroOnScreen()
   const finePointer = useMediaQuery(MEDIA.finePointer)
   const pointerX = useMotionValue(0)
   const pointerY = useMotionValue(0)
@@ -1336,38 +1335,7 @@ const FeaturedBook = () => {
     )
   }
 
-  /**
-   * The books slide on by themselves, one every few seconds, unless the card is hovered or a book is open. Off
-   * screen or in a hidden tab the wait holds, and shownRef keeps how long the book had been shown
-   */
-  useEffect(() => {
-    if (!started || hovered || open || reduceMotion || !onScreen) return
-
-    const shown = shownRef.current?.index === index ? shownRef.current.ms : 0
-    const begun = performance.now() - shown
-
-    const timer = window.setTimeout(
-      () => {
-        setCycled(true)
-        setIndex(current => (current + 1) % BOOKS.length)
-      },
-      Math.max(0, MOTION.bookCycle * 1000 - shown)
-    )
-
-    return () => {
-      shownRef.current = { index, ms: performance.now() - begun }
-      window.clearTimeout(timer)
-    }
-  }, [started, hovered, open, reduceMotion, onScreen, index])
-
-  // A hover or an open book starts the next wait from the beginning
-  useEffect(() => {
-    shownRef.current = null
-  }, [hovered, open])
-
   const handlePointerEnter = () => {
-    setHovered(true)
-
     if (turnActive && !open) peek.set(1)
   }
 
@@ -1381,7 +1349,6 @@ const FeaturedBook = () => {
   }
 
   const handlePointerLeave = () => {
-    setHovered(false)
     pointerX.set(0)
     pointerY.set(0)
     peek.set(0)
@@ -1480,7 +1447,7 @@ const FeaturedBook = () => {
           </m.span>
         </m.span>
         <m.span
-          className='ea-book-topics text-ea-muted text-[13px] whitespace-nowrap'
+          className='ea-book-topics text-ea-muted text-[13px]'
           initial={{ opacity: 0 }}
           animate={started ? { opacity: 1 } : undefined}
           transition={reveal(reduceMotion, delays.book + 0.6, 0.8)}
@@ -1661,7 +1628,6 @@ const HeroSection = () => {
   return (
     <section
       ref={sectionRef}
-      id='top'
       aria-label={`${NAME.first} ${NAME.last}`}
       className={cn(
         'ea-hero bg-ea-page text-ea-ink font-ea-sans relative',
@@ -1862,7 +1828,8 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   grid-template-columns: repeat(3, auto);
   justify-content: space-between;
   align-items: center;
-  row-gap: 6px;
+  column-gap: 12px;
+  row-gap: 10px;
   padding-block: 14px 6px;
 }
 
@@ -1890,22 +1857,29 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 /**
- * Below 1024px (phones and tablets) the contact button is its arrow disc alone; its label stays for screen
- * readers. On a desktop it shows the label beside the disc.
+ * Below 1024px the resume CTA keeps its visible label so a hiring viewer can find Resume & Links.
+ * The five section links share one row with even gaps instead of packing together.
  */
 @media (max-width: 1023px) {
+  .ea-nav {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: 8px;
+  }
+
+  .ea-nav-left > li,
+  .ea-nav-right > li {
+    justify-self: center;
+    text-align: center;
+  }
+
   .ea-nav-cta .ea-cta {
-    gap: 0;
-    padding: 4px;
+    gap: 8px;
+    padding: 4px 8px 4px 10px;
   }
 
   .ea-nav-cta .ea-cta-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    font-size: 11px;
+    letter-spacing: 0.08em;
   }
 }
 
@@ -2323,7 +2297,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 .ea-intro-description {
-  max-width: 260px;
+  max-width: 280px;
   font-size: 15px;
   line-height: 1.55;
 }
@@ -2342,6 +2316,12 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 .ea-book-caption {
   margin-top: 12px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.ea-book-topics {
+  white-space: normal;
 }
 
 .ea-socials {
@@ -2787,7 +2767,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 
   .ea-name-last {
-    top: calc(var(--ea-last-top) - 0.136em);
+    top: calc(var(--ea-last-top) - 0.136em + 18 * var(--ea-u));
     right: -0.05em;
     margin: 0;
     font-size: calc(225 * var(--ea-u) * var(--ea-last-scale, 1));
@@ -2891,7 +2871,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 
   .ea-intro-description {
-    max-width: calc(240 * var(--ea-u));
+    max-width: calc(260 * var(--ea-u));
     font-size: max(14px, 15.5 * var(--ea-u));
     line-height: 1.6;
     text-wrap: pretty;

@@ -3,6 +3,10 @@ import { portfolioData } from '../data/portfolioData.js';
 
 const { pipelines, workbench } = portfolioData;
 const copy = portfolioData.site.workbench;
+const location = portfolioData.site.hero.location;
+const contactLinks = portfolioData.site.header.socialLinks.filter(
+  (link) => link.label === 'LinkedIn' || link.label === 'Email'
+);
 const stages = pipelines.stages;
 const defaultStageKey = pipelines.defaultStageKey;
 
@@ -71,7 +75,7 @@ const buildDdl = (entity) => {
 const Workbench = () => {
   const [stageKey, setStageKey] = useState(defaultStageKey);
   const [entityKey, setEntityKey] = useState(workbench.entities[0].key);
-  const [mobilePane, setMobilePane] = useState('schema');
+  const [mobilePane, setMobilePane] = useState('dag');
   const tabRefs = useRef({});
 
   const stageIndex = Math.max(0, stages.findIndex((stage) => stage.key === stageKey));
@@ -118,6 +122,19 @@ const Workbench = () => {
             </h2>
             <p className="mt-3 max-w-3xl text-sm md:text-base text-muted-foreground leading-relaxed">
               {pipelines.context.summary}
+            </p>
+            <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs tracking-widest uppercase text-muted-foreground">
+              <span>{location}</span>
+              {contactLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="text-foreground underline underline-offset-4 hover:text-accent"
+                >
+                  {link.label}
+                </a>
+              ))}
             </p>
           </div>
           <p className="text-[11px] tracking-widest uppercase text-muted-foreground shrink-0">
@@ -198,7 +215,7 @@ const Workbench = () => {
             id={panelId(stage.key)}
             aria-labelledby={tabId(stage.key)}
           >
-            <p className="workbench-pane-label">{copy.schemaLabel}</p>
+            <p className="workbench-pane-label">{copy.paneLabels[stage.key] ?? copy.schemaLabel}</p>
             <p className="text-sm text-muted-foreground leading-relaxed mb-4">{stage.points[0]}</p>
 
             {stage.key === 'silver' ? (

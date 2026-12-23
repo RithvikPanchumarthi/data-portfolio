@@ -299,7 +299,7 @@ const Contact = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="contact-submit text-sm tracking-widest uppercase text-foreground hover:text-accent underline underline-offset-8 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="contact-submit text-sm tracking-widest uppercase disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSubmitting ? copy.sendingLabel : copy.submitLabel}
             </button>

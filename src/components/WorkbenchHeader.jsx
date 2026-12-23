@@ -14,10 +14,10 @@ const WorkbenchHeader = () => {
       <div className="workbench-header-inner">
         <div className="flex items-center gap-3 min-w-0">
           <a href="#workbench" className="workbench-brand min-w-0">
-            <h1 className="text-sm md:text-base font-medium text-foreground tracking-tight truncate">
+            <h1 className="text-sm md:text-base font-medium text-foreground tracking-tight">
               {copy.name}
             </h1>
-            <p className="text-[11px] md:text-xs text-muted-foreground tracking-widest uppercase truncate">
+            <p className="text-[11px] md:text-xs text-muted-foreground tracking-widest uppercase leading-snug">
               {copy.role}
             </p>
           </a>
@@ -81,6 +81,17 @@ const WorkbenchHeader = () => {
               className="text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground"
             >
               {item.label}
+            </a>
+          ))}
+          {copy.socialLinks.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              onClick={() => setOpen(false)}
+              {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              className="sm:hidden text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground"
+            >
+              {link.label}
             </a>
           ))}
         </nav>

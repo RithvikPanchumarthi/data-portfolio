@@ -2,7 +2,7 @@ import React from 'react';
 import Elias from './ui/elias-author-hero';
 import { portfolioData } from '../data/portfolioData.js';
 
-const { projects, site } = portfolioData;
+const { projects, pipelines, site } = portfolioData;
 const hero = site.eliasHero;
 
 // The first sentence of a description, cut at a word boundary so it fits the open book's page.
@@ -44,7 +44,7 @@ const EliasHero = () => (
     navLinks={hero.navLinks}
     navCta={{ label: hero.navCtaLabel, href: site.hero.resume.href }}
     navStatus={hero.navStatus}
-    intro={{ ...hero.intro, description: site.header.quote }}
+    intro={{ ...hero.intro, description: pipelines.context.summary }}
     {...(hero.portrait ? { portrait: hero.portrait } : {})}
     books={books}
     bookCard={hero.bookCard}

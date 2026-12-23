@@ -120,7 +120,7 @@ const RepoList = ({ language, setLanguage, showAll, setShowAll, setSelected }) =
 };
 
 const GitHubActivity = ({ drawer = false }) => {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const [language, setLanguage] = useState(copy.allLabel);
   const [showAll, setShowAll] = useState(false);
   const [selected, setSelected] = useState(null);

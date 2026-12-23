@@ -23,7 +23,7 @@
     --accent-foreground: 30 10% 12%;
 
     --border: 36 20% 85%;
-    --input: 36 20% 80%;
+    --input: 36 18% 52%;
     --ring: 45 72% 48%;
 
     /* Form errors (Contact): ~6:1 on the cream page */
@@ -60,7 +60,7 @@
   section[id],
   #main,
   #main-content {
-    scroll-margin-top: 4.25rem;
+    scroll-margin-top: 6.5rem;
   }
 
   ::selection {
@@ -279,6 +279,60 @@
   text-transform: uppercase;
   color: hsl(var(--foreground));
   font-weight: 600;
+  min-width: 0;
+}
+
+.editorial-chrome-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.editorial-chrome-link,
+.editorial-chrome-resume {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+
+.editorial-chrome-link:hover,
+.editorial-chrome-resume:hover {
+  color: hsl(var(--foreground));
+}
+
+.editorial-chrome-resume {
+  color: hsl(var(--foreground));
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+.editorial-chrome-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1023px) {
+  .editorial-chrome-inner {
+    flex-wrap: wrap;
+  }
+
+  .editorial-chrome-brand {
+    flex: 1 1 auto;
+  }
+
+  .editorial-chrome-nav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 0.65rem 1rem;
+    padding-bottom: 0.35rem;
+  }
 }
 
 .entity-chip {
@@ -395,6 +449,14 @@
 
 .github-drawer summary::-webkit-details-marker {
   display: none;
+}
+
+#main-content {
+  padding-bottom: 6rem;
+}
+
+.contact-section {
+  padding-bottom: 8rem;
 }
 
 .builder-strip {
@@ -596,7 +658,7 @@
 }
 
 .contact-input::placeholder {
-  color: hsl(var(--muted-foreground) / 0.6);
+  color: hsl(var(--muted-foreground) / 0.9);
 }
 
 .contact-input:hover {
@@ -645,7 +707,18 @@
 
 .contact-submit {
   min-height: 48px;
-  transition: color 150ms ease-out, scale 150ms ease-out;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid hsl(var(--foreground));
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+  text-decoration: none;
+  transition: color 150ms ease-out, background-color 150ms ease-out, scale 150ms ease-out;
+}
+
+.contact-submit:hover:not(:disabled) {
+  background: hsl(var(--accent));
+  border-color: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
 }
 
 .contact-submit:active:not(:disabled) {
