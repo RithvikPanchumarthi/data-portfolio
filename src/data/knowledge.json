@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T05:03:03Z",
+  "generatedAt": "2026-12-23T17:14:27Z",
   "greeting": "Hi! Ask me about Rithvik: his current role, projects, skills, certifications or how to reach him.",
   "suggestions": [
     "Current role",
@@ -322,18 +322,20 @@
         "agent",
         "data",
         "team",
+        "postgresql",
+        "17",
+        "supabase",
         "duckdb",
-        "warehousing",
+        "motherduck",
         "medallion",
         "architecture",
         "star",
         "schema",
         "orchestration",
-        "quality",
-        "gates",
+        "git",
         "forecasting"
       ],
-      "answer": "Martian Dynamics — Multi-Agent Data Team: A multi-agent data team: an orchestrator coordinates Architect, Engineer, Analyst, BI, Data Scientist, ML Engineer and QA bots that build a DuckDB medallion pipeline (bronze, silver and gold star schema) with automated QA gates. The showcase is the Mars Warehouse #88 demo on synthetic data: members, bulk products, sales, inventory, Earth-to-Mars supply shipments, an emergency-stock dashboard and a 30-day forecast. Built with DuckDB, Data Warehousing, Medallion Architecture, Star Schema, Multi-Agent Orchestration, Data Quality Gates, Forecasting.",
+      "answer": "Martian Dynamics — Multi-Agent Data Team: Git-backed 8-agent AI data team (Master/Orchestrator, Architect, Engineer, QA, Analyst, BI Developer, Data Scientist, and ML Engineer). Agents work from JSON task envelopes on stacked PRs under bot/<slug>/<workflow> branches, with automated lane_check, QA validation reports that include failed_layer, and a human-in-the-loop merge gate (a human merges PRs). Bronze and Silver run on PostgreSQL 17 / Supabase; Gold is a DuckDB / MotherDuck star schema that powers BI marts, a KPI semantic layer, and demand forecasting and churn models. Current domain is FSB / Jade Kitchen, with companion storefront FSB-User (19 merged PRs) and Data-Software (177 PRs, 164 merged). On 653 demo orders over 90 days, 46/46 product and QA checks passed — a demo window, not production traction. Built with PostgreSQL 17, Supabase, DuckDB, MotherDuck, Medallion Architecture, Star Schema, Multi-Agent Orchestration, Git, Forecasting.",
       "links": []
     },
     {

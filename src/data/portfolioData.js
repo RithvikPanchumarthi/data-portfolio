@@ -10,8 +10,10 @@
 // - pipelines restates only the Curi role in profile.experience. Do not add
 //   platforms, tools, or metrics that are not listed there.
 // - projects array order is display order. Featured is capped at four.
-//   Martian Dynamics (id 9) is a private synthetic-data demo: no github link
-//   and no churn-model score.
+//   Martian Dynamics (id 9) restates the owner-submitted Founders Inc
+//   Frontier I application. No Mars Warehouse #88 copy. No invented
+//   production traction, revenue, or churn-model score. The 653 orders
+//   are a 90-day demo window. No github URL (companion repo names only).
 // - learning years come from each repo's GitHub creation date. Dated
 //   certifications are appended at render time.
 // - aiStats values come from the Cursor profile read on cursor.asOf. A null
@@ -174,47 +176,49 @@ export const portfolioData = {
     {
       "id": 9,
       "title": "Martian Dynamics — Multi-Agent Data Team",
-      "description": "A multi-agent data team: an orchestrator coordinates Architect, Engineer, Analyst, BI, Data Scientist, ML Engineer and QA bots that build a DuckDB medallion pipeline (bronze, silver and gold star schema) with automated QA gates. The showcase is the Mars Warehouse #88 demo on synthetic data: members, bulk products, sales, inventory, Earth-to-Mars supply shipments, an emergency-stock dashboard and a 30-day forecast.",
+      "description": "Git-backed 8-agent AI data team (Master/Orchestrator, Architect, Engineer, QA, Analyst, BI Developer, Data Scientist, and ML Engineer). Agents work from JSON task envelopes on stacked PRs under bot/<slug>/<workflow> branches, with automated lane_check, QA validation reports that include failed_layer, and a human-in-the-loop merge gate (a human merges PRs). Bronze and Silver run on PostgreSQL 17 / Supabase; Gold is a DuckDB / MotherDuck star schema that powers BI marts, a KPI semantic layer, and demand forecasting and churn models. Current domain is FSB / Jade Kitchen, with companion storefront FSB-User (19 merged PRs) and Data-Software (177 PRs, 164 merged). On 653 demo orders over 90 days, 46/46 product and QA checks passed — a demo window, not production traction.",
       "technologies": [
+        "PostgreSQL 17",
+        "Supabase",
         "DuckDB",
-        "Data Warehousing",
+        "MotherDuck",
         "Medallion Architecture",
         "Star Schema",
         "Multi-Agent Orchestration",
-        "Data Quality Gates",
+        "Git",
         "Forecasting"
       ],
       "architecture": {
         "flow": [
           {
             "label": "Orchestrator",
-            "note": "Coordinates Architect, Engineer, Analyst, BI, Data Scientist, ML Engineer and QA bots"
+            "note": "Master/Orchestrator plus Architect, Engineer, QA, Analyst, BI Developer, Data Scientist, and ML Engineer"
           },
           {
             "label": "BRONZE",
-            "note": "Raw synthetic Mars Warehouse #88 data"
+            "note": "Bronze layer on PostgreSQL 17 / Supabase"
           },
           {
             "label": "SILVER",
-            "note": "Middle medallion layer"
+            "note": "Silver layer on PostgreSQL 17 / Supabase"
           },
           {
             "label": "GOLD",
-            "note": "Star schema in DuckDB"
+            "note": "DuckDB / MotherDuck star schema: BI marts, KPI semantic layer, demand forecasting and churn models"
           }
         ],
         "controls": [
           {
-            "label": "QA gates",
-            "note": "Automated checks run by the QA bot"
+            "label": "Governance",
+            "note": "JSON task envelopes, stacked PRs on bot/<slug>/<workflow>, automated lane_check, QA reports with failed_layer, human merge gate"
           },
           {
-            "label": "Outputs",
-            "note": "Emergency-stock dashboard and 30-day forecast"
+            "label": "Domain",
+            "note": "FSB / Jade Kitchen; companion FSB-User (19 merged PRs) and Data-Software (177 PRs, 164 merged)"
           },
           {
-            "label": "Data",
-            "note": "Synthetic demo: members, bulk products, sales, inventory, Earth-to-Mars shipments"
+            "label": "QA window",
+            "note": "46/46 product and QA checks passed on 653 demo orders over 90 days — demo orders, not production traction"
           }
         ]
       },
@@ -842,8 +846,8 @@ export const portfolioData = {
       ]
     },
     "martian": {
-      "kicker": "Flagship · DuckDB medallion",
-      "privateNote": "Private synthetic-data demo — no public repository.",
+      "kicker": "Flagship · 8-agent medallion",
+      "privateNote": "The 653 orders are a 90-day demo window, not production traction. No public Martian Dynamics repository URL.",
       "tablistLabel": "Martian Dynamics pipeline stages",
       "stepLabel": "Stage",
       "controlsLabel": "Controls and outputs",

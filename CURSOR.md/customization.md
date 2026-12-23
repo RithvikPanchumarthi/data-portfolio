@@ -60,7 +60,7 @@ Never invent values: a `null` stat or empty list keeps its tile or section hidde
 ## Hero / about
 
 - The top of the page is a sticky workbench header (`site.header`: name, role, nav, socials) and the medallion console (`site.workbench` + `workbench` + `pipelines`). The header name is the page's only H1. Resume CTA is `site.hero.resume`.
-- Martian Dynamics walkthrough copy is the existing project id 9 plus `site.martian`.
+- Martian Dynamics walkthrough copy is project id 9 plus `site.martian` (Frontier I / FSB Jade Kitchen facts; no Mars Warehouse #88).
 - About is text + skills from `portfolioData.site.about`. Skills use `logos` keys (`logos.js`) or a Lucide `icon` key. The unverified 30% / 25% pull quote stays removed. Project screenshots belong in `Projects.jsx` only.
 - Nav is `site.header.nav`; no AI Builder item.
 
