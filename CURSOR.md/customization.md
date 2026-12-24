@@ -34,6 +34,10 @@ Rules:
 
 `portfolioData.site.views` holds Workbench / Editorial toggle labels. Initial mode: `?view=` query, then `localStorage` (`portfolio_view_mode`), then `workbench`. Do not hardcode those labels in components.
 
+## Company editions
+
+`?company=<slug>` loads a lazy recruiter edition from `src/editions/<slug>/`. `?company=all` is the directory. Switcher labels live in `portfolioData.site.editions`. Add a company with `meta.js` + `index.jsx` only (see `src/editions/README.md`). Facts still come from `portfolioData.js`. No official logos. No employment claims.
+
 ## Pipelines / workbench
 
 `src/components/Workbench.jsx` renders `portfolioData.pipelines` plus `portfolioData.workbench` (Silver entity DDL keys and quality gates). Editorial Pipelines (`PipelineArchitecture.jsx`) uses the same `pipelines` data plus Silver entity chips. Add a platform, column, metric, or tool only when it is in `portfolioData.profile` or confirmed by the owner.

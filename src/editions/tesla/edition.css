@@ -1,0 +1,315 @@
+.tesla-ed {
+  --t-bg: #000;
+  --t-fg: #f4f4f4;
+  --t-muted: #8d8d8d;
+  --t-line: #2a2a2a;
+  --t-accent: #e31937;
+  --t-paper: #f4f4f4;
+  --t-ink: #111;
+  background: var(--t-bg);
+  color: var(--t-fg);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.tesla-ed .edition-bar-top,
+.tesla-ed .edition-bar-bottom {
+  background: rgb(0 0 0 / 0.88);
+  border-color: var(--t-line);
+  color: var(--t-fg);
+}
+
+.tesla-ed .edition-bar {
+  border-bottom: 1px solid var(--t-line);
+}
+
+.tesla-ed .edition-bar-bottom {
+  border-top: 1px solid var(--t-line);
+  border-bottom: 0;
+}
+
+.tesla-ed .edition-not-employment {
+  color: var(--t-muted);
+}
+
+.tesla-hero {
+  padding: 3.5rem 1.25rem 2rem;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.tesla-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--t-muted);
+}
+
+.tesla-hero h1 {
+  font-weight: 500;
+  font-size: clamp(2.6rem, 8vw, 6.2rem);
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  margin: 0.6rem 0 1rem;
+}
+
+.tesla-hero h1 em {
+  font-style: normal;
+  color: var(--t-accent);
+}
+
+.tesla-lead {
+  max-width: 40rem;
+  color: var(--t-muted);
+  line-height: 1.6;
+}
+
+.tesla-switcher {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.5rem 1.25rem 1.25rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  scrollbar-width: thin;
+  scroll-padding-inline: 1.25rem;
+}
+
+.tesla-switcher button {
+  appearance: none;
+  flex: 0 0 auto;
+  min-width: 9.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--t-line);
+  background: transparent;
+  color: var(--t-muted);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tesla-switcher button.is-on {
+  border-color: var(--t-fg);
+  color: var(--t-fg);
+}
+
+.tesla-switcher .code {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.tesla-switcher .name {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  color: inherit;
+}
+
+.tesla-stage {
+  min-height: min(78vh, 46rem);
+  display: grid;
+  align-items: stretch;
+  border-top: 1px solid var(--t-line);
+}
+
+.tesla-stage-inner {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2.5rem 1.25rem 3rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .tesla-stage-inner {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    min-height: 32rem;
+  }
+}
+
+.tesla-model-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--t-accent);
+}
+
+.tesla-stage h2 {
+  font-weight: 500;
+  font-size: clamp(2rem, 6vw, 4.4rem);
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  margin: 0.4rem 0 1rem;
+}
+
+.tesla-stage p.body {
+  color: var(--t-muted);
+  line-height: 1.6;
+  max-width: 36rem;
+}
+
+.tesla-silhouette {
+  min-height: 14rem;
+  border: 1px solid var(--t-line);
+  position: relative;
+  overflow: hidden;
+}
+
+.tesla-silhouette[data-shape='sedan']::after,
+.tesla-silhouette[data-shape='crossover']::after,
+.tesla-silhouette[data-shape='truck']::after,
+.tesla-silhouette[data-shape='suv']::after {
+  content: '';
+  position: absolute;
+  inset: 28% 12% 30%;
+  background: linear-gradient(180deg, #1a1a1a, #0d0d0d);
+  border: 1px solid #3a3a3a;
+}
+
+.tesla-silhouette[data-shape='sedan']::after {
+  clip-path: polygon(8% 62%, 18% 38%, 38% 30%, 70% 30%, 88% 42%, 96% 62%, 92% 78%, 10% 78%);
+}
+
+.tesla-silhouette[data-shape='crossover']::after {
+  clip-path: polygon(6% 58%, 16% 34%, 34% 22%, 72% 22%, 90% 38%, 97% 58%, 93% 80%, 8% 80%);
+}
+
+.tesla-silhouette[data-shape='truck']::after {
+  clip-path: polygon(4% 70%, 10% 28%, 28% 16%, 58% 16%, 62% 28%, 96% 28%, 96% 82%, 6% 82%);
+}
+
+.tesla-silhouette[data-shape='suv']::after {
+  clip-path: polygon(7% 55%, 18% 26%, 36% 18%, 78% 18%, 92% 32%, 97% 55%, 94% 82%, 8% 82%);
+}
+
+.tesla-specs {
+  background: var(--t-paper);
+  color: var(--t-ink);
+}
+
+.tesla-specs-grid {
+  display: grid;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .tesla-specs-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tesla-spec {
+  padding: 1.6rem 1.25rem;
+  border-top: 1px solid #ddd;
+}
+
+@media (min-width: 768px) {
+  .tesla-spec {
+    border-top: 0;
+    border-right: 1px solid #ddd;
+  }
+
+  .tesla-spec:last-child {
+    border-right: 0;
+  }
+}
+
+.tesla-spec dt {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #666;
+}
+
+.tesla-spec dd {
+  margin: 0.45rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.tesla-arch {
+  padding: 2.5rem 1.25rem 3.5rem;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.tesla-arch h3 {
+  font-weight: 500;
+  font-size: 1.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.tesla-steps {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .tesla-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.tesla-step {
+  border: 1px solid var(--t-line);
+  padding: 1rem;
+}
+
+.tesla-step span {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--t-accent);
+  margin-bottom: 0.4rem;
+}
+
+.tesla-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.tesla-links a {
+  color: var(--t-fg);
+  text-decoration: none;
+  border-bottom: 1px solid var(--t-accent);
+  padding-bottom: 0.15rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tesla-jobs {
+  border-top: 1px solid var(--t-line);
+  padding: 2rem 1.25rem 3rem;
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.tesla-jobs h3 {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--t-muted);
+  margin-bottom: 1rem;
+}
+
+.tesla-job {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--t-line);
+}
+
+@media (min-width: 700px) {
+  .tesla-job {
+    grid-template-columns: 1.2fr 1fr 0.7fr;
+    align-items: baseline;
+  }
+}

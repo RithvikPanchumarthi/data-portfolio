@@ -266,11 +266,27 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
   min-height: 3rem;
   max-width: 80rem;
   margin: 0 auto;
   padding: 0.4rem 1rem;
+}
+
+.editorial-chrome-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .editorial-chrome-tools {
+    flex-basis: 100%;
+  }
 }
 
 .editorial-chrome-brand {

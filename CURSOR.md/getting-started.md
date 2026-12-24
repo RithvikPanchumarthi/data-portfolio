@@ -14,6 +14,8 @@ npm run dev
 
 Open: http://localhost:5173/data-portfolio/
 
+Company recruiter editions: `?company=tesla` (or carvana, mercedes-benz, target, best-buy). Directory: `?company=all`.
+
 ## Common commands
 
 ```bash

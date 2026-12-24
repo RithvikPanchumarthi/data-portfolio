@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import ViewToggle from './ViewToggle';
+import { EditionsEntryButton } from '../editions/EditionsEntryButton.jsx';
 import { portfolioData } from '../data/portfolioData.js';
 
 const { site } = portfolioData;
@@ -17,7 +18,7 @@ const WorkbenchHeader = () => {
             <h1 className="text-sm md:text-base font-medium text-foreground tracking-tight truncate">
               {copy.name}
             </h1>
-            <p className="text-[11px] md:text-xs text-muted-foreground tracking-widest uppercase truncate">
+            <p className="text-[11px] md:text-xs text-muted-foreground tracking-widest uppercase">
               {copy.role}
             </p>
           </a>
@@ -37,6 +38,7 @@ const WorkbenchHeader = () => {
         </nav>
 
         <div className="flex items-center gap-3 md:gap-4 shrink-0">
+          <EditionsEntryButton />
           <a
             href={resume.href}
             target="_blank"

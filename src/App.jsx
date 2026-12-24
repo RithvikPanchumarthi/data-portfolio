@@ -3,6 +3,8 @@ import GrainOverlay from './components/GrainOverlay';
 import WorkbenchHeader from './components/WorkbenchHeader';
 import WorkbenchView from './views/WorkbenchView';
 import { ViewModeProvider, useViewMode } from './hooks/useViewMode';
+import { CompanyEditionProvider, useCompanyEdition } from './hooks/useCompanyEdition.jsx';
+import { EditionRoute } from './editions/EditionRoute.jsx';
 import { portfolioData } from './data/portfolioData.js';
 
 const ChatWidget = lazy(() => import('./components/ChatWidget'));
@@ -60,10 +62,18 @@ function Shell() {
   );
 }
 
+function Root() {
+  const { company } = useCompanyEdition();
+  if (company) return <EditionRoute />;
+  return <Shell />;
+}
+
 function App() {
   return (
     <ViewModeProvider>
-      <Shell />
+      <CompanyEditionProvider>
+        <Root />
+      </CompanyEditionProvider>
     </ViewModeProvider>
   );
 }

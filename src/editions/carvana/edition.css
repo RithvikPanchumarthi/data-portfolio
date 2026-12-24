@@ -1,0 +1,233 @@
+.cv-ed {
+  --cv-blue: #0b63ce;
+  --cv-navy: #073e82;
+  --cv-yellow: #ffcd00;
+  --cv-ink: #102033;
+  --cv-paper: #f4f8ff;
+  background: var(--cv-paper);
+  color: var(--cv-ink);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.cv-ed .edition-bar-top,
+.cv-ed .edition-bar-bottom {
+  background: var(--cv-blue);
+  color: #fff;
+  border: 0;
+}
+
+.cv-ed .edition-bar button,
+.cv-ed .edition-bar a.edition-bar-link,
+.cv-ed .edition-switch {
+  border-color: rgb(255 255 255 / 0.45);
+  color: #fff;
+}
+
+.cv-ed .edition-not-employment {
+  color: var(--cv-navy);
+}
+
+.cv-hero {
+  background: linear-gradient(180deg, var(--cv-blue), var(--cv-navy));
+  color: #fff;
+  padding: 2.75rem 1.25rem 2.4rem;
+}
+
+.cv-hero-inner {
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+.cv-hero p.kicker {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+
+.cv-hero h1 {
+  font-size: clamp(2.2rem, 6vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0.4rem 0 0.8rem;
+}
+
+.cv-hero .lead {
+  max-width: 38rem;
+  line-height: 1.55;
+  opacity: 0.92;
+}
+
+.cv-machine {
+  max-width: 80rem;
+  margin: -1.5rem auto 0;
+  padding: 0 1.25rem 3rem;
+}
+
+.cv-glass {
+  background: #fff;
+  border: 4px solid var(--cv-navy);
+  border-radius: 1.4rem;
+  padding: 1rem;
+  box-shadow: 0 18px 40px rgb(7 62 130 / 0.18);
+}
+
+.cv-slot-row {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.75rem;
+}
+
+.cv-slot-row button {
+  appearance: none;
+  border: 2px solid var(--cv-navy);
+  background: #fff;
+  color: var(--cv-navy);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.cv-slot-row button.is-on {
+  background: var(--cv-yellow);
+}
+
+.cv-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 800px) {
+  .cv-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.cv-slot {
+  appearance: none;
+  text-align: left;
+  border: 2px dashed #c9d7ee;
+  background: var(--cv-paper);
+  border-radius: 0.9rem;
+  padding: 0.9rem;
+  min-height: 9.5rem;
+  cursor: pointer;
+  color: inherit;
+}
+
+.cv-slot.is-on {
+  border-style: solid;
+  border-color: var(--cv-blue);
+  background: #fff;
+  box-shadow: inset 0 0 0 3px var(--cv-yellow);
+}
+
+.cv-slot .num {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cv-blue);
+  font-weight: 700;
+}
+
+.cv-slot strong {
+  display: block;
+  margin: 0.35rem 0;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.cv-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.cv-badges span {
+  font-size: 0.65rem;
+  background: var(--cv-yellow);
+  color: var(--cv-ink);
+  padding: 0.15rem 0.4rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.cv-inspect {
+  margin-top: 1rem;
+  border: 3px solid var(--cv-navy);
+  border-radius: 1rem;
+  padding: 1.1rem;
+  background: #fff;
+}
+
+.cv-inspect h2 {
+  font-size: 1.35rem;
+  margin: 0 0 0.5rem;
+}
+
+.cv-inspect .facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0;
+}
+
+.cv-inspect .facts span {
+  border: 1px solid var(--cv-navy);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.cv-360 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.cv-360 button {
+  appearance: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 2px solid var(--cv-navy);
+  background: var(--cv-yellow);
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.cv-360-card {
+  flex: 1;
+  min-height: 5.5rem;
+  border: 1px solid #d5e1f5;
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+}
+
+.cv-360-card span {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cv-blue);
+}
+
+.cv-jobs {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+.cv-jobs h3 {
+  margin-bottom: 0.75rem;
+}
+
+.cv-jobs li {
+  margin: 0.35rem 0;
+}

@@ -3,7 +3,7 @@
 
 Durable context for Cursor agents. **Read this at session start. Update it after meaningful work.** Prefer facts written here over chat memory or guesses.
 
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 ## Ground truth (do not invent)
 
@@ -16,6 +16,7 @@ Last updated: 2026-12-23
 | Local URL | Vite default http://localhost:5173/data-portfolio/. On the owner's machine this clone uses **5174** because a sibling clone holds 5173. Cloud sessions use 5173. The Claude desktop preview (`.claude/launch.json`) is pinned to **5180** (`--strictPort`). |
 | Theme | Cream-light editorial (warm cream page, charcoal type, pale yellow accent). Bebas Neue + Inter + IBM Plex Mono (SQL) + Figtree (Elias). Tokens in `src/index.css`. Elias hero keeps `--color-ea-*` orange/ink. No `ThemeToggle`. Dual **view** toggle (Workbench \| Editorial) is not dark mode. |
 | Views | Default `workbench`. Query `?view=workbench\|editorial` wins, then `localStorage` `portfolio_view_mode`, then workbench. Toggle labels in `site.views`. `history.replaceState` keeps shared hashes. Editorial is `React.lazy`. Only the active view mounts an `<h1>`. |
+| Company editions | Lazy plugin `src/editions/`. `?company=<slug>` mounts that edition; `?company=all` is the directory (search, industry filter, copy recruiter link). Registry: eager `meta.js`, lazy `index.jsx`. Batch 1: tesla, carvana, mercedes-benz, target, best-buy. Chrome labels in `site.editions`. No official logos; each page is labeled a custom recruiter edition and does not claim employment. |
 | Pipelines | Workbench: `#workbench` 3-pane console (DAG + conceptual Silver DDL for 7 entities + 4 quality gates) with `#pipelines` alias. Editorial: `PipelineArchitecture.jsx` tabs plus Silver entity chips (`entity`, `address`, `phone`, `claim`, `policy`, `risk`, `coverage`). Same `portfolioData.pipelines`. No Fabric / AutoSys. Tokens `--bronze` / `--silver` / `--gold`. |
 | SEO / previews | `index.html`: title “Rithvik Panchumarthi \| Senior Data Engineer”, JSON-LD `Person`, canonical, Open Graph + Twitter tags, `public/og-image.png`, `public/favicon.svg` as `href="/favicon.svg"`. |
 | Hero | Workbench: sticky `WorkbenchHeader` H1 (name + Senior Data Engineer) + medallion console. Editorial: Elias author hero (`site.eliasHero`) with Curi/Databricks intro; sticky chrome holds the view toggle. Portrait off. |
@@ -45,6 +46,12 @@ Last updated: 2026-12-23
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2026-12-24 — [Cursor] Company Editions framework + Batch 1
+
+- Plugin architecture: `src/editions/registry.js` (eager meta glob, lazy `index.jsx` glob), `?company=` routing in `App.jsx`, directory at `?company=all`, Editions button on Workbench and Editorial chrome, shared `EditionChrome` bars.
+- Batch 1 editions (distinct layouts, verified `portfolioData` only): Tesla lineup/spec strips, Carvana vending finder, Mercedes-Benz showroom, Target merchandising grid, Best Buy spec compare.
+- `src/editions/README.md` documents the 2-file add path. No official logos. Martian Dynamics Frontier I facts unchanged.
 
 ### 2026-12-23 — [Cursor] Martian Dynamics Frontier I copy (PR #30)
 
