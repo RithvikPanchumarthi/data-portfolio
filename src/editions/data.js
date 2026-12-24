@@ -27,3 +27,18 @@ export const interpolate = (template, vars) =>
     (text, [key, value]) => text.replaceAll(`{${key}}`, value),
     template,
   );
+
+export const isMinnesotaHq = (hq = '') =>
+  /\b(mn|minnesota|minneapolis|richfield|st\.?\s*cloud|saint cloud|st\.?\s*paul|saint paul|twin cities|bloomington|eden prairie|minnetonka|edina|eagan|maple grove|plymouth)\b/i.test(
+    String(hq),
+  );
+
+export const copyToClipboard = async (text) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    window.prompt('Copy', text);
+    return false;
+  }
+};

@@ -8,7 +8,8 @@ data-portfolio/
 ├── public/                  # Static assets (also copied under base path)
 ├── scripts/
 │   ├── sync-github.mjs      # Writes src/data/github.json (run in CI before build)
-│   └── build_knowledge.py   # Writes src/data/knowledge.json for the chat widget (stdlib Python; CI after sync)
+│   ├── build_knowledge.py   # Writes src/data/knowledge.json for the chat widget (stdlib Python; CI after sync)
+│   └── create-edition.mjs   # `npm run new:edition` scaffolds src/editions/<slug>/{meta.js,index.jsx}
 ├── src/
 │   ├── components/
 │   │   ├── GrainOverlay.jsx # Film-grain overlay
@@ -32,7 +33,7 @@ data-portfolio/
 │   │   └── ui/              # elias-author-hero, border-beam (float-pool not on landing)
 │   ├── editions/            # Company recruiter editions (lazy UI, eager meta)
 │   │   ├── registry.js      # import.meta.glob plugin registry
-│   │   ├── README.md        # 2-file pattern to add a company
+│   │   ├── README.md        # scaffolder + recruiter sharing
 │   │   └── <slug>/          # meta.js + index.jsx per company
 │   ├── views/
 │   │   ├── WorkbenchView.jsx # Eager default view

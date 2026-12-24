@@ -1,9 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { portfolioData } from '../data/portfolioData.js';
-import { recruiterHref } from './registry.js';
+import { recruiterHref, recruiterOutreachNote } from './registry.js';
+import { copyToClipboard, isMinnesotaHq } from './data.js';
 import { useCompanyEdition } from '../hooks/useCompanyEdition.jsx';
 import './directory.css';
 import './edition-chrome.css';
+import './print.css';
 
 const copy = portfolioData.site.editions;
 
@@ -11,6 +13,7 @@ const EditionsDirectory = () => {
   const { editions, raw, kind, setCompany, backToDefault } = useCompanyEdition();
   const [query, setQuery] = useState('');
   const [industry, setIndustry] = useState('all');
+  const [mnOnly, setMnOnly] = useState(false);
   const [copied, setCopied] = useState('');
 
   const industries = useMemo(
@@ -23,21 +26,26 @@ const EditionsDirectory = () => {
     return editions.filter((item) => {
       const industryOk = industry === 'all' || item.industry === industry;
       if (!industryOk) return false;
+      if (mnOnly && !isMinnesotaHq(item.hq)) return false;
       if (!needle) return true;
       const hay = `${item.name} ${item.industry} ${item.hq} ${item.tagline} ${item.recruiterPitch}`.toLowerCase();
       return hay.includes(needle);
     });
-  }, [editions, industry, query]);
+  }, [editions, industry, mnOnly, query]);
 
-  const onCopy = async (slug) => {
-    const href = recruiterHref(slug);
-    try {
-      await navigator.clipboard.writeText(href);
-      setCopied(slug);
-      window.setTimeout(() => setCopied(''), 1600);
-    } catch {
-      window.prompt('Copy recruiter link', href);
-    }
+  const markCopied = (key) => {
+    setCopied(key);
+    window.setTimeout(() => setCopied(''), 1600);
+  };
+
+  const onCopyLink = async (item) => {
+    const ok = await copyToClipboard(recruiterHref(item.slug));
+    if (ok) markCopied(`${item.slug}:link`);
+  };
+
+  const onCopyNote = async (item) => {
+    const ok = await copyToClipboard(recruiterOutreachNote(item));
+    if (ok) markCopied(`${item.slug}:note`);
   };
 
   return (
@@ -75,20 +83,28 @@ const EditionsDirectory = () => {
               placeholder={copy.searchPlaceholder}
             />
           </div>
-          <div>
-            <label className="sr-only" htmlFor="ed-dir-industry">{copy.industryLabel}</label>
-            <select
-              id="ed-dir-industry"
-              value={industry}
-              onChange={(event) => setIndustry(event.target.value)}
+          <button
+            type="button"
+            className={mnOnly ? 'ed-dir-toggle is-on' : 'ed-dir-toggle'}
+            aria-pressed={mnOnly}
+            onClick={() => setMnOnly((value) => !value)}
+          >
+            {copy.mnHqLabel}
+          </button>
+        </div>
+
+        <div className="ed-dir-pills" role="group" aria-label={copy.industryLabel}>
+          {industries.map((item) => (
+            <button
+              key={item}
+              type="button"
+              className={industry === item ? 'is-on' : undefined}
+              aria-pressed={industry === item}
+              onClick={() => setIndustry(item)}
             >
-              {industries.map((item) => (
-                <option key={item} value={item}>
-                  {item === 'all' ? copy.industryAll : item}
-                </option>
-              ))}
-            </select>
-          </div>
+              {item === 'all' ? copy.industryAll : item}
+            </button>
+          ))}
         </div>
       </main>
 
@@ -112,8 +128,11 @@ const EditionsDirectory = () => {
                 <button type="button" onClick={() => setCompany(item.slug)}>
                   {copy.openEdition}
                 </button>
-                <button type="button" className="ghost" onClick={() => onCopy(item.slug)}>
-                  {copied === item.slug ? copy.copied : copy.copyLink}
+                <button type="button" className="ghost" onClick={() => onCopyLink(item)}>
+                  {copied === `${item.slug}:link` ? copy.copied : copy.copyLink}
+                </button>
+                <button type="button" className="ghost" onClick={() => onCopyNote(item)}>
+                  {copied === `${item.slug}:note` ? copy.copied : copy.copyNote}
                 </button>
               </div>
             </article>

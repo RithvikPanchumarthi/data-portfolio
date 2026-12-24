@@ -169,6 +169,10 @@
   border-color: hsl(var(--foreground));
 }
 
+.ed-chrome .ed-print-btn {
+  opacity: 0.88;
+}
+
 @media (max-width: 640px) {
   .ed-chrome-title {
     font-size: 0.75rem;

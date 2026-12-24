@@ -28,7 +28,7 @@ Portfolio project guidance for Cursor (local and cloud) and Claude Code.
 
 - Vite base path: `/data-portfolio/`
 - Dual view: default **Workbench** (`?view=workbench`, sticky header H1 + medallion console). **Editorial** (`?view=editorial`) is lazy-loaded (Elias hero + Pipelines). Toggle labels live in `portfolioData.site.views`. Pool intro is not on the landing path. See `CURSOR.md/memory.md`
-- Company recruiter editions: `?company=<slug>` (lazy folders in `src/editions/`) and `?company=all` for the directory. Add a company with `meta.js` + `index.jsx` only. See `src/editions/README.md`. Unofficial showcases; no trademarked logos; facts from `portfolioData` only.
+- Company recruiter editions: `?company=<slug>` (lazy folders in `src/editions/`) and `?company=all` for the directory. Add a company with `npm run new:edition` (or `meta.js` + `index.jsx` only). See `src/editions/README.md`. Unofficial showcases; no trademarked logos; facts from `portfolioData` only.
 - Avoid em dashes (U+2014) in all user-visible portfolio and previewing content. Use commas, colons, parentheses, or separate sentences instead.
 - Do not hallucinate facts missing from memory or source; verify in the repo
 - Update `CURSOR.md/memory.md` after meaningful work

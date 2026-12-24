@@ -41,6 +41,12 @@ Edit both when relevant:
 - About: text + skills from `portfolioData.site.about` only. **No project screenshot plates** — Tableau / COVID / Power BI images stay in `Projects.jsx`. The unverified 30% / 25% pull quote stays removed.
 - Workbench nav is `site.header.nav`. Editorial nav is `site.eliasHero.navLinks`. No AI Builder nav item.
 
+### Company editions
+
+- Scaffold with `npm run new:edition -- --slug <slug> --name <Name> --hq "City, ST" --industry <label> --accent "#cc0000" --tagline "..."`. Use `--dry-run` first.
+- Vite glob-registers `src/editions/<slug>/{meta.js,index.jsx}`. Do not list slugs in `portfolioData.js`. Recruiter copy lives in `site.editions`.
+- Recruiter link is always `https://rithvikpanchumarthi.github.io/data-portfolio/?company=<slug>`. Facts from `portfolioData` only. See `src/editions/README.md`.
+
 ### Colors / type
 
 - Palette: `src/index.css` HSL tokens, mapped in `tailwind.config.js`

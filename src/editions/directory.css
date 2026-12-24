@@ -52,12 +52,12 @@
 
 @media (min-width: 720px) {
   .ed-dir-tools {
-    grid-template-columns: 1.4fr 0.8fr;
+    grid-template-columns: 1.4fr auto;
+    align-items: stretch;
   }
 }
 
-.ed-dir-tools input,
-.ed-dir-tools select {
+.ed-dir-tools input {
   font: inherit;
   font-size: 1rem;
   padding: 0.75rem 0.9rem;
@@ -66,6 +66,46 @@
   color: inherit;
   border-radius: 0.4rem;
   width: 100%;
+}
+
+.ed-dir-toggle {
+  font: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--ed-line);
+  background: #fff;
+  color: inherit;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ed-dir-toggle.is-on,
+.ed-dir-pills button.is-on {
+  background: #1c1915;
+  color: #f6f3ec;
+  border-color: #1c1915;
+}
+
+.ed-dir-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+}
+
+.ed-dir-pills button {
+  font: inherit;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--ed-line);
+  background: #fff;
+  color: inherit;
+  border-radius: 999px;
+  cursor: pointer;
 }
 
 .ed-dir-grid {
@@ -96,7 +136,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  min-height: 16rem;
+  min-height: 18rem;
 }
 
 .ed-dir-swatch {

@@ -1,4 +1,6 @@
 import { lazy } from 'react';
+import { portfolioData } from '../data/portfolioData.js';
+import { featuredCerts, interpolate, visibleJobs } from './data.js';
 
 // Plugin registry for company recruiter editions.
 // UI chunks stay lazy. Meta is eager so the directory and switcher know every slug.
@@ -27,10 +29,25 @@ export const loadEditionLazy = (slug) => {
   return Component;
 };
 
-export const recruiterHref = (slug) => {
-  const origin = typeof window === 'undefined' ? '' : window.location.origin;
-  const base = import.meta.env.BASE_URL.endsWith('/')
-    ? import.meta.env.BASE_URL
-    : `${import.meta.env.BASE_URL}/`;
-  return `${origin}${base}?${COMPANY_QUERY}=${encodeURIComponent(slug)}`;
+const liveBase = () => {
+  const raw = portfolioData.site.editions.liveUrl || 'https://rithvikpanchumarthi.github.io/data-portfolio/';
+  return raw.endsWith('/') ? raw : `${raw}/`;
+};
+
+export const recruiterHref = (slug) =>
+  `${liveBase()}?${COMPANY_QUERY}=${encodeURIComponent(slug)}`;
+
+export const recruiterOutreachNote = (meta, data = portfolioData) => {
+  const job = visibleJobs(data)[0];
+  const certs = featuredCerts(data)
+    .map((item) => item.name)
+    .join(', ');
+  return interpolate(data.site.editions.outreachNote, {
+    company: meta.name,
+    url: recruiterHref(meta.slug),
+    role: job?.role ?? data.profile.headline.split('|')[0].trim(),
+    employer: job?.company ?? '',
+    location: data.profile.location,
+    certs,
+  });
 };
