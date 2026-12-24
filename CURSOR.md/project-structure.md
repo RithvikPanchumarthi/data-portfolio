@@ -33,6 +33,10 @@ data-portfolio/
 │   ├── views/
 │   │   ├── WorkbenchView.jsx # Eager default view
 │   │   └── EditorialView.jsx # Lazy cream-editorial view
+│   ├── editions/            # Recruiter company editions (?company=<slug>|all)
+│   │   ├── registry.js      # import.meta.glob meta (eager) + index.jsx (lazy)
+│   │   ├── useEditionQuery.js
+│   │   └── <slug>/          # meta.js + index.jsx per company edition
 │   ├── hooks/
 │   │   └── useViewMode.jsx  # ?view= query, localStorage, replaceState
 │   ├── data/
@@ -58,6 +62,7 @@ data-portfolio/
 | Project cards, profile, pipelines, learning, AI stats, section copy | `src/data/portfolioData.js` |
 | GitHub section data | `npm run sync:github` (never edit `src/data/github.json`) |
 | Brand logos | `src/data/logos.js` and `src/assets/logos/` |
+| Recruiter editions | `src/editions/<slug>/` plus `registry.js`; preview with `?company=<slug>` or `?company=all` |
 | Nav items / section order | `sections` in `src/App.jsx` |
 | Colors / type | `tailwind.config.js`, `src/index.css` |
 | Deploy base path | `vite.config.js` |

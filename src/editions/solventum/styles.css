@@ -1,0 +1,147 @@
+.svt {
+  --svt-forest: #14261c;
+  --svt-emerald: #1f6f4a;
+  --svt-alabaster: #f6f3ea;
+  --svt-muted: #4a5c52;
+  background: var(--svt-alabaster);
+  color: var(--svt-forest);
+  font-family: Figtree, Inter, system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.svt a {
+  color: var(--svt-emerald);
+}
+
+.svt a:focus-visible {
+  outline: 2px solid var(--svt-forest);
+  outline-offset: 3px;
+}
+
+.svt-mast {
+  background: var(--svt-forest);
+  color: var(--svt-alabaster);
+  padding: 1.6rem 1.25rem 2rem;
+}
+
+.svt-mast .ed-banner {
+  color: #c9d7ce;
+  font-size: 0.84rem;
+  max-width: 46rem;
+}
+
+.svt-mast-inner {
+  max-width: 46rem;
+  margin: 1.25rem auto 0;
+}
+
+.svt .ed-mark {
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 2px solid #8fd4b0;
+  transform: rotate(45deg);
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+}
+
+.svt .ed-mark span {
+  transform: rotate(-45deg);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+}
+
+.svt-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8fd4b0;
+}
+
+.svt h1 {
+  font-size: clamp(2.2rem, 6vw, 4.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  margin: 0.35rem 0 0.75rem;
+}
+
+.svt-mast p {
+  font-size: 1.05rem;
+  color: #d7e4dc;
+}
+
+.svt-sheet {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3.5rem;
+}
+
+.svt-sheet h2 {
+  font-size: 1.35rem;
+  margin: 1.8rem 0 0.6rem;
+}
+
+.svt-sheet p,
+.svt-sheet li {
+  font-size: 1.05rem;
+  color: var(--svt-muted);
+}
+
+.svt-quote {
+  font-size: 1.45rem;
+  line-height: 1.35;
+  color: var(--svt-forest);
+  border-left: 3px solid var(--svt-emerald);
+  padding-left: 1rem;
+  margin: 1.25rem 0;
+}
+
+.svt-agents {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin: 1rem 0;
+}
+
+.svt-agents article {
+  background: #fff;
+  border: 1px solid #ddd6c6;
+  padding: 0.75rem 0.85rem;
+}
+
+.svt-agents h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--svt-emerald);
+}
+
+.svt-agents p {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+}
+
+.svt-lake {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.svt-lake article {
+  background: #fff;
+  padding: 0.85rem 1rem;
+  border-top: 1px solid #ddd6c6;
+}
+
+.svt .ed-contact ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+@media (max-width: 640px) {
+  .svt-agents {
+    grid-template-columns: 1fr;
+  }
+}
