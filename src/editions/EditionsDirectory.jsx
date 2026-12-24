@@ -3,6 +3,8 @@ import { portfolioData } from '../data/portfolioData.js';
 import { listEditions, recruiterHref, recruiterOutreachNote } from './registry.js';
 import { copyToClipboard, isMinnesotaHq } from './data.js';
 import { CATEGORY_ORDER, editionCategory } from './categories.js';
+import { downloadTextFile, editionsCsv } from './sharePack.js';
+import { SharePackButton } from './SharePackButton.jsx';
 import { useCompanyEdition } from '../hooks/useCompanyEdition.jsx';
 import './directory.css';
 import './edition-chrome.css';
@@ -93,6 +95,13 @@ const EditionsDirectory = () => {
           >
             {copy.mnHqLabel}
           </button>
+          <button
+            type="button"
+            className="ed-dir-toggle ed-csv-export"
+            onClick={() => downloadTextFile('rithvik-company-editions.csv', editionsCsv(catalog))}
+          >
+            {copy.exportCsv}
+          </button>
         </div>
 
         <div className="ed-dir-pills" role="group" aria-label={copy.industryLabel}>
@@ -136,6 +145,7 @@ const EditionsDirectory = () => {
                 <button type="button" className="ghost" onClick={() => onCopyNote(item)}>
                   {copied === `${item.slug}:note` ? copy.copied : copy.copyNote}
                 </button>
+                <SharePackButton meta={item} className="ghost ed-share-trigger" />
               </div>
             </article>
           ))}

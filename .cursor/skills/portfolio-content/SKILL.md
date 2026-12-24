@@ -45,7 +45,7 @@ Edit both when relevant:
 
 - Scaffold with `npm run new:edition -- --slug <slug> --name <Name> --hq "City, ST" --industry <label> --accent "#cc0000" --tagline "..."`. Use `--dry-run` first.
 - Vite glob-registers `src/editions/<slug>/{meta.js,index.jsx}`. Do not list slugs in `portfolioData.js`. Recruiter copy lives in `site.editions`.
-- Recruiter link is always `https://rithvikpanchumarthi.github.io/data-portfolio/?company=<slug>`. Facts from `portfolioData` only. See `src/editions/README.md`.
+- Recruiter link is always `https://rithvikpanchumarthi.github.io/data-portfolio/?company=<slug>`. Facts from `portfolioData` only. Share Pack (QR SVG + outreach tabs) and Export CSV live on the directory and edition chrome. See `src/editions/README.md`.
 
 ### Colors / type
 
