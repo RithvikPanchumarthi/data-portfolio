@@ -3,7 +3,7 @@
 
 Durable context for Cursor agents. **Read this at session start. Update it after meaningful work.** Prefer facts written here over chat memory or guesses.
 
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 ## Ground truth (do not invent)
 
@@ -43,8 +43,16 @@ Last updated: 2026-12-23
 - Dual view on a branch for review (combines PR #28 Editorial and PR #29 Workbench). Default Workbench; Editorial lazy. Do not merge #28/#29 from this work.
 - The remote `claude` and `claude-cloud-session` branches are gone (2026-11-18: only `main` on origin), so `claude/*` branch names work again.
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
+- Recruiter editions plugin (Wave 3) lives under `src/editions/`. Query `?company=<slug>` (or `?company=all`). Unknown or missing slug keeps the default dual-view portfolio. `portfolioData.js` is not edited by edition batches.
 
 ## Session log (newest first)
+
+### 2026-12-24 — [Cursor] Wave 3 Batch 8 Data & AI platform editions
+
+- Plugin contract: `registry.js` Vite globs, `getEditionMeta` / `listEditions` / `loadEditionComponent`, `EditionSwitcherBar`, `EditionsDirectory`, `App.jsx` `?company=` with `popstate`. No `portfolioData.js` edits.
+- Five editions: `databricks` (lakehouse notebook cells), `snowflake` (worksheet + marketplace filters), `microsoft` (DP-203/DP-900/DP-600 + Azure blades; no UCF DARE), `google` (casebook + verified metrics strip), `nvidia` (8-agent telemetry). Custom geometric marks only.
+- `npm run build` clean. Headless Chrome 1440 and 390: all five plus `?company=all`, one `h1`, no console errors, no horizontal overflow, interactive controls work.
+- PR targets `cursor/dual-view-toggle-a82c`. Do not merge (owner merges).
 
 ### 2026-12-23 — [Cursor] Martian Dynamics Frontier I copy (PR #30)
 
