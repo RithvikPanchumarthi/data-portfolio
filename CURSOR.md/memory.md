@@ -3,7 +3,7 @@
 
 Durable context for Cursor agents. **Read this at session start. Update it after meaningful work.** Prefer facts written here over chat memory or guesses.
 
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 ## Ground truth (do not invent)
 
@@ -41,10 +41,18 @@ Last updated: 2026-12-23
 - Deploy is GitHub Actions only. `netlify.toml` and the `gh-pages` script/devDependency are gone. `deploy.yml` is unchanged.
 - PRs #3–#26 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro; 2026-12-03: #20 chat widget, deploy incl. the “Build chat knowledge” step succeeded; #22 Projects UI polish, deploy succeeded and the live bundle has the new labels; #24 Contact polish, deploy succeeded and the live bundle has the new form copy; #26 Pipelines tabs, deploy succeeded and the live bundle has the new tablist label).
 - Dual view on a branch for review (combines PR #28 Editorial and PR #29 Workbench). Default Workbench; Editorial lazy. Do not merge #28/#29 from this work.
+- Recruiter editions plugin (Wave 4 Batch 13, stacked on dual-view): `?company=<slug>` with glob registry, switcher bar, and `?company=all` directory. This batch adds Twin Cities editions `toro`, `graco`, `donaldson`, `patterson-companies`, `allianz-life`. Unknown slugs fall back to the default dual-view portfolio. `portfolioData.js` is unchanged.
 - The remote `claude` and `claude-cloud-session` branches are gone (2026-11-18: only `main` on origin), so `claude/*` branch names work again.
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2026-12-24 — [Cursor] Wave 4 Batch 13 Twin Cities recruiter editions
+
+- Added shared editions plugin matching Wave 3 Batch 10: `src/editions/registry.js` Vite globs, `EditionSwitcherBar`, `EditionsDirectory`, `App.jsx` `?company=` + `popstate`.
+- Five distinct layouts (not color swaps): Toro equipment spec sheet, Graco QA tolerance console, Donaldson 3-stage filtration schematic, Patterson healthcare distribution brief, Allianz Life actuarial readiness portal.
+- Facts from `portfolioData.js` only (Frontier I Martian Dynamics, 46/46 on 653 demo orders / 90 days, Curi Databricks, DP-203/DP-600/DP-900). No UCF DARE, no official logos.
+- `npm run build` clean. Headless Chrome 1440 and 390 on five slugs plus `?company=all`: 1 `h1`, 0 console errors, 0 overflow; tabs/stages click; unknown slug falls back to Workbench H1.
 
 ### 2026-12-23 — [Cursor] Martian Dynamics Frontier I copy (PR #30)
 

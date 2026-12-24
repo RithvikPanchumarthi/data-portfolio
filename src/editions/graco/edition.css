@@ -1,0 +1,130 @@
+.graco {
+  --blue: #005daa;
+  --steel: #f1f5f9;
+  --ink: #0b1f33;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    linear-gradient(#c5d4e4 1px, transparent 1px),
+    linear-gradient(90deg, #c5d4e4 1px, transparent 1px),
+    var(--steel);
+  background-size: 24px 24px, 24px 24px, auto;
+  color: var(--ink);
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+
+.graco main {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1.1rem 1rem 3.5rem;
+}
+
+.graco__sheet {
+  background: rgba(241, 245, 249, 0.94);
+  border: 1px solid #005daa;
+  padding: 1rem;
+  min-width: 0;
+}
+
+.graco__kicker {
+  margin: 0 0 0.5rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.graco h1 {
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.35rem, 3vw, 1.95rem);
+  letter-spacing: -0.03em;
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.graco__mark {
+  width: 3.4rem;
+  height: 3.4rem;
+  float: right;
+  margin: 0 0 0.6rem 0.6rem;
+}
+
+.graco__gauges {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  margin: 0.9rem 0;
+}
+
+.graco__gauge {
+  border: 1px dashed var(--blue);
+  padding: 0.75rem;
+  background: #fff;
+  min-width: 0;
+}
+
+.graco__gauge strong {
+  display: block;
+  font-size: 1.35rem;
+  color: var(--blue);
+}
+
+.graco [role="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.graco [role="tab"] {
+  border: 1px solid var(--blue);
+  background: #fff;
+  color: var(--blue);
+  font: inherit;
+  font-size: 0.78rem;
+  padding: 0.45rem 0.65rem;
+  min-height: 2.4rem;
+  cursor: pointer;
+}
+
+.graco [role="tab"][aria-selected="true"] {
+  background: var(--blue);
+  color: #fff;
+}
+
+.graco [role="tab"]:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.graco [role="tabpanel"] {
+  margin-top: 0.7rem;
+  background: #fff;
+  border: 1px solid #94a3b8;
+  padding: 0.9rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.graco dl {
+  display: grid;
+  grid-template-columns: minmax(7rem, 32%) 1fr;
+  gap: 0.35rem 0.7rem;
+  margin: 0;
+}
+
+.graco dt {
+  color: var(--blue);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.graco dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.graco footer {
+  clear: both;
+  margin-top: 1.3rem;
+  font-size: 0.72rem;
+  color: #475569;
+}

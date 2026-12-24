@@ -1,0 +1,148 @@
+.toro {
+  --red: #cc0000;
+  --char: #1f2933;
+  --paper: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--char);
+  color: var(--paper);
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.toro main {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 1.1rem 1rem 3.5rem;
+}
+
+.toro__banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: 3px solid var(--red);
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.toro__kicker {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.68rem;
+  color: #f3c4c4;
+}
+
+.toro__mark {
+  width: 3.2rem;
+  height: 2rem;
+}
+
+.toro h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.7rem, 4vw, 2.7rem);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.toro__lead {
+  max-width: 44rem;
+  color: #d5dce3;
+  margin: 0 0 1.2rem;
+}
+
+.toro [role="tablist"] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-bottom: 0.8rem;
+}
+
+@media (max-width: 640px) {
+  .toro [role="tablist"] {
+    grid-template-columns: 1fr;
+  }
+}
+
+.toro [role="tab"] {
+  min-height: 3.2rem;
+  border: 2px solid #3b4651;
+  background: #151c23;
+  color: #e8edf2;
+  font: inherit;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  padding: 0.55rem 0.7rem;
+}
+
+.toro [role="tab"][aria-selected="true"] {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.toro [role="tab"]:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.toro [role="tabpanel"] {
+  background: var(--paper);
+  color: var(--char);
+  padding: 1rem;
+  min-width: 0;
+}
+
+.toro table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.toro th,
+.toro td {
+  border: 1px solid #d5dce3;
+  padding: 0.55rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+  word-break: break-word;
+}
+
+.toro th {
+  width: 32%;
+  background: #f4f6f8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+}
+
+.toro__row {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.toro__chip {
+  border: 2px solid var(--char);
+  padding: 0.7rem;
+  min-width: 0;
+}
+
+.toro__chip span {
+  display: block;
+  color: var(--red);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.toro footer {
+  margin-top: 1.4rem;
+  font-size: 0.75rem;
+  color: #9aa6b2;
+}
