@@ -33,6 +33,8 @@ data-portfolio/
 │   │   └── ui/              # elias-author-hero, border-beam (float-pool not on landing)
 │   ├── editions/            # Company recruiter editions (lazy UI, eager meta)
 │   │   ├── registry.js      # import.meta.glob plugin registry
+│   │   ├── SharePackModal.jsx # QR SVG + outreach copy tabs (lazy)
+│   │   ├── sharePack.js     # titles, CSV, LinkedIn/email templates
 │   │   ├── README.md        # scaffolder + recruiter sharing
 │   │   └── <slug>/          # meta.js + index.jsx per company
 │   ├── views/

@@ -6,6 +6,7 @@ import { ViewModeProvider, useViewMode } from './hooks/useViewMode';
 import { CompanyEditionProvider, useCompanyEdition } from './hooks/useCompanyEdition.jsx';
 import { loadEditionLazy } from './editions/registry.js';
 import { EditionChromeHost } from './editions/EditionChrome.jsx';
+import EditionDocumentMeta from './editions/EditionDocumentMeta.jsx';
 import { portfolioData } from './data/portfolioData.js';
 
 const ChatWidget = lazy(() => import('./components/ChatWidget'));
@@ -109,6 +110,7 @@ function App() {
   return (
     <ViewModeProvider>
       <CompanyEditionProvider>
+        <EditionDocumentMeta />
         <Shell />
       </CompanyEditionProvider>
     </ViewModeProvider>

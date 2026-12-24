@@ -44,7 +44,9 @@ CI runs this on pull requests and pushes that touch `src/editions/**`, `scripts/
    - **Open Edition** loads `?company=<slug>`
    - **Copy Recruiter Link** copies `https://rithvikpanchumarthi.github.io/data-portfolio/?company=<slug>`
    - **Copy Outreach Note** copies a short, honest recruiter message from verified Curi / cert facts
-4. On any edition, **Print / Save PDF** opens the browser print dialog. `@media print` hides the switcher, chat bubble, and contact form.
+   - **Share Pack** opens an offline SVG QR code plus Direct Link, LinkedIn DM, and Recruiter Email copy tabs
+4. **Export CSV (60)** downloads `rithvik-company-editions.csv` (Company, Slug, HQ, Category, Industry, Recruiter_URL, Tagline).
+5. On any edition, **Share Pack** and **Print / Save PDF** sit in the switcher. `@media print` hides the switcher, share pack, chat bubble, and contact form. The document title becomes `Rithvik Panchumarthi × {company}: Custom Recruiter Edition` while `?company=<slug>` is active.
 
 ## Catalog (60)
 

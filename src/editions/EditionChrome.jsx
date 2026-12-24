@@ -3,6 +3,7 @@ import { portfolioData } from '../data/portfolioData.js';
 import { DIRECTORY_SLUG, recruiterHref } from './registry.js';
 import { copyToClipboard, interpolate } from './data.js';
 import { groupEditions } from './categories.js';
+import { SharePackButton } from './SharePackButton.jsx';
 import './edition-chrome.css';
 import './print.css';
 
@@ -118,6 +119,7 @@ const EditionChrome = ({
           <button type="button" aria-label={copied ? copy.copied : copy.copyLink} onClick={onCopy}>
             {copied ? copy.copied : copy.copyLink}
           </button>
+          <SharePackButton meta={meta} />
           <button type="button" className="ed-print-btn" aria-label={copy.printLabel} onClick={() => window.print()}>
             {copy.printLabel}
           </button>
