@@ -47,6 +47,7 @@ CI runs this on pull requests and pushes that touch `src/editions/**`, `scripts/
    - **Share Pack** opens an offline SVG QR code plus Direct Link, LinkedIn DM, and Recruiter Email copy tabs
 4. **Export CSV (60)** downloads `rithvik-company-editions.csv` (Company, Slug, HQ, Category, Industry, Recruiter_URL, Tagline).
 5. On any edition, **Share Pack** and **Print / Save PDF** sit in the switcher. `@media print` hides the switcher, share pack, chat bubble, and contact form. The document title becomes `Rithvik Panchumarthi × {company}: Custom Recruiter Edition` while `?company=<slug>` is active.
+6. The **Ask about Rithvik × [Company]** chat launcher is edition-aware: three starter chips map verified Curi / Databricks / Martian Dynamics / certification facts to that company. Answers never invent employment at the named company. Default `/` chat is unchanged.
 
 ## Catalog (60)
 

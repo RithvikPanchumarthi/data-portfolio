@@ -22,7 +22,7 @@ Last updated: 2026-12-24
 | Hero | Workbench: sticky `WorkbenchHeader` H1 (name + Senior Data Engineer) + medallion console. Editorial: Elias author hero (`site.eliasHero`) with Curi/Databricks intro; sticky chrome holds the view toggle. Portrait off. |
 | Header | Workbench sticky header (H1 + ViewToggle + `site.header.nav`). Editorial sticky chrome (name + ViewToggle) above the Elias navbar. |
 | Intro | `PoolIntro` / `lazy-float-pool` are **not** on the landing path in either view, so `#projects` / `#contact` exist on first paint. |
-| Chat widget | `ChatWidget.jsx` lazy-loaded from `App.jsx`: `aria-modal="true"` + focus trap. Answers via `askRithvik.js` / `knowledge.json`. Copy in `site.chat`. |
+| Chat widget | `ChatWidget.jsx` lazy-loaded from `App.jsx`: `aria-modal="true"` + focus trap. Answers via `askRithvik.js` / `knowledge.json`. Copy in `site.chat`. On `?company=<slug>` editions the launcher is **Ask about Rithvik × [Company]** (accent ring, print-hidden) with 3 meta-derived chips; fit answers cite edition highlights plus verified Curi / Databricks / Martian / cert facts and never claim employment at the named company. Default `/` chat is unchanged. |
 | Motion | `framer-motion` 11 is in the lazy Chat and Editorial chunks, not the Workbench main bundle. Grain overlay in `GrainOverlay.jsx`. Reveal is CSS. |
 | Project data | Array order = display order. Featured (capped at four): **9, 7, 4, 2** (Martian Dynamics, Snowflake, Tableau campaign analytics, Advanced SQL). Martian Dynamics (9) is the Frontier I 8-agent platform (FSB / Jade Kitchen demo domain; no public repo URL). Snowflake (7) and Martian Dynamics (9) have `architecture` diagrams. |
 | Contact | Formspree `https://formspree.io/f/xgvlranb` in `portfolioData.site.contact.formspreeUrl`; analytics GA `G-HSZSSRQ2ST`, Clarity `s37la0ur19` in `index.html`. Form errors appear only after interaction (CSS `:user-invalid`, messages in `site.contact.fields.*.error`, `--destructive` token); `useUserInvalidAria` in `Contact.jsx` syncs `aria-invalid` / `aria-describedby` and announces via one polite live region. Submit sends a `_gotcha` honeypot field (Formspree spam filter). |
@@ -42,11 +42,17 @@ Last updated: 2026-12-24
 - Deploy is GitHub Actions only. `netlify.toml` and the `gh-pages` script/devDependency are gone. `deploy.yml` is unchanged.
 - PRs #3–#26 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro; 2026-12-03: #20 chat widget, deploy incl. the “Build chat knowledge” step succeeded; #22 Projects UI polish, deploy succeeded and the live bundle has the new labels; #24 Contact polish, deploy succeeded and the live bundle has the new form copy; #26 Pipelines tabs, deploy succeeded and the live bundle has the new tablist label).
 - Dual view on a branch for review (combines PR #28 Editorial and PR #29 Workbench). Default Workbench; Editorial lazy. Do not merge #28/#29 from this work.
-- Company Editions: 60 plugin folders under `src/editions/<slug>/` on the unified editions branch (off recruiter-toolkit / dual-view). Recruiter toolkit, Share Pack, CSV export, CI `verify-editions.yml`, `npm run verify:editions`. Default Workbench/Editorial does not eager-load per-company UI; switcher chrome is shared. `portfolioData.js` unchanged (Frontier I Martian Dynamics copy intact). Do not merge editions PRs unless the owner asks.
+- Company Editions: 60 plugin folders under `src/editions/<slug>/` on the unified editions branch (off recruiter-toolkit / dual-view). Recruiter toolkit, Share Pack, CSV export, CI `verify-editions.yml`, `npm run verify:editions`, edition-aware chat (`src/utils/editionChat.js`, `npm run verify:edition-chat`). Default Workbench/Editorial does not eager-load per-company UI; switcher chrome is shared. Frontier I Martian Dynamics copy intact (`site.chat.edition` copy added). Do not merge editions PRs unless the owner asks.
 - The remote `claude` and `claude-cloud-session` branches are gone (2026-11-18: only `main` on origin), so `claude/*` branch names work again.
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2026-12-24 — [Cursor] Edition-aware AI recruiter chat (Upgrade C)
+
+- On `cursor/edition-aware-chat-8e68` off unified 60 editions. `ChatWidget` receives edition `meta` from `App.jsx` only when `kind === 'edition'`. Default `/` and `?company=all` keep the original greeting, chips, and retrieval.
+- Starter chips and fit answers come from `src/utils/editionChat.js` using edition `slug/name/hq/industry/tagline/description/highlights` plus verified `portfolioData` / `knowledge.json` (Curi Databricks medallion, quality gates, Snowflake, Martian Dynamics, DP-203/DP-900/DP-600). Affiliation note is mandatory. No invented employment or metrics.
+- Launcher label `Ask about Rithvik × [Company]`, accent ring, `print:hidden` plus existing `.chat-widget` print hide. QA: `npm run verify:edition-chat` (60 logic checks + tesla/medtronic/databricks/target/xai at 1440 and 390).
 
 ### 2026-12-24 — [Cursor] Recruiter Share Pack (Upgrade B)
 

@@ -100,7 +100,7 @@ function Shell() {
         <DefaultPortfolio />
       )}
       <Suspense fallback={null}>
-        <ChatWidget />
+        <ChatWidget edition={kind === 'edition' ? meta : null} />
       </Suspense>
     </>
   );
