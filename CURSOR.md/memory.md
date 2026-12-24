@@ -3,7 +3,7 @@
 
 Durable context for Cursor agents. **Read this at session start. Update it after meaningful work.** Prefer facts written here over chat memory or guesses.
 
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 ## Ground truth (do not invent)
 
@@ -41,10 +41,17 @@ Last updated: 2026-12-23
 - Deploy is GitHub Actions only. `netlify.toml` and the `gh-pages` script/devDependency are gone. `deploy.yml` is unchanged.
 - PRs #3–#26 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro; 2026-12-03: #20 chat widget, deploy incl. the “Build chat knowledge” step succeeded; #22 Projects UI polish, deploy succeeded and the live bundle has the new labels; #24 Contact polish, deploy succeeded and the live bundle has the new form copy; #26 Pipelines tabs, deploy succeeded and the live bundle has the new tablist label).
 - Dual view on a branch for review (combines PR #28 Editorial and PR #29 Workbench). Default Workbench; Editorial lazy. Do not merge #28/#29 from this work.
+- Recruiter editions (Wave 3 Batch 10 on a PR off `cursor/dual-view-toggle-a82c`): `?company=<slug>` lazy-loads `src/editions/<slug>`. `?company=all` lists editions. `portfolioData.js` unchanged.
 - The remote `claude` and `claude-cloud-session` branches are gone (2026-11-18: only `main` on origin), so `claude/*` branch names work again.
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2026-12-24 — [Cursor] Wave 3 Batch 10 recruiter editions
+
+- Added the shared editions plugin (`registry.js` Vite globs, `EditionSwitcherBar`, `EditionsDirectory`, `?company=` routing in `App.jsx`) plus five folders: `cvs-health`, `cigna`, `walmart`, `amazon`, `sleep-number`.
+- Did not edit `src/data/portfolioData.js`. Unknown/absent slugs fall through to the dual-view default. Directory is `?company=all`.
+- Facts stay Frontier I Martian Dynamics (8-agent Git-backed team, PostgreSQL 17/Supabase, DuckDB/MotherDuck, FSB/Jade Kitchen, 46/46 on 653 demo orders / 90 days). No UCF DARE, no invented metrics. Unofficial homage footer on every edition.
 
 ### 2026-12-23 — [Cursor] Martian Dynamics Frontier I copy (PR #30)
 
