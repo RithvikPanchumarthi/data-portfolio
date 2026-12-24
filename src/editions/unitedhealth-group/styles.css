@@ -57,7 +57,7 @@
 
 .uhg-rail p,
 .uhg-rail nav a {
-  color: #d5e6f4;
+  color: #e8f3fb;
   font-size: 0.82rem;
 }
 
@@ -128,7 +128,7 @@
 .uhg-trust span {
   display: block;
   font-size: 0.78rem;
-  color: var(--uhg-muted);
+  color: #2c4152;
   margin-top: 0.25rem;
 }
 
@@ -211,6 +211,15 @@
   gap: 0.75rem 1.25rem;
   list-style: none;
   padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uhg *,
+  .uhg *::before,
+  .uhg *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 @media (max-width: 900px) {

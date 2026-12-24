@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useId, useMemo, useState } from 'react';
 import EditionSwitcherBar from '../EditionSwitcherBar.jsx';
+import { onExclusiveTabKeyDown } from '../a11y.js';
 import {
   affiliationNote,
   formatPeriod,
@@ -93,6 +94,7 @@ WHERE passed_silver_checks = TRUE;`,
     [bronze, silver, gold, quality, entities, data],
   );
 
+  const tabId = useId();
   const [active, setActive] = useState(cells[1].id);
   const open = cells.find((cell) => cell.id === active) ?? cells[0];
 
@@ -105,14 +107,23 @@ WHERE passed_silver_checks = TRUE;`,
           <h2>Workspace</h2>
           <p className="dbx-ws-name">curi.lakehouse / medallion</p>
           <h2>Notebooks</h2>
-          <ul className="dbx-files">
+          <ul
+            className="dbx-files"
+            role="tablist"
+            aria-label="Notebook files"
+            onKeyDown={(event) => onExclusiveTabKeyDown(event, cells, active, setActive)}
+          >
             {cells.map((cell) => (
-              <li key={cell.id}>
+              <li key={cell.id} role="presentation">
                 <button
                   type="button"
+                  role="tab"
+                  id={`${tabId}-${cell.id}`}
                   className={cell.id === active ? 'is-on' : ''}
+                  aria-selected={cell.id === active}
+                  aria-controls={`${tabId}-panel`}
+                  tabIndex={cell.id === active ? 0 : -1}
                   onClick={() => setActive(cell.id)}
-                  aria-current={cell.id === active ? 'true' : undefined}
                 >
                   {cell.file}
                 </button>
@@ -129,7 +140,7 @@ WHERE passed_silver_checks = TRUE;`,
             </p>
           </header>
 
-          <section className="dbx-cells" aria-label="Active notebook cell">
+          <section className="dbx-cells" id={`${tabId}-panel`} role="tabpanel" aria-labelledby={`${tabId}-${active}`} aria-label="Active notebook cell">
             <article className="dbx-cell">
               <div className="dbx-cell-bar">
                 <span>

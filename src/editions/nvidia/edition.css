@@ -37,7 +37,7 @@
 .nv-lead {
   margin: 0 0 1.2rem;
   max-width: 46rem;
-  color: var(--silver);
+  color: #d8dce0;
 }
 
 .nv-mark {
@@ -171,5 +171,14 @@
 
 .nv .ed-foot {
   border-color: rgba(197, 201, 206, 0.22);
-  color: var(--silver);
+  color: #d8dce0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv *,
+  .nv *::before,
+  .nv *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

@@ -82,6 +82,11 @@ const EditionChrome = ({
             id={`edition-jump-${meta.slug}`}
             type="search"
             className="ed-chrome-search"
+            role="combobox"
+            aria-label="Search editions"
+            aria-autocomplete="list"
+            aria-expanded={query.trim().length > 0}
+            aria-controls={`edition-switch-${meta.slug}`}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Jump"
@@ -92,6 +97,7 @@ const EditionChrome = ({
           </label>
           <select
             id={`edition-switch-${meta.slug}`}
+            aria-label={copy.switchLabel}
             value={meta.slug}
             onChange={(event) => onSwitchEdition(event.target.value)}
           >
@@ -106,16 +112,16 @@ const EditionChrome = ({
               </optgroup>
             ))}
           </select>
-          <button type="button" onClick={() => onSwitchEdition(DIRECTORY_SLUG)}>
+          <button type="button" aria-label={copy.directoryLink} onClick={() => onSwitchEdition(DIRECTORY_SLUG)}>
             {copy.directoryLink}
           </button>
-          <button type="button" onClick={onCopy}>
+          <button type="button" aria-label={copied ? copy.copied : copy.copyLink} onClick={onCopy}>
             {copied ? copy.copied : copy.copyLink}
           </button>
-          <button type="button" className="ed-print-btn" onClick={() => window.print()}>
+          <button type="button" className="ed-print-btn" aria-label={copy.printLabel} onClick={() => window.print()}>
             {copy.printLabel}
           </button>
-          <button type="button" onClick={onBackToDefault}>
+          <button type="button" aria-label={copy.backDefault} onClick={onBackToDefault}>
             {copy.backDefault}
           </button>
         </div>

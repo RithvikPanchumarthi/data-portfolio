@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
+import { onExclusiveTabKeyDown } from '../a11y.js';
 import './edition.css';
 
 const stripDash = (text) => (text || '').replace(/\u2014/g, ', ');
@@ -57,6 +58,7 @@ export default function AppleEdition({ data, meta }) {
       body: martian.architecture.controls.find((item) => item.label === 'Governance').note,
     },
   ];
+  const tabId = useId();
   const [active, setActive] = useState('etl');
   const selected = cards.find((card) => card.id === active);
 
@@ -79,13 +81,23 @@ export default function AppleEdition({ data, meta }) {
       </section>
 
       <section className="apl__bento-band" aria-label="Bento spec grid">
-        <div className="apl__bento">
+        <div
+          className="apl__bento"
+          role="tablist"
+          aria-label="Career spec tiles"
+          onKeyDown={(event) => onExclusiveTabKeyDown(event, cards, active, setActive)}
+        >
           {cards.map((card) => (
             <button
               key={card.id}
               type="button"
+              role="tab"
+              id={`${tabId}-${card.id}`}
               className={`apl__tile apl__tile--${card.span}${active === card.id ? ' is-on' : ''}`}
+              aria-selected={active === card.id}
               aria-pressed={active === card.id}
+              aria-controls={`${tabId}-panel`}
+              tabIndex={active === card.id ? 0 : -1}
               onClick={() => setActive(card.id)}
             >
               <span>{card.kicker}</span>
@@ -94,7 +106,7 @@ export default function AppleEdition({ data, meta }) {
             </button>
           ))}
         </div>
-        <article className="apl__inspect">
+        <article className="apl__inspect" id={`${tabId}-panel`} role="tabpanel" aria-labelledby={`${tabId}-${active}`}>
           <h2>{selected.title}</h2>
           <p>{selected.body}</p>
         </article>

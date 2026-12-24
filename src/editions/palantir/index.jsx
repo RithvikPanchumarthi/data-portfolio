@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
+import { onExclusiveTabKeyDown } from '../a11y.js';
 import './edition.css';
 
 const Mark = () => (
@@ -44,6 +45,7 @@ export default function PalantirEdition({ data, meta }) {
       body: martian.architecture.controls.find((c) => c.label === 'Governance').note,
     },
   ];
+  const tabId = useId();
   const [active, setActive] = useState('sources');
   const selected = nodes.find((node) => node.id === active);
 
@@ -62,13 +64,23 @@ export default function PalantirEdition({ data, meta }) {
           </p>
         </header>
 
-        <ol className="pln__graph" aria-label="Ontology object graph">
+        <ol
+          className="pln__graph"
+          role="tablist"
+          aria-label="Ontology object graph"
+          onKeyDown={(event) => onExclusiveTabKeyDown(event, nodes, active, setActive)}
+        >
           {nodes.map((node, index) => (
-            <li key={node.id}>
+            <li key={node.id} role="presentation">
               <button
                 type="button"
+                role="tab"
+                id={`${tabId}-${node.id}`}
                 className={active === node.id ? 'is-on' : ''}
+                aria-selected={active === node.id}
                 aria-pressed={active === node.id}
+                aria-controls={`${tabId}-panel`}
+                tabIndex={active === node.id ? 0 : -1}
                 onClick={() => setActive(node.id)}
               >
                 <span className="pln__id">OBJ.{String(index + 1).padStart(2, '0')}</span>
@@ -79,7 +91,7 @@ export default function PalantirEdition({ data, meta }) {
           ))}
         </ol>
 
-        <section className="pln__inspect" aria-live="polite">
+        <section className="pln__inspect" id={`${tabId}-panel`} role="tabpanel" aria-labelledby={`${tabId}-${active}`} aria-live="polite">
           <p className="pln__id">Selected object</p>
           <h2>{selected.label}</h2>
           <p>{selected.body}</p>

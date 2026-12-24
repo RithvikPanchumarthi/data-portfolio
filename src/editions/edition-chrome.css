@@ -25,7 +25,7 @@
   font-size: 0.62rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  opacity: 0.72;
+  color: color-mix(in srgb, var(--ed-fg, #f5f5f5) 88%, var(--ed-bg, #111));
 }
 
 .ed-chrome-title {
@@ -72,18 +72,26 @@
   border-color: var(--ed-accent, #c00);
 }
 
+.ed-chrome button:focus-visible,
+.ed-chrome a:focus-visible,
+.ed-chrome select:focus-visible,
+.ed-chrome input:focus-visible {
+  outline: 2px solid var(--ed-fg, currentColor);
+  outline-offset: 3px;
+}
+
 .ed-disclaimer {
   font-size: 0.72rem;
   letter-spacing: 0.04em;
-  opacity: 0.75;
   margin: 0;
+  color: color-mix(in srgb, var(--ed-fg, #f5f5f5) 86%, var(--ed-bg, #111));
 }
 
 .ed-unofficial {
   font-size: 0.75rem;
   margin: 0.35rem 0 0;
   max-width: 52rem;
-  opacity: 0.7;
+  color: color-mix(in srgb, var(--ed-fg, #f5f5f5) 84%, var(--ed-bg, #111));
 }
 
 .ed-contact {
@@ -182,6 +190,11 @@
   border-color: hsl(var(--foreground));
 }
 
+.editions-entry:focus-visible {
+  outline: 2px solid hsl(var(--foreground));
+  outline-offset: 3px;
+}
+
 .ed-chrome .ed-print-btn {
   opacity: 0.88;
 }
@@ -189,5 +202,14 @@
 @media (max-width: 640px) {
   .ed-chrome-title {
     font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-chrome *,
+  .ed-chrome *::before,
+  .ed-chrome *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

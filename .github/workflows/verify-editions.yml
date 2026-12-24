@@ -1,0 +1,57 @@
+name: Verify company editions
+
+on:
+  pull_request:
+    paths:
+      - 'src/editions/**'
+      - 'scripts/**'
+      - 'src/App.jsx'
+      - 'package.json'
+      - '.github/workflows/verify-editions.yml'
+  push:
+    paths:
+      - 'src/editions/**'
+      - 'scripts/**'
+      - 'src/App.jsx'
+      - 'package.json'
+      - '.github/workflows/verify-editions.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify-editions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Cache Playwright Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-1.49.1
+
+      - name: Install Playwright Chromium
+        run: |
+          if command -v google-chrome >/dev/null 2>&1 || command -v google-chrome-stable >/dev/null 2>&1; then
+            echo "System Chrome is already installed"
+          else
+            npx --yes playwright@1.49.1 install --with-deps chromium
+          fi
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify editions
+        run: npm run verify:editions

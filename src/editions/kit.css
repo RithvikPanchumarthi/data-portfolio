@@ -29,3 +29,9 @@
 .ed-contact ul {
   margin: 0.4rem 0 0;
 }
+
+.ed-contact a:focus-visible,
+.ed-banner a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

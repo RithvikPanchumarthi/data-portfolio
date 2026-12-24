@@ -3,8 +3,9 @@
 // Requires a production build (`npm run build`) and headless Chrome.
 
 import { spawn } from 'node:child_process';
+import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -19,6 +20,8 @@ const VIEWPORTS = [
   { name: 'mobile', width: 390, height: 844 },
 ];
 const IGNORE_ERROR = /google-analytics|googletagmanager|clarity\.ms|gtag\/js|doubleclick|chrome-extension/i;
+const REQUIRED_META = ['slug', 'name', 'hq', 'industry', 'accent', 'tagline'];
+
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
   '/usr/bin/google-chrome-stable',
@@ -28,8 +31,35 @@ const CHROME_CANDIDATES = [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
 ].filter(Boolean);
 
+function findPlaywrightChromium() {
+  const roots = [
+    process.env.PLAYWRIGHT_BROWSERS_PATH,
+    join(homedir(), '.cache', 'ms-playwright'),
+    '/ms-playwright',
+  ].filter(Boolean);
+
+  for (const root of roots) {
+    if (!existsSync(root)) continue;
+    const names = readdirSync(root)
+      .filter((name) => name.startsWith('chromium') && !name.includes('headless-shell'))
+      .sort();
+    for (const name of names.reverse()) {
+      const candidates = [
+        join(root, name, 'chrome-linux64', 'chrome'),
+        join(root, name, 'chrome-linux', 'chrome'),
+        join(root, name, 'chrome-mac', 'Chromium.app', 'Contents', 'MacOS', 'Chromium'),
+        join(root, name, 'chrome-mac-arm64', 'Chromium.app', 'Contents', 'MacOS', 'Chromium'),
+        join(root, name, 'chrome-win64', 'chrome.exe'),
+      ];
+      const found = candidates.find((path) => existsSync(path));
+      if (found) return found;
+    }
+  }
+  return null;
+}
+
 function chromePath() {
-  return CHROME_CANDIDATES.find((path) => existsSync(path));
+  return findPlaywrightChromium() || CHROME_CANDIDATES.find((path) => existsSync(path));
 }
 
 async function loadPuppeteer() {
@@ -117,6 +147,22 @@ async function snapshot(page) {
     const overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
     const banner = /Custom Recruiter Edition/i.test(document.body?.innerText || '');
     const cards = document.querySelectorAll('.ed-dir-card').length;
+    const landmark = document.querySelector(
+      'main, [role="main"], [role="banner"], header, nav, [role="navigation"], [role="contentinfo"], footer, aside, [role="complementary"]',
+    );
+    const main = document.querySelector('main, [role="main"]');
+    const imgs = [...document.querySelectorAll('img')];
+    const brokenImgs = imgs
+      .filter((img) => {
+        const src = img.getAttribute('src');
+        if (!src) return true;
+        if (img.complete && img.naturalWidth === 0) return true;
+        return false;
+      })
+      .map((img) => img.getAttribute('src') || '(missing src)');
+    const missingAlt = imgs
+      .filter((img) => img.getAttribute('alt') === null && img.getAttribute('role') !== 'presentation')
+      .map((img) => img.getAttribute('src') || '(no src)');
     return {
       h1,
       overflow,
@@ -125,8 +171,27 @@ async function snapshot(page) {
       banner,
       cards,
       title: document.querySelector('h1')?.textContent?.trim() || '',
+      hasLandmark: Boolean(landmark),
+      hasMain: Boolean(main),
+      brokenImgs,
+      missingAlt,
     };
   });
+}
+
+function metaIssues(meta, folderSlug) {
+  const issues = [];
+  if (!meta || typeof meta !== 'object') return ['meta export missing'];
+  for (const field of REQUIRED_META) {
+    const value = meta[field];
+    if (typeof value !== 'string' || !value.trim()) {
+      issues.push(`meta.${field} missing`);
+    }
+  }
+  if (meta.slug && meta.slug !== folderSlug) {
+    issues.push(`meta.slug ${meta.slug} != folder ${folderSlug}`);
+  }
+  return issues;
 }
 
 function failLine(label, issues) {
@@ -140,25 +205,34 @@ async function main() {
   }
 
   const editionsDir = join(ROOT, 'src', 'editions');
-  const editions = readdirSync(editionsDir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => {
-      const file = join(editionsDir, entry.name, 'meta.js');
-      if (!existsSync(file)) return null;
-      const text = readFileSync(file, 'utf8');
-      const slug = text.match(/slug:\s*['"]([^'"]+)['"]/)?.[1];
-      const name = text.match(/name:\s*['"]([^'"]+)['"]/)?.[1];
-      const hq = text.match(/hq:\s*['"]([^'"]+)['"]/)?.[1] || '';
-      if (!slug) return null;
-      return { slug, name: name || slug, hq };
-    })
-    .filter(Boolean)
-    .sort((a, b) => a.name.localeCompare(b.name));
+  const folders = readdirSync(editionsDir, { withFileTypes: true }).filter((entry) => entry.isDirectory());
+  const editions = [];
+  for (const entry of folders) {
+    const file = join(editionsDir, entry.name, 'meta.js');
+    if (!existsSync(file)) continue;
+    const mod = await import(pathToFileURL(file).href);
+    const meta = mod.meta ?? mod.default;
+    const schema = metaIssues(meta, entry.name);
+    if (schema.length) {
+      console.error(`Invalid meta.js for ${entry.name}: ${schema.join('; ')}`);
+      process.exit(1);
+    }
+    editions.push({
+      slug: meta.slug,
+      name: meta.name,
+      hq: meta.hq,
+      industry: meta.industry,
+      accent: meta.accent,
+      tagline: meta.tagline,
+    });
+  }
+  editions.sort((a, b) => a.name.localeCompare(b.name));
   const isMinnesotaHq = (hq = '') => /\bMN\b|Minnesota/i.test(String(hq));
   if (editions.length !== 60) {
     console.error(`Expected 60 editions, registry has ${editions.length}`);
     process.exit(1);
   }
+  console.log(`meta.js schema OK for ${editions.length} editions (${REQUIRED_META.join(', ')})`);
 
   const executablePath = chromePath();
   if (!executablePath) {
@@ -216,9 +290,14 @@ async function main() {
     for (const vp of [{ name: 'desktop', width: 1440, height: 900 }]) {
       await runPage(`default ${vp.name}`, '', vp, (snap, issues) => {
         if (snap.h1 < 1) issues.push('missing h1');
+        if (!snap.hasMain && !snap.hasLandmark) issues.push('missing main/landmark');
+        if (snap.brokenImgs.length) issues.push(`broken img: ${snap.brokenImgs.join(', ')}`);
+        if (snap.missingAlt.length) issues.push(`img missing alt: ${snap.missingAlt.join(', ')}`);
       });
       await runPage(`unknown ${vp.name}`, '?company=nonexistent-test', vp, (snap, issues) => {
         if (snap.h1 !== 1) issues.push(`h1 count ${snap.h1}`);
+        if (!snap.hasMain && !snap.hasLandmark) issues.push('missing main/landmark');
+        if (snap.brokenImgs.length) issues.push(`broken img: ${snap.brokenImgs.join(', ')}`);
       });
     }
 
@@ -227,6 +306,9 @@ async function main() {
       if (snap.h1 !== 1) issues.push(`h1 count ${snap.h1}`);
       if (snap.cards !== 60) issues.push(`cards ${snap.cards}, expected 60`);
       if (snap.overflow) issues.push(`overflow ${snap.scrollWidth}>${snap.innerWidth}`);
+      if (!snap.hasMain) issues.push('missing main');
+      if (snap.brokenImgs.length) issues.push(`broken img: ${snap.brokenImgs.join(', ')}`);
+      if (snap.missingAlt.length) issues.push(`img missing alt: ${snap.missingAlt.join(', ')}`);
     });
 
     const dirPage = await browser.newPage();
@@ -275,6 +357,9 @@ async function main() {
           if (snap.h1 !== 1) issues.push(`h1 count ${snap.h1}`);
           if (snap.overflow) issues.push(`overflow ${snap.scrollWidth}>${snap.innerWidth}`);
           if (!snap.banner) issues.push('missing Custom Recruiter Edition banner');
+          if (!snap.hasMain && !snap.hasLandmark) issues.push('missing main/landmark');
+          if (snap.brokenImgs.length) issues.push(`broken img: ${snap.brokenImgs.join(', ')}`);
+          if (snap.missingAlt.length) issues.push(`img missing alt: ${snap.missingAlt.join(', ')}`);
         });
       }
     }
@@ -286,7 +371,7 @@ async function main() {
       process.exit(1);
     }
 
-    console.log(`PASS 60/60 editions clean at 1440 and 390. Directory, MN HQ, and search OK.`);
+    console.log(`PASS 60/60 editions clean at 1440 and 390. Directory, MN HQ, search, landmarks, images, and meta schema OK.`);
     await shutdown();
   } catch (err) {
     console.error(err);

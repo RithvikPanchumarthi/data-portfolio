@@ -13,10 +13,10 @@ const EditionFrame = ({ meta, children }) => (
       '--ed-fg': meta.fg,
     }}
   >
-    <a href="#edition-main" className="skip-link">
+    <a href="#main-content" className="skip-link">
       Skip to content
     </a>
-    <main id="edition-main">{children}</main>
+    <main id="main-content">{children}</main>
     <footer className="px-4 md:px-8 lg:px-12 py-8 border-t border-current/20 text-xs leading-relaxed opacity-80">
       <p>{showcaseLabel(meta)}</p>
       <p className="mt-2">

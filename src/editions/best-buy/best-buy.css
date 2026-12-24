@@ -126,3 +126,17 @@
 .bb-compare h2 {
   font-size: clamp(1.5rem, 3vw, 2.1rem);
 }
+
+.ed-bb :focus-visible {
+  outline: 2px solid #fff200;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-bb *,
+  .ed-bb *::before,
+  .ed-bb *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

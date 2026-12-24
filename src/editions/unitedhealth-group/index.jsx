@@ -14,7 +14,7 @@ export default function Edition({ data, meta }) {
       <div className="uhg-frame">
         <aside className="uhg-rail">
           <Wordmark letters="+" label="Geometric clinical mark" />
-          <p className="uhg-kicker" style={{ color: '#9ec9ee' }}>{meta.hq}</p>
+          <p className="uhg-kicker" style={{ color: '#c5def5' }}>{meta.hq}</p>
           <h1>Rithvik Panchumarthi</h1>
           <p>{facts.role}</p>
           <p>{facts.location}</p>

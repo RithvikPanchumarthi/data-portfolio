@@ -1,8 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useId, useMemo, useState } from 'react';
 import EditionChrome from '../EditionChrome.jsx';
 import EditionContact from '../EditionContact.jsx';
 import { interpolate, plainText, visibleJobs } from '../data.js';
 import { portfolioData } from '../../data/portfolioData.js';
+import { onExclusiveTabKeyDown } from '../a11y.js';
 import './target.css';
 
 const copy = portfolioData.site.editions;
@@ -16,6 +17,7 @@ const DEPTS = [
 ];
 
 const TargetEdition = ({ data, meta, onBackToDefault, onSwitchEdition, editions }) => {
+  const tabId = useId();
   const [dept, setDept] = useState('all');
   const current = DEPTS.find((item) => item.key === dept) ?? DEPTS[0];
   const tiles = useMemo(() => {
@@ -53,13 +55,22 @@ const TargetEdition = ({ data, meta, onBackToDefault, onSwitchEdition, editions 
           </div>
         </section>
 
-        <div className="tgt-pills" role="toolbar" aria-label="Department filters">
+        <div
+          className="tgt-pills"
+          role="tablist"
+          aria-label="Department filters"
+          onKeyDown={(event) => onExclusiveTabKeyDown(event, DEPTS, dept, setDept, (item) => item.key)}
+        >
           {DEPTS.map((item) => (
             <button
               key={item.key}
               type="button"
+              role="tab"
+              id={`${tabId}-${item.key}`}
               className={item.key === dept ? 'is-on' : undefined}
-              aria-pressed={item.key === dept}
+              aria-selected={item.key === dept}
+              aria-controls={`${tabId}-panel`}
+              tabIndex={item.key === dept ? 0 : -1}
               onClick={() => setDept(item.key)}
             >
               {item.label}
@@ -67,7 +78,7 @@ const TargetEdition = ({ data, meta, onBackToDefault, onSwitchEdition, editions 
           ))}
         </div>
 
-        <section className="tgt-grid" aria-live="polite">
+        <section className="tgt-grid" id={`${tabId}-panel`} role="tabpanel" aria-labelledby={`${tabId}-${dept}`} aria-live="polite">
           {tiles.map((project) => (
             <article key={project.id} className="tgt-card">
               <p className="tgt-dept">{current.label}</p>

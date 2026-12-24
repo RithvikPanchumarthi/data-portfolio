@@ -27,11 +27,14 @@ npm run build
 npm run verify:editions
 ```
 
-`verify:editions` serves `dist/` with Vite preview and checks in headless Chrome:
+`verify:editions` serves `dist/` with Vite preview and checks in headless Chrome (system Chrome or Playwright Chromium):
 
-- Default portfolio and unknown slug (`?company=nonexistent-test`): 0 console or page errors
+- `meta.js` schema for all 60 editions: `slug`, `name`, `hq`, `industry`, `accent`, `tagline`
+- Default portfolio and unknown slug (`?company=nonexistent-test`): 0 console or page errors, landmark present, no broken `<img>`
 - Directory (`?company=all`): 60 cards, Twin Cities / MN HQ filter, search, 0 errors
-- Every edition at 1440px and 390px: 0 errors, exactly one `h1`, no horizontal overflow, and the "Custom Recruiter Edition" banner
+- Every edition at 1440px and 390px: 0 console/page errors, exactly one `h1`, `<main>` or landmark, no broken images, no horizontal overflow, and the "Custom Recruiter Edition" banner
+
+CI runs this on pull requests and pushes that touch `src/editions/**`, `scripts/**`, `src/App.jsx`, or `package.json` (`.github/workflows/verify-editions.yml`).
 
 ## Recruiter sharing workflow
 

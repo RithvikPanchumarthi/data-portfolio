@@ -63,6 +63,11 @@
   border-color: #fff;
 }
 
+.tesla-nav button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
 .tesla-band {
   min-height: min(88vh, 50rem);
   padding: 3.5rem 1.25rem 2.5rem;
@@ -83,7 +88,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #e31937;
+  color: #ff6b7d;
 }
 
 .tesla-band h2 {
@@ -112,7 +117,7 @@
   font-size: 0.68rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #9a9a9a;
+  color: #c4c4c4;
 }
 
 .tesla-specs dd {
@@ -168,5 +173,14 @@
 
 .tesla-note {
   font-size: 0.85rem;
-  color: #bdbdbd;
+  color: #d0d0d0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-tesla *,
+  .ed-tesla *::before,
+  .ed-tesla *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

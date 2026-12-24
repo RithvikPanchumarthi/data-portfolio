@@ -34,7 +34,7 @@
   margin: 0 0 0.75rem;
   font-size: 0.78rem;
   letter-spacing: 0.06em;
-  color: #6e6e73;
+  color: #515154;
 }
 
 .apl h1 {
@@ -164,9 +164,18 @@
 }
 
 .apl footer {
-  color: #6e6e73;
+  color: #515154;
   font-size: 0.78rem;
   padding-bottom: 3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apl *,
+  .apl *::before,
+  .apl *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 @media (min-width: 900px) {

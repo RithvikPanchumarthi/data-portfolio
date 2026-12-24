@@ -4,6 +4,7 @@ import { listEditions, recruiterHref, recruiterOutreachNote } from './registry.j
 import { copyToClipboard, isMinnesotaHq } from './data.js';
 import { CATEGORY_ORDER, editionCategory } from './categories.js';
 import { useCompanyEdition } from '../hooks/useCompanyEdition.jsx';
+import { onExclusiveTabKeyDown } from './a11y.js';
 import './directory.css';
 import './edition-chrome.css';
 import './print.css';
@@ -58,7 +59,7 @@ const EditionsDirectory = () => {
           <p className="ed-chrome-title">{copy.navLabel} ({catalog.length})</p>
         </div>
         <div className="ed-chrome-actions">
-          <button type="button" onClick={backToDefault}>
+          <button type="button" aria-label={copy.backDefault} onClick={backToDefault}>
             {copy.backDefault}
           </button>
         </div>
@@ -95,13 +96,20 @@ const EditionsDirectory = () => {
           </button>
         </div>
 
-        <div className="ed-dir-pills" role="group" aria-label={copy.industryLabel}>
+        <div
+          className="ed-dir-pills"
+          role="tablist"
+          aria-label={copy.industryLabel}
+          onKeyDown={(event) => onExclusiveTabKeyDown(event, categories, category, setCategory, (item) => item)}
+        >
           {categories.map((item) => (
             <button
               key={item}
               type="button"
+              role="tab"
               className={category === item ? 'is-on' : undefined}
-              aria-pressed={category === item}
+              aria-selected={category === item}
+              tabIndex={category === item ? 0 : -1}
               onClick={() => setCategory(item)}
             >
               {item === 'all' ? copy.industryAll : item}

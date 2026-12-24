@@ -79,6 +79,16 @@
   color: #fff;
 }
 
+.ed-target :focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+.tgt-pills button:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
 .tgt-grid {
   display: grid;
   gap: 0.85rem;
@@ -165,4 +175,13 @@
 .tgt-lane h3 {
   margin: 0 0 0.3rem;
   font-size: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-target *,
+  .ed-target *::before,
+  .ed-target *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import EditionSwitcherBar from '../EditionSwitcherBar.jsx';
+import { onExclusiveTabKeyDown } from '../a11y.js';
 import {
   affiliationNote,
   martianProject,
@@ -68,6 +69,7 @@ const AGENTS = [
 
 export default function NvidiaEdition({ data, meta }) {
   const martian = martianProject(data);
+  const tabId = useId();
   const [agentId, setAgentId] = useState('master');
   const agent = AGENTS.find((item) => item.id === agentId) ?? AGENTS[0];
   const flow = martian?.architecture?.flow ?? [];
@@ -103,20 +105,30 @@ export default function NvidiaEdition({ data, meta }) {
         </section>
 
         <section className="nv-console" aria-label="8-agent orchestration loop">
-          <div className="nv-stages" role="toolbar" aria-label="Agent stages">
+          <div
+            className="nv-stages"
+            role="tablist"
+            aria-label="Agent stages"
+            onKeyDown={(event) => onExclusiveTabKeyDown(event, AGENTS, agentId, setAgentId)}
+          >
             {AGENTS.map((item) => (
               <button
                 key={item.id}
                 type="button"
+                role="tab"
+                id={`${tabId}-${item.id}`}
                 className={item.id === agentId ? 'is-on' : ''}
+                aria-selected={item.id === agentId}
                 aria-pressed={item.id === agentId}
+                aria-controls={`${tabId}-panel`}
+                tabIndex={item.id === agentId ? 0 : -1}
                 onClick={() => setAgentId(item.id)}
               >
                 {item.label}
               </button>
             ))}
           </div>
-          <div className="nv-readout">
+          <div className="nv-readout" id={`${tabId}-panel`} role="tabpanel" aria-labelledby={`${tabId}-${agentId}`}>
             <h2>{agent.title}</h2>
             <p>{agent.focus}</p>
             <dl className="nv-kv">

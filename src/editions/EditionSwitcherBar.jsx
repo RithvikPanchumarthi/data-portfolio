@@ -4,6 +4,7 @@ import EditionChrome, { ChromeHostContext } from './EditionChrome.jsx';
 
 export default function EditionSwitcherBar({
   currentSlug,
+  slug,
   companyName,
   meta: metaProp,
   editions: editionsProp,
@@ -14,13 +15,14 @@ export default function EditionSwitcherBar({
   const ctx = useCompanyEdition();
   if (hosted) return null;
 
+  const resolvedSlug = currentSlug || slug;
   const meta =
     metaProp ||
     ctx.meta ||
-    (currentSlug
+    (resolvedSlug
       ? {
-          slug: currentSlug,
-          name: companyName || currentSlug,
+          slug: resolvedSlug,
+          name: companyName || resolvedSlug,
           tagline: '',
           accent: '#1c1915',
           bg: '#111111',

@@ -1,8 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useId, useMemo, useState } from 'react';
 import EditionChrome from '../EditionChrome.jsx';
 import EditionContact from '../EditionContact.jsx';
 import { interpolate, plainText, projectById } from '../data.js';
 import { portfolioData } from '../../data/portfolioData.js';
+import { onExclusiveTabKeyDown } from '../a11y.js';
 import './tesla.css';
 
 const copy = portfolioData.site.editions;
@@ -40,6 +41,7 @@ const LINEUP = [
 ];
 
 const TeslaEdition = ({ data, meta, onBackToDefault, onSwitchEdition, editions }) => {
+  const tabId = useId();
   const [active, setActive] = useState(LINEUP[0].key);
   const selected = LINEUP.find((item) => item.key === active) ?? LINEUP[0];
   const project = selected.projectId ? projectById(data, selected.projectId) : null;
@@ -98,13 +100,21 @@ const TeslaEdition = ({ data, meta, onBackToDefault, onSwitchEdition, editions }
             {meta.recruiterPitch} {data.site.martian.privateNote}
           </p>
           <p className="lede">{interpolate(copy.unofficial, { company: meta.name })}</p>
-          <div className="tesla-nav" role="tablist" aria-label="Project lineup">
+          <div
+            className="tesla-nav"
+            role="tablist"
+            aria-label="Project lineup"
+            onKeyDown={(event) => onExclusiveTabKeyDown(event, LINEUP, active, setActive, (item) => item.key)}
+          >
             {LINEUP.map((item) => (
               <button
                 key={item.key}
                 type="button"
                 role="tab"
+                id={`${tabId}-${item.key}`}
                 aria-selected={item.key === active}
+                aria-controls={`${tabId}-panel`}
+                tabIndex={item.key === active ? 0 : -1}
                 className={item.key === active ? 'is-on' : undefined}
                 onClick={() => setActive(item.key)}
               >
@@ -114,7 +124,7 @@ const TeslaEdition = ({ data, meta, onBackToDefault, onSwitchEdition, editions }
           </div>
         </section>
 
-        <section className="tesla-band" aria-live="polite">
+        <section className="tesla-band" id={`${tabId}-panel`} role="tabpanel" aria-labelledby={`${tabId}-${active}`} aria-live="polite">
           <div>
             <p className="tesla-code">{selected.code} · {selected.analog} analog</p>
             <h2>{title}</h2>

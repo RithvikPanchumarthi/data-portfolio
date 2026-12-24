@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from 'react';
+import React, { useId, useMemo, useState } from 'react';
 import { portfolioData } from '../../data/portfolioData.js';
 import EditionSwitcherBar from '../EditionSwitcherBar.jsx';
+import { onExclusiveTabKeyDown } from '../a11y.js';
 import './edition.css';
 
 const AGENTS = [
@@ -35,6 +36,7 @@ export default function XaiEdition() {
   const profile = portfolioData.profile;
   const links = portfolioData.site.links;
   const nodes = useMemo(() => [...AGENTS, ...SYSTEMS], []);
+  const tabId = useId();
   const [activeId, setActiveId] = useState('orchestrator');
   const active = nodes.find((node) => node.id === activeId) || nodes[0];
 
@@ -54,13 +56,23 @@ export default function XaiEdition() {
         <div className="xai-body">
           <section className="xai-inspector" aria-label="System architecture inspector">
             <p className="xai-label">Martian Dynamics inspector</p>
-            <div className="xai-nodes" role="group" aria-label="Architecture nodes">
+            <div
+              className="xai-nodes"
+              role="tablist"
+              aria-label="Architecture nodes"
+              onKeyDown={(event) => onExclusiveTabKeyDown(event, nodes, activeId, setActiveId)}
+            >
               {nodes.map((node) => (
                 <button
                   key={node.id}
                   type="button"
+                  role="tab"
+                  id={`${tabId}-${node.id}`}
                   className="xai-node"
+                  aria-selected={node.id === activeId}
                   aria-pressed={node.id === activeId}
+                  aria-controls={`${tabId}-panel`}
+                  tabIndex={node.id === activeId ? 0 : -1}
                   onClick={() => setActiveId(node.id)}
                 >
                   {node.label}
@@ -68,7 +80,7 @@ export default function XaiEdition() {
                 </button>
               ))}
             </div>
-            <div className="xai-detail">
+            <div className="xai-detail" id={`${tabId}-panel`} role="tabpanel" aria-labelledby={`${tabId}-${activeId}`}>
               <h2>{active.label}</h2>
               <p>{active.note}</p>
             </div>
