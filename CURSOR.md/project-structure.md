@@ -43,6 +43,11 @@ data-portfolio/
 │   ├── utils/
 │   │   ├── format.js        # Compact numbers, relative dates
 │   │   └── askRithvik.js    # Chat answers: VITE_CHAT_API_URL if set, else knowledge.json matching
+│   ├── editions/            # Recruiter company editions (`?company=<slug>` or `?company=all`)
+│   │   ├── registry.js      # import.meta.glob plugin registry (lazy index.jsx + eager meta.js)
+│   │   ├── EditionBar.jsx   # Switch editions / return to default
+│   │   ├── EditionDirectory.jsx
+│   │   └── <slug>/          # Self-contained edition: meta.js + index.jsx
 │   ├── App.jsx
 │   ├── main.jsx
 │   └── index.css            # Cream-light tokens, grain, editorial type
