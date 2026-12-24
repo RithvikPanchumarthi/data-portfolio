@@ -48,6 +48,12 @@ Last updated: 2026-12-24
 
 ## Session log (newest first)
 
+### 2026-12-24 — [Cursor] Final all-in-one editions RC
+
+- New branch `cursor/final-editions-rc-2d2e` off `cursor/unified-60-editions-a0b6`. Merged Upgrade A `origin/cursor/editions-ci-a11y-ce74` (PR #48), Upgrade B `origin/cursor/recruiter-share-pack-e2f1` (PR #49), Upgrade C `origin/cursor/edition-aware-chat-8e68` (PR #50). Did not touch those PR branches, `main`, or rebase.
+- Integration: kept a11y print `aria-label` with Share Pack in `EditionChrome`. Share Pack modal now `createPortal`s to `document.body` so sticky chrome `backdrop-filter` does not clip the QR dialog.
+- QA: `npm run build` (main JS **92.07 KB gzip**, Editorial **24.18 KB gzip**, ChatWidget **37.38 KB gzip**, SharePackModal **11.07 KB gzip**). `verify:editions` **60/60 PASS** at 1440 and 390. `verify:edition-chat` pass (60 logic + tesla/medtronic/databricks/target/xai at 1440 and 390). Headless: titles for `/`, `?company=tesla`, `?company=all`; CSV 60 rows; SVG QR + Direct Link / LinkedIn DM / Recruiter Email + QR download; 390 Tesla overflow 0. Frontier I Martian Dynamics copy intact. Owner-only merge. Target `cursor/dual-view-toggle-a82c`.
+
 ### 2026-12-24 — [Cursor] Edition-aware AI recruiter chat (Upgrade C)
 
 - On `cursor/edition-aware-chat-8e68` off unified 60 editions. `ChatWidget` receives edition `meta` from `App.jsx` only when `kind === 'edition'`. Default `/` and `?company=all` keep the original greeting, chips, and retrieval.

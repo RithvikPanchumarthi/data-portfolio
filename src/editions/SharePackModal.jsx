@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { portfolioData } from '../data/portfolioData.js';
 import { copyToClipboard } from './data.js';
 import { sharePackCopy } from './sharePack.js';
@@ -72,7 +73,7 @@ const SharePackModal = ({ meta, onClose }) => {
     downloadSvg(`rithvik-${meta.slug}-qr.svg`, svg);
   };
 
-  return (
+  return createPortal(
     <div className="ed-share-modal ed-share-pack">
       <button type="button" className="ed-share-backdrop" aria-label={copy.shareClose} onClick={onClose} />
       <div
@@ -125,7 +126,8 @@ const SharePackModal = ({ meta, onClose }) => {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 };
 
