@@ -43,7 +43,8 @@ data-portfolio/
 │   ├── utils/
 │   │   ├── format.js        # Compact numbers, relative dates
 │   │   └── askRithvik.js    # Chat answers: VITE_CHAT_API_URL if set, else knowledge.json matching
-│   ├── App.jsx
+│   ├── editions/            # Recruiter plugins: registry glob + <slug>/{meta.js,index.jsx}
+│   ├── App.jsx              # Default views, or ?company=<slug>|all
 │   ├── main.jsx
 │   └── index.css            # Cream-light tokens, grain, editorial type
 ├── package.json
@@ -58,6 +59,6 @@ data-portfolio/
 | Project cards, profile, pipelines, learning, AI stats, section copy | `src/data/portfolioData.js` |
 | GitHub section data | `npm run sync:github` (never edit `src/data/github.json`) |
 | Brand logos | `src/data/logos.js` and `src/assets/logos/` |
-| Nav items / section order | `sections` in `src/App.jsx` |
+| Recruiter editions | `src/editions/<slug>/` plus shared `registry.js`; open with `?company=` |
 | Colors / type | `tailwind.config.js`, `src/index.css` |
 | Deploy base path | `vite.config.js` |

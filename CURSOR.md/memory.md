@@ -3,7 +3,7 @@
 
 Durable context for Cursor agents. **Read this at session start. Update it after meaningful work.** Prefer facts written here over chat memory or guesses.
 
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 ## Ground truth (do not invent)
 
@@ -45,6 +45,12 @@ Last updated: 2026-12-23
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2026-12-24 — [Cursor] Batch 6 MN Tech / Clinical / Industrial editions
+
+- Plugin contract on dual-view: `src/editions/registry.js` (lazy `index.jsx` glob + eager `meta.js`), `?company=<slug>` and `?company=all` in `App.jsx`.
+- Five isolated editions: `mayo-clinic` (clinical journal), `boston-scientific` (med-device telemetry + medallion tabs), `polaris` (dark spec sheet), `sps-commerce` (retail network graph), `jamf` (SaaS console + `lane_check` tags).
+- Verified copy only from `portfolioData.js`. Geometric wordmarks. Labeled Custom Recruiter Edition. No official logos or employment claims.
 
 ### 2026-12-23 — [Cursor] Martian Dynamics Frontier I copy (PR #30)
 
