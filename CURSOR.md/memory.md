@@ -3,7 +3,7 @@
 
 Durable context for Cursor agents. **Read this at session start. Update it after meaningful work.** Prefer facts written here over chat memory or guesses.
 
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 ## Ground truth (do not invent)
 
@@ -16,6 +16,7 @@ Last updated: 2026-12-23
 | Local URL | Vite default http://localhost:5173/data-portfolio/. On the owner's machine this clone uses **5174** because a sibling clone holds 5173. Cloud sessions use 5173. The Claude desktop preview (`.claude/launch.json`) is pinned to **5180** (`--strictPort`). |
 | Theme | Cream-light editorial (warm cream page, charcoal type, pale yellow accent). Bebas Neue + Inter + IBM Plex Mono (SQL) + Figtree (Elias). Tokens in `src/index.css`. Elias hero keeps `--color-ea-*` orange/ink. No `ThemeToggle`. Dual **view** toggle (Workbench \| Editorial) is not dark mode. |
 | Views | Default `workbench`. Query `?view=workbench\|editorial` wins, then `localStorage` `portfolio_view_mode`, then workbench. Toggle labels in `site.views`. `history.replaceState` keeps shared hashes. Editorial is `React.lazy`. Only the active view mounts an `<h1>`. |
+| Recruiter editions | Plugin contract in `src/editions/registry.js` (`import.meta.glob('./*/index.jsx')` lazy + `./*/meta.js` eager). Query `?company=<slug>` and `?company=all` (directory) in `App.jsx`. Each edition is `src/editions/<slug>/{meta.js,index.jsx}`. Unofficial custom recruiter showcases (typographic wordmarks, no official logos, no employment claims). Copy is remapped from `portfolioData.js` only. Batch 4 (this branch): `ch-robinson`, `general-mills`, `land-olakes`, `chs`, `hormel-foods`. Default Workbench/Editorial path is unchanged when `company` is absent. |
 | Pipelines | Workbench: `#workbench` 3-pane console (DAG + conceptual Silver DDL for 7 entities + 4 quality gates) with `#pipelines` alias. Editorial: `PipelineArchitecture.jsx` tabs plus Silver entity chips (`entity`, `address`, `phone`, `claim`, `policy`, `risk`, `coverage`). Same `portfolioData.pipelines`. No Fabric / AutoSys. Tokens `--bronze` / `--silver` / `--gold`. |
 | SEO / previews | `index.html`: title “Rithvik Panchumarthi \| Senior Data Engineer”, JSON-LD `Person`, canonical, Open Graph + Twitter tags, `public/og-image.png`, `public/favicon.svg` as `href="/favicon.svg"`. |
 | Hero | Workbench: sticky `WorkbenchHeader` H1 (name + Senior Data Engineer) + medallion console. Editorial: Elias author hero (`site.eliasHero`) with Curi/Databricks intro; sticky chrome holds the view toggle. Portrait off. |
@@ -41,10 +42,22 @@ Last updated: 2026-12-23
 - Deploy is GitHub Actions only. `netlify.toml` and the `gh-pages` script/devDependency are gone. `deploy.yml` is unchanged.
 - PRs #3–#26 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro; 2026-12-03: #20 chat widget, deploy incl. the “Build chat knowledge” step succeeded; #22 Projects UI polish, deploy succeeded and the live bundle has the new labels; #24 Contact polish, deploy succeeded and the live bundle has the new form copy; #26 Pipelines tabs, deploy succeeded and the live bundle has the new tablist label).
 - Dual view on a branch for review (combines PR #28 Editorial and PR #29 Workbench). Default Workbench; Editorial lazy. Do not merge #28/#29 from this work.
+- Recruiter edition plugin lives on a branch off the dual-view branch (`cursor/mn-logistics-editions-0119`). Do not merge to `main` from this work. Further MN/F500 batches should add folders under `src/editions/` so the glob registry combines them.
 - The remote `claude` and `claude-cloud-session` branches are gone (2026-11-18: only `main` on origin), so `claude/*` branch names work again.
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2026-12-24 — [Cursor] Batch 4 Minnesota Fortune 500 recruiter editions
+
+- Extensible plugin: `src/editions/registry.js` + `?company=` wiring in `App.jsx` / `useCompanyEdition.jsx`. Directory at `?company=all`. Switcher bar returns to the default portfolio.
+- Five unofficial showcases (no logos, no employment claims), copy from `portfolioData.js` including Frontier I Martian Dynamics (8-agent Git-backed team, PostgreSQL 17 / Supabase, DuckDB / MotherDuck, FSB / Jade Kitchen, 46/46 on 653 demo orders over 90 days):
+  - `ch-robinson`: logistics command tower, interactive Ingest / Transform / QA Gate / Serving lanes
+  - `general-mills`: cream brand-house KPI storytelling
+  - `land-olakes`: cooperative field plots + Databricks/Delta crop layers
+  - `chs`: industrial 4-stack ops board (Azure, Databricks, Snowflake, PostgreSQL/DuckDB) + governance strip
+  - `hormel-foods`: storefront/warehouse split on FSB / Jade Kitchen + BI marts
+- `npm run build` clean. Playwright-core + Chrome at 1440×900 and 390×844: 1 h1, no console errors, no horizontal overflow, lane tabs, unknown slug directory, switcher back to default.
 
 ### 2026-12-23 — [Cursor] Martian Dynamics Frontier I copy (PR #30)
 
