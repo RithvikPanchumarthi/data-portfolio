@@ -1,0 +1,116 @@
+.gm {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #111827;
+  color: #f8fafc;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.gm main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3.5rem;
+  min-width: 0;
+}
+
+.gm__mark {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.gm__kicker,
+.gm__meta {
+  margin: 0.6rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+
+.gm h1,
+.gm h2 {
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.gm h1 {
+  font-size: clamp(1.7rem, 4.4vw, 2.8rem);
+  margin: 0.4rem 0;
+}
+
+.gm__hero p {
+  max-width: 44rem;
+  color: #cbd5e1;
+}
+
+.gm__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: 0.65rem;
+  margin: 1.25rem 0;
+}
+
+.gm__cell {
+  font: inherit;
+  text-align: left;
+  min-height: 6.2rem;
+  padding: 0.85rem;
+  border: 1px solid #1f2937;
+  background: #ffffff;
+  color: #111827;
+  cursor: pointer;
+  display: grid;
+  align-content: space-between;
+  min-width: 0;
+}
+
+.gm__cell span {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #0170CE;
+}
+
+.gm__cell.is-snap {
+  box-shadow: inset 0 0 0 2px #0170CE;
+}
+
+.gm__cell.is-on {
+  background: #0170CE;
+  color: #ffffff;
+  border-color: #0170CE;
+}
+
+.gm__cell.is-on span {
+  color: #dbeafe;
+}
+
+.gm__detail {
+  background: #ffffff;
+  color: #111827;
+  padding: 1.1rem;
+  border-radius: 0.2rem;
+}
+
+.gm__snaps {
+  font-size: 0.85rem;
+  color: #0170CE;
+}
+
+.gm ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.gm footer {
+  margin-top: 1.75rem;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.gm button:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 2px;
+}

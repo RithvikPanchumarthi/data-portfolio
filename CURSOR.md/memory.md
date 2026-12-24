@@ -3,7 +3,7 @@
 
 Durable context for Cursor agents. **Read this at session start. Update it after meaningful work.** Prefer facts written here over chat memory or guesses.
 
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 ## Ground truth (do not invent)
 
@@ -33,6 +33,7 @@ Last updated: 2026-12-23
 | Logos | Brand SVGs in `src/assets/logos/` (sources in its README), registered in `src/data/logos.js`. Used by About → Skills (logo per tool; `lucide-react` line icons for general skills and dbt) and by Projects: a project with `logos: [...]` and no `image` shows those logos on a plate (Snowflake id 7, WorkVibe id 8). |
 | Cursor rules | `.cursor/rules/portfolio-memory.mdc` (always-on): memory protocol + GrokBot Bridge (path lanes @Lew / @Roy / @Sam / @Val, data accuracy gate). `src/data/portfolioData.js` is the content module. **Planned** and not built: `/docs/contracts`, `/docs/architecture`, `/docs/ui/brief.md`, `/tests`, `/docs/qa-reports`, dark-mode toggle. |
 | Owner-verified facts | On the site: DP-203, DP-900, DP-600 (`portfolioData.profile`), Curi Databricks, Martian Dynamics (`portfolioData.projects` id 9; Frontier I wording: 8-agent Git-backed team, PostgreSQL 17 / Supabase Bronze–Silver, DuckDB / MotherDuck Gold, FSB / Jade Kitchen, 653 demo orders over 90 days with 46/46 checks, FSB-User 19 merged PRs, Data-Software 177/164 PRs; no Mars Warehouse #88; no revenue or churn-model score). The unverified About pull quote (“30% efficiency / 25% query performance”) was removed. Pending owner wording: Cloud IT Tec GCP Dataproc, Curi MLflow, Midtown Fabric / Synapse ML, UCF DARE. |
+| Recruiter editions | Plugin in `src/editions/`: Vite globs in `registry.js`, `EditionSwitcherBar`, `EditionsDirectory` (`?company=all`). `App.jsx` routes `?company=<slug>` (popstate + client nav); unknown/missing slug falls back to the default dual-view portfolio. Batches add `src/editions/<slug>/{meta.js,index.jsx}` only. Wave 4 Batch 14 on this branch: `ford`, `general-motors`, `waymo`, `john-deere`, `caterpillar`. Unofficial recruiter homages; geometric marks only; facts from `portfolioData.js` only. Do not merge editions to `main` from this work. |
 | Roadmap | `CURSOR.md/roadmap.md` — Phases 1–3 shipped (Phase 1 re-rank 2026-11-04); Phase 4 is the ongoing low-maintenance cadence |
 
 ## Current workspace state
@@ -41,10 +42,18 @@ Last updated: 2026-12-23
 - Deploy is GitHub Actions only. `netlify.toml` and the `gh-pages` script/devDependency are gone. `deploy.yml` is unchanged.
 - PRs #3–#26 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro; 2026-12-03: #20 chat widget, deploy incl. the “Build chat knowledge” step succeeded; #22 Projects UI polish, deploy succeeded and the live bundle has the new labels; #24 Contact polish, deploy succeeded and the live bundle has the new form copy; #26 Pipelines tabs, deploy succeeded and the live bundle has the new tablist label).
 - Dual view on a branch for review (combines PR #28 Editorial and PR #29 Workbench). Default Workbench; Editorial lazy. Do not merge #28/#29 from this work.
+- Recruiter editions plugin plus Wave 4 Batch 14 (Ford, GM, Waymo, John Deere, Caterpillar) live on `cursor/wave4-batch-14-editions-4a35`, PR targeting `cursor/dual-view-toggle-a82c`. Owner-only merge. `portfolioData.js` unchanged.
 - The remote `claude` and `claude-cloud-session` branches are gone (2026-11-18: only `main` on origin), so `claude/*` branch names work again.
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2026-12-24 — [Cursor] Wave 4 Batch 14 recruiter editions (Automotive, Autonomous, AgTech)
+
+- Shared plugin contract copied from Wave 3 Batch 10: `registry.js` globs, switcher, directory, `App.jsx` `?company=` routing with popstate and fallback.
+- Added five distinct layouts (not color swaps): Ford showroom trim selector, GM modular platform grid, Waymo safety/verification report, John Deere telemetry dashboard, Caterpillar reliability spec sheet.
+- Facts only from `portfolioData.js` (Frontier I Martian Dynamics, 46/46 on 653 demo orders over 90 days). No UCF DARE, no invented metrics, no official logos.
+- `npm run build` clean. Headless Chrome 1440 and 390: one `h1`, no console errors, no horizontal overflow on all five slugs plus `?company=all`; unknown slug falls back. Interactive trim/grid/case/view/spec controls clicked.
 
 ### 2026-12-23 — [Cursor] Martian Dynamics Frontier I copy (PR #30)
 
