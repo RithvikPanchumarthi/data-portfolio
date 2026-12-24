@@ -3,7 +3,7 @@
 
 Durable context for Cursor agents. **Read this at session start. Update it after meaningful work.** Prefer facts written here over chat memory or guesses.
 
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 ## Ground truth (do not invent)
 
@@ -21,6 +21,7 @@ Last updated: 2026-12-23
 | Hero | Workbench: sticky `WorkbenchHeader` H1 (name + Senior Data Engineer) + medallion console. Editorial: Elias author hero (`site.eliasHero`) with Curi/Databricks intro; sticky chrome holds the view toggle. Portrait off. |
 | Header | Workbench sticky header (H1 + ViewToggle + `site.header.nav`). Editorial sticky chrome (name + ViewToggle) above the Elias navbar. |
 | Intro | `PoolIntro` / `lazy-float-pool` are **not** on the landing path in either view, so `#projects` / `#contact` exist on first paint. |
+| Recruiter editions | Plugin folder `src/editions/`. `registry.js` uses `import.meta.glob('./*/index.jsx')` (lazy) and `import.meta.glob('./*/meta.js', { eager: true })`. Query `?company=<slug>` loads an edition; `?company=all` is the directory. Unknown slugs fall through to the directory. EditionBar switches or returns to the default portfolio. This branch (Batch 5) ships `thrivent`, `securian-financial`, `fastenal`, `api-group`, `cargill`. Custom recruiter showcases only: geometric wordmarks, no official logos, no employment claims. Copy restates `portfolioData` only. |
 | Chat widget | `ChatWidget.jsx` lazy-loaded from `App.jsx`: `aria-modal="true"` + focus trap. Answers via `askRithvik.js` / `knowledge.json`. Copy in `site.chat`. |
 | Motion | `framer-motion` 11 is in the lazy Chat and Editorial chunks, not the Workbench main bundle. Grain overlay in `GrainOverlay.jsx`. Reveal is CSS. |
 | Project data | Array order = display order. Featured (capped at four): **9, 7, 4, 2** (Martian Dynamics, Snowflake, Tableau campaign analytics, Advanced SQL). Martian Dynamics (9) is the Frontier I 8-agent platform (FSB / Jade Kitchen demo domain; no public repo URL). Snowflake (7) and Martian Dynamics (9) have `architecture` diagrams. |
@@ -41,10 +42,17 @@ Last updated: 2026-12-23
 - Deploy is GitHub Actions only. `netlify.toml` and the `gh-pages` script/devDependency are gone. `deploy.yml` is unchanged.
 - PRs #3–#26 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro; 2026-12-03: #20 chat widget, deploy incl. the “Build chat knowledge” step succeeded; #22 Projects UI polish, deploy succeeded and the live bundle has the new labels; #24 Contact polish, deploy succeeded and the live bundle has the new form copy; #26 Pipelines tabs, deploy succeeded and the live bundle has the new tablist label).
 - Dual view on a branch for review (combines PR #28 Editorial and PR #29 Workbench). Default Workbench; Editorial lazy. Do not merge #28/#29 from this work.
+- Recruiter editions plugin is on a branch off dual-view (Batch 5 remaining Minnesota Fortune 500 + Cargill). Other batches add sibling `src/editions/<slug>/` folders to the same glob. Do not merge editions to `main` from this work.
 - The remote `claude` and `claude-cloud-session` branches are gone (2026-11-18: only `main` on origin), so `claude/*` branch names work again.
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2026-12-24 — [Cursor] Batch 5 recruiter editions (Thrivent, Securian, Fastenal, APi Group, Cargill)
+
+- Added extensible plugin: `src/editions/registry.js` (Vite globs), `?company=` wiring in `App.jsx`, EditionBar + directory.
+- Five distinct Minnesota layouts on verified `portfolioData` only (Frontier I Martian Dynamics copy kept). No official logos; affiliation disclaimer on each page. APi Group maps Azure to Midtown and Databricks to Curi; UCF DARE is not invented.
+- `npm run build` clean (edition CSS/JS lazy chunks; default main JS ~77 KB gzip). Headless Chrome 1440 and 390: one `h1`, 0 console errors, 0 document overflow; Securian claim tab and Fastenal BIN-02 switch work.
 
 ### 2026-12-23 — [Cursor] Martian Dynamics Frontier I copy (PR #30)
 
