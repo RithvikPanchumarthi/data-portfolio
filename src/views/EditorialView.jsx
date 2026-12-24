@@ -9,6 +9,7 @@ import GitHubActivity from '../components/GitHubActivity';
 import LearningJourney from '../components/LearningJourney';
 import Contact from '../components/Contact';
 import ViewToggle from '../components/ViewToggle';
+import EditionsEntryButton from '../editions/EditionsEntryButton.jsx';
 import { portfolioData } from '../data/portfolioData.js';
 
 const copy = portfolioData.site.header;
@@ -20,7 +21,10 @@ const EditorialView = () => (
         <a href="#top" className="editorial-chrome-brand">
           {copy.name}
         </a>
-        <ViewToggle />
+        <div className="flex items-center gap-2">
+          <ViewToggle />
+          <EditionsEntryButton short />
+        </div>
       </div>
     </header>
     <main id="main-content">

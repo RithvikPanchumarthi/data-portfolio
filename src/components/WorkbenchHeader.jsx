@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import ViewToggle from './ViewToggle';
+import EditionsEntryButton from '../editions/EditionsEntryButton.jsx';
 import { portfolioData } from '../data/portfolioData.js';
 
 const { site } = portfolioData;
@@ -22,6 +23,7 @@ const WorkbenchHeader = () => {
             </p>
           </a>
           <ViewToggle />
+          <EditionsEntryButton short />
         </div>
 
         <nav className="hidden lg:flex items-center gap-6" aria-label={copy.navLabel}>

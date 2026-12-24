@@ -1,0 +1,172 @@
+.ed-tesla {
+  --ed-bg: #000;
+  --ed-fg: #f4f4f4;
+  --ed-accent: #e31937;
+  --ed-on-accent: #fff;
+  --ed-line: rgba(255, 255, 255, 0.18);
+  background: #000;
+  color: #f4f4f4;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.ed-tesla a {
+  color: inherit;
+}
+
+.tesla-hero {
+  min-height: min(92vh, 54rem);
+  display: grid;
+  align-content: end;
+  padding: 6rem 1.25rem 2.5rem;
+  background:
+    radial-gradient(circle at 80% 0%, rgba(227, 25, 55, 0.18), transparent 42%),
+    linear-gradient(#000, #0a0a0a);
+}
+
+.tesla-hero h1 {
+  font-weight: 500;
+  font-size: clamp(2.6rem, 9vw, 6.4rem);
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  margin: 0.2rem 0 1rem;
+  max-width: 18ch;
+}
+
+.tesla-hero .lede {
+  max-width: 38rem;
+  font-size: 1.05rem;
+  color: #c9c9c9;
+}
+
+.tesla-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.75rem;
+}
+
+.tesla-nav button {
+  font: inherit;
+  background: transparent;
+  color: #f4f4f4;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+}
+
+.tesla-nav button.is-on {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+.tesla-band {
+  min-height: min(88vh, 50rem);
+  padding: 3.5rem 1.25rem 2.5rem;
+  display: grid;
+  gap: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@media (min-width: 900px) {
+  .tesla-band {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: end;
+    padding: 4.5rem 6vw 3rem;
+  }
+}
+
+.tesla-code {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e31937;
+}
+
+.tesla-band h2 {
+  font-size: clamp(2.2rem, 6vw, 4.6rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  margin: 0.2rem 0 0.6rem;
+}
+
+.tesla-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.tesla-specs dt,
+.tesla-specs dd {
+  margin: 0;
+  padding: 0.85rem 0.9rem;
+  background: #000;
+}
+
+.tesla-specs dt {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #9a9a9a;
+}
+
+.tesla-specs dd {
+  font-size: 0.95rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tesla-copy {
+  color: #d4d4d4;
+  max-width: 40rem;
+}
+
+.tesla-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.tesla-tech span {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+.tesla-pipe {
+  padding: 3rem 1.25rem 4rem;
+}
+
+.tesla-pipe ol {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 800px) {
+  .tesla-pipe ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tesla-pipe li {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 1rem;
+}
+
+.tesla-pipe h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.tesla-note {
+  font-size: 0.85rem;
+  color: #bdbdbd;
+}

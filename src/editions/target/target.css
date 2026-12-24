@@ -1,0 +1,168 @@
+.ed-target {
+  --ed-bg: #fff;
+  --ed-fg: #111;
+  --ed-accent: #cc0000;
+  --ed-on-accent: #fff;
+  --ed-line: #e6e6e6;
+  background: #fff;
+  color: #111;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.ed-target .ed-chrome {
+  background: #fff;
+  color: #111;
+}
+
+.tgt-hero {
+  padding: 2.2rem 1.25rem 1.5rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 860px) {
+  .tgt-hero {
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: end;
+  }
+}
+
+.tgt-mark {
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 8px solid #cc0000;
+  border-radius: 999px;
+  position: relative;
+}
+
+.tgt-mark::after {
+  content: '';
+  position: absolute;
+  inset: 0.7rem;
+  background: #cc0000;
+  border-radius: 999px;
+}
+
+.tgt-hero h1 {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  letter-spacing: -0.04em;
+  margin: 0.4rem 0;
+}
+
+.tgt-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0 1.25rem 1rem;
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+.tgt-pills button {
+  font: inherit;
+  border: 0;
+  background: #f2f2f2;
+  color: #111;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tgt-pills button.is-on {
+  background: #cc0000;
+  color: #fff;
+}
+
+.tgt-grid {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0 1.25rem 2.5rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 700px) {
+  .tgt-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .tgt-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tgt-card {
+  border: 1px solid #eee;
+  background: #fafafa;
+  padding: 1.1rem;
+  min-height: 14rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tgt-card h2 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.tgt-dept {
+  color: #cc0000;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tgt-cta {
+  margin-top: auto;
+  background: #cc0000;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  padding: 0.6rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tgt-aisle {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+.tgt-aisle h2 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  margin: 0 0 0.8rem;
+}
+
+.tgt-lane {
+  display: grid;
+  gap: 0.6rem;
+}
+
+@media (min-width: 800px) {
+  .tgt-lane {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.tgt-lane article {
+  border-top: 3px solid #cc0000;
+  padding-top: 0.6rem;
+}
+
+.tgt-lane h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+}

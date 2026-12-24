@@ -3,17 +3,27 @@ import GrainOverlay from './components/GrainOverlay';
 import WorkbenchHeader from './components/WorkbenchHeader';
 import WorkbenchView from './views/WorkbenchView';
 import { ViewModeProvider, useViewMode } from './hooks/useViewMode';
+import { CompanyEditionProvider, useCompanyEdition } from './hooks/useCompanyEdition.jsx';
+import { loadEditionLazy } from './editions/registry.js';
 import { portfolioData } from './data/portfolioData.js';
 
 const ChatWidget = lazy(() => import('./components/ChatWidget'));
 const EditorialView = lazy(() => import('./views/EditorialView'));
+const EditionsDirectory = lazy(() => import('./editions/EditionsDirectory'));
 
 const a11y = portfolioData.site.a11y;
 const views = portfolioData.site.views;
+const editionsCopy = portfolioData.site.editions;
 
 const EditorialFallback = () => (
   <main id="main-content" className="min-h-screen px-4 py-24 text-sm tracking-widest uppercase text-muted-foreground">
     {views.loadingEditorial}
+  </main>
+);
+
+const EditionFallback = () => (
+  <main id="main-content" className="min-h-screen px-4 py-24 text-sm tracking-widest uppercase">
+    {editionsCopy.loading}
   </main>
 );
 
@@ -30,16 +40,13 @@ const jumpToHash = () => {
   return () => window.clearTimeout(timer);
 };
 
-function Shell() {
+function DefaultPortfolio() {
   const { mode } = useViewMode();
 
   useLayoutEffect(() => jumpToHash(), [mode]);
 
   return (
     <div id="top" className="min-h-screen bg-background text-foreground isolate">
-      <a href={a11y.target} className="skip-link">
-        {a11y.skipToContent}
-      </a>
       <GrainOverlay />
       {mode === 'workbench' ? (
         <>
@@ -53,17 +60,49 @@ function Shell() {
           <EditorialView />
         </Suspense>
       )}
+    </div>
+  );
+}
+
+function Shell() {
+  const { kind, meta, editions, setCompany, backToDefault } = useCompanyEdition();
+  const Edition = meta ? loadEditionLazy(meta.slug) : null;
+
+  return (
+    <>
+      <a href={a11y.target} className="skip-link">
+        {a11y.skipToContent}
+      </a>
+      {kind === 'directory' || kind === 'unknown' ? (
+        <Suspense fallback={<EditionFallback />}>
+          <EditionsDirectory />
+        </Suspense>
+      ) : kind === 'edition' && Edition ? (
+        <Suspense fallback={<EditionFallback />}>
+          <Edition
+            data={portfolioData}
+            meta={meta}
+            onBackToDefault={backToDefault}
+            onSwitchEdition={setCompany}
+            editions={editions}
+          />
+        </Suspense>
+      ) : (
+        <DefaultPortfolio />
+      )}
       <Suspense fallback={null}>
         <ChatWidget />
       </Suspense>
-    </div>
+    </>
   );
 }
 
 function App() {
   return (
     <ViewModeProvider>
-      <Shell />
+      <CompanyEditionProvider>
+        <Shell />
+      </CompanyEditionProvider>
     </ViewModeProvider>
   );
 }
