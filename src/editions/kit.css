@@ -1,0 +1,31 @@
+.ed-banner {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.ed-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.ed-certs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ed-contact h2 {
+  margin: 1.5rem 0 0.4rem;
+}
+
+.ed-contact ul {
+  margin: 0.4rem 0 0;
+}

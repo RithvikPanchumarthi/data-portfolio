@@ -1,0 +1,58 @@
+.xc {
+  --ed-accent: #e4002b;
+  --ed-bg: #f3f5f7;
+  --ed-fg: #1a242e;
+  background:
+    linear-gradient(180deg, #ffffff 0, #f3f5f7 12rem),
+    repeating-linear-gradient(90deg, transparent 0 31px, rgba(26, 36, 46, 0.04) 31px 32px);
+  color: var(--ed-fg);
+  font-family: Inter, system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.xc a { color: var(--ed-accent); }
+.xc main { max-width: 72rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+.xc-top { background: #fff; border: 1px solid #d5dde5; padding: 1.25rem; }
+.xc-brand { display: flex; gap: 0.75rem; align-items: center; }
+.xc-mark { width: 2.4rem; height: 2.4rem; color: var(--ed-accent); }
+.xc-status { display: flex; align-items: center; gap: 0.4rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: #4b5a6a; }
+.xc-live {
+  width: 0.55rem; height: 0.55rem; border-radius: 99px; background: var(--ed-accent);
+  box-shadow: 0 0 0 3px rgba(228, 0, 43, 0.2);
+}
+.xc h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 0.8rem 0 0.5rem; font-weight: 750; letter-spacing: -0.03em; }
+.xc-top > p { max-width: 46rem; color: #3d4a57; font-size: 0.92rem; }
+
+.xc-board { margin-top: 1rem; background: #fff; border: 1px solid #d5dde5; padding: 1rem; }
+.xc-board h2, .xc h2 { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.12em; }
+.xc-svg-wrap { overflow-x: auto; margin: 0.6rem 0 0.8rem; }
+.xc-svg { min-width: 52rem; width: 100%; height: auto; }
+
+.xc-panels { display: grid; gap: 0.6rem; margin-top: 0.8rem; }
+@media (min-width: 800px) { .xc-panels { grid-template-columns: repeat(5, 1fr); } }
+.xc-panels article { background: #fff; border: 1px solid #d5dde5; padding: 0.8rem; min-width: 0; }
+.xc-panels header { display: flex; gap: 0.45rem; align-items: center; }
+.xc-panels header span { width: 0.55rem; height: 0.55rem; background: var(--ed-accent); }
+.xc-panels article[data-tone='bronze'] header span { background: #b87333; }
+.xc-panels article[data-tone='silver'] header span { background: #8a97a6; }
+.xc-panels article[data-tone='gold'] header span { background: #c9a227; }
+.xc-panels h2 { font-size: 0.85rem; }
+.xc-panels p, .xc-panels li { font-size: 0.78rem; color: #3d4a57; }
+.xc-tech { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem !important; color: var(--ed-accent) !important; margin-top: 0.5rem; }
+
+.xc-ops { display: grid; gap: 0.8rem; margin-top: 1rem; }
+@media (min-width: 800px) { .xc-ops { grid-template-columns: 1fr 1fr; } }
+.xc-ops article { background: #1a242e; color: #f3f5f7; padding: 1rem; }
+.xc-ops h2 { color: #fff; }
+.xc-ops li { border-bottom: 1px solid #334150; padding: 0.45rem 0; font-size: 0.85rem; }
+.xc-ops strong { display: block; color: var(--ed-accent); }
+
+.xc-flag { margin-top: 1rem; background: #fff; border-left: 6px solid var(--ed-accent); padding: 1rem 1.1rem; }
+.xc-flag ol { display: grid; gap: 0.4rem; padding-left: 1.1rem; margin: 0.6rem 0; }
+.xc-flag p { font-size: 0.9rem; line-height: 1.6; }
+
+.xc-jobs { display: grid; gap: 0.7rem; margin-top: 0.7rem; }
+.xc-jobs article { background: #fff; border: 1px solid #d5dde5; padding: 0.9rem; }
+.xc-jobs h3 { font-size: 1rem; }
+.xc-jobs p { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--ed-accent); }
+.xc-jobs ul { padding-left: 1.1rem; font-size: 0.86rem; color: #3d4a57; }

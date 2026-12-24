@@ -1,0 +1,168 @@
+.sflx {
+  --sky: #29b5e8;
+  --slate: #1e293b;
+  --paper: #ffffff;
+  --mist: #f1f5f9;
+  --line: #dbe7ef;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, #e8f6fc 0%, var(--paper) 18rem),
+    repeating-linear-gradient(
+      60deg,
+      transparent 0 18px,
+      rgba(41, 181, 232, 0.07) 18px 19px
+    );
+  color: var(--slate);
+  overflow-x: hidden;
+}
+
+.sflx * { box-sizing: border-box; }
+
+.sflx-sheet {
+  width: min(1120px, calc(100% - 1.5rem));
+  margin: 0 auto;
+  padding: 1.25rem 0 3rem;
+}
+
+.sflx-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 860px) {
+  .sflx-hero { grid-template-columns: 1fr; }
+}
+
+.sflx-kicker {
+  margin: 0 0 0.4rem;
+  color: #0369a1;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sflx h1 {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.7rem, 3.6vw, 2.7rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.sflx-lead { margin: 0; color: #334155; }
+
+.sflx-mark {
+  width: 4.2rem;
+  height: 4.2rem;
+  display: block;
+  margin-left: auto;
+}
+
+.sflx-ws {
+  background: var(--slate);
+  color: #f8fafc;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.sflx-ws-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.85rem;
+  background: #0f172a;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+}
+
+.sflx-ws pre {
+  margin: 0;
+  padding: 0.9rem 0.95rem 1.1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.sflx-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+}
+
+.sflx-tools button {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--slate);
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.sflx-tools button.is-on {
+  background: var(--sky);
+  border-color: var(--sky);
+  color: #083344;
+  font-weight: 600;
+}
+
+.sflx-tools button:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+}
+
+.sflx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.85rem;
+}
+
+.sflx-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  padding: 1rem 1.05rem 1.1rem;
+  min-width: 0;
+  box-shadow: 0 10px 30px rgba(30, 41, 59, 0.05);
+}
+
+.sflx-card h2 { margin: 0.2rem 0 0.45rem; font-size: 1.05rem; }
+
+.sflx-kind {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #0284c7;
+}
+
+.sflx-card ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.05rem;
+}
+
+.sflx-rbac {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.75rem;
+}
+
+.sflx-rbac article {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--line);
+  padding: 0.85rem;
+  border-radius: 0.6rem;
+}
+
+.sflx-rbac h2 { margin: 0 0 0.35rem; font-size: 0.95rem; }
+
+.sflx .ed-foot { border-color: var(--line); }

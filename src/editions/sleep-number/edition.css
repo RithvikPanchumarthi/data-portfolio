@@ -1,0 +1,116 @@
+.sn {
+  --navy: #12284c;
+  --peri: #6c8ae4;
+  --silver: #f4f6fa;
+  background: var(--silver);
+  color: var(--navy);
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Nunito, "Segoe UI", sans-serif;
+}
+
+.sn main {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1.2rem 1rem 3.5rem;
+}
+
+.sn__hero {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 1.4rem;
+  padding: 1.3rem 1.15rem;
+}
+
+.sn h1 {
+  margin: 0.35rem 0 0.5rem;
+  font-size: clamp(1.55rem, 3.5vw, 2.3rem);
+}
+
+.sn__kicker {
+  margin: 0;
+  color: var(--peri);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.sn__wave {
+  width: 4rem;
+  height: 1.4rem;
+}
+
+.sn__board {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.sn__card {
+  background: #fff;
+  border-radius: 1.15rem;
+  padding: 1rem;
+  box-shadow: 0 8px 24px rgba(18, 40, 76, 0.08);
+  min-width: 0;
+}
+
+.sn__card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.sn label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.sn select {
+  font: inherit;
+  border-radius: 999px;
+  border: 1px solid #c9d3e8;
+  padding: 0.45rem 0.75rem;
+  min-height: 2.5rem;
+  background: #fff;
+}
+
+.sn select:focus-visible {
+  outline: 2px solid var(--peri);
+}
+
+.sn__score {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--peri);
+  margin: 0.2rem 0;
+}
+
+.sn__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sn__pills button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.4rem 0.7rem;
+  background: #e4eaf8;
+  color: var(--navy);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sn__pills button[aria-pressed="true"] {
+  background: var(--peri);
+  color: #fff;
+}
+
+.sn footer {
+  margin-top: 1.4rem;
+  font-size: 0.75rem;
+  color: #4c5d7a;
+}

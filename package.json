@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "sync:github": "node scripts/sync-github.mjs",
     "build:knowledge": "python3 scripts/build_knowledge.py",
-    "new:edition": "node scripts/create-edition.mjs"
+    "new:edition": "node scripts/create-edition.mjs",
+    "verify:editions": "node scripts/verify-editions.mjs"
   },
   "dependencies": {
     "border-beam": "^1.4.1",

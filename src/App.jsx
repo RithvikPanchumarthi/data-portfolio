@@ -5,6 +5,7 @@ import WorkbenchView from './views/WorkbenchView';
 import { ViewModeProvider, useViewMode } from './hooks/useViewMode';
 import { CompanyEditionProvider, useCompanyEdition } from './hooks/useCompanyEdition.jsx';
 import { loadEditionLazy } from './editions/registry.js';
+import { EditionChromeHost } from './editions/EditionChrome.jsx';
 import { portfolioData } from './data/portfolioData.js';
 
 const ChatWidget = lazy(() => import('./components/ChatWidget'));
@@ -79,13 +80,20 @@ function Shell() {
         </Suspense>
       ) : kind === 'edition' && Edition ? (
         <Suspense fallback={<EditionFallback />}>
-          <Edition
-            data={portfolioData}
+          <EditionChromeHost
             meta={meta}
+            editions={editions}
             onBackToDefault={backToDefault}
             onSwitchEdition={setCompany}
-            editions={editions}
-          />
+          >
+            <Edition
+              data={portfolioData}
+              meta={meta}
+              onBackToDefault={backToDefault}
+              onSwitchEdition={setCompany}
+              editions={editions}
+            />
+          </EditionChromeHost>
         </Suspense>
       ) : (
         <DefaultPortfolio />

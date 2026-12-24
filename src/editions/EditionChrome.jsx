@@ -1,11 +1,21 @@
-import React, { useState } from 'react';
+import React, { createContext, useContext, useMemo, useState } from 'react';
 import { portfolioData } from '../data/portfolioData.js';
 import { DIRECTORY_SLUG, recruiterHref } from './registry.js';
 import { copyToClipboard, interpolate } from './data.js';
+import { groupEditions } from './categories.js';
 import './edition-chrome.css';
 import './print.css';
 
 const copy = portfolioData.site.editions;
+
+export const ChromeHostContext = createContext(false);
+
+export const EditionChromeHost = ({ children, ...barProps }) => (
+  <ChromeHostContext.Provider value={true}>
+    <EditionChrome nested={false} {...barProps} />
+    {children}
+  </ChromeHostContext.Provider>
+);
 
 const EditionChrome = ({
   meta,
@@ -13,9 +23,26 @@ const EditionChrome = ({
   onBackToDefault,
   onSwitchEdition,
   tone = 'dark',
+  nested = true,
 }) => {
+  const hosted = useContext(ChromeHostContext);
   const [copied, setCopied] = useState(false);
+  const [query, setQuery] = useState('');
   const href = recruiterHref(meta.slug);
+
+  const groups = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    const source = needle
+      ? editions.filter((item) =>
+          `${item.name} ${item.slug} ${item.hq} ${item.industry} ${item.tagline}`
+            .toLowerCase()
+            .includes(needle),
+        )
+      : editions;
+    return groupEditions(source);
+  }, [editions, query]);
+
+  if (nested && hosted) return null;
 
   const onCopy = async () => {
     const ok = await copyToClipboard(href);
@@ -32,7 +59,15 @@ const EditionChrome = ({
         <p className="ed-print-url">{href}</p>
         <p>{interpolate(copy.unofficial, { company: meta.name })}</p>
       </div>
-      <header className={`ed-chrome ed-chrome-${tone}`} role="banner">
+      <header
+        className={`ed-chrome ed-chrome-${tone}`}
+        role="banner"
+        style={{
+          '--ed-bg': meta.bg,
+          '--ed-fg': meta.fg,
+          '--ed-accent': meta.accent,
+        }}
+      >
         <div className="ed-chrome-mark">
           <p className="ed-chrome-kicker">
             {interpolate(copy.disclaimer, { company: meta.name })}
@@ -40,6 +75,18 @@ const EditionChrome = ({
           <p className="ed-chrome-title">{meta.tagline}</p>
         </div>
         <div className="ed-chrome-actions">
+          <label className="sr-only" htmlFor={`edition-jump-${meta.slug}`}>
+            Search editions
+          </label>
+          <input
+            id={`edition-jump-${meta.slug}`}
+            type="search"
+            className="ed-chrome-search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Jump"
+            autoComplete="off"
+          />
           <label className="sr-only" htmlFor={`edition-switch-${meta.slug}`}>
             {copy.switchLabel}
           </label>
@@ -48,10 +95,15 @@ const EditionChrome = ({
             value={meta.slug}
             onChange={(event) => onSwitchEdition(event.target.value)}
           >
-            {editions.map((item) => (
-              <option key={item.slug} value={item.slug}>
-                {item.name}
-              </option>
+            <option value={DIRECTORY_SLUG}>{copy.directoryLink}</option>
+            {groups.map((group) => (
+              <optgroup key={group.label} label={group.label}>
+                {group.items.map((item) => (
+                  <option key={item.slug} value={item.slug}>
+                    {item.name}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
           <button type="button" onClick={() => onSwitchEdition(DIRECTORY_SLUG)}>

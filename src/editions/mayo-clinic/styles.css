@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,650;8..60,700&display=swap');
+
+.mayo {
+  --mayo-blue: #0057b8;
+  --mayo-ink: #1c2a35;
+  --mayo-muted: #4a5b66;
+  --mayo-line: #d7dee4;
+  --mayo-gray: #f3f5f7;
+  min-height: 100vh;
+  background: #fff;
+  color: var(--mayo-ink);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.mayo h1,
+.mayo h2,
+.mayo h3 {
+  font-family: 'Source Serif 4', 'Times New Roman', serif;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.mayo a {
+  color: var(--mayo-blue);
+}
+
+.mayo a:focus-visible,
+.mayo button:focus-visible {
+  outline: 2px solid var(--mayo-blue);
+  outline-offset: 3px;
+}
+
+.mayo-masthead {
+  border-bottom: 3px double var(--mayo-blue);
+  padding: 1.5rem 1.25rem 1.2rem;
+  max-width: 68rem;
+  margin: 0 auto;
+}
+
+.mayo-masthead__row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.mayo .ed-mark {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 1.5px solid var(--mayo-blue);
+  color: var(--mayo-blue);
+  font-family: 'Source Serif 4', serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.mayo-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mayo-blue);
+  font-weight: 600;
+  margin: 0;
+}
+
+.mayo-volume {
+  font-size: 0.78rem;
+  color: var(--mayo-muted);
+  margin: 0.7rem 0 0.35rem;
+}
+
+.mayo-masthead h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.mayo-sub {
+  margin: 0.25rem 0 0.85rem;
+  color: var(--mayo-muted);
+}
+
+.mayo .ed-banner {
+  font-size: 0.84rem;
+  color: var(--mayo-muted);
+  max-width: 48rem;
+}
+
+.mayo-grid {
+  display: grid;
+  grid-template-columns: 11.5rem 1fr;
+  gap: 1.5rem;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3.5rem;
+}
+
+.mayo-toc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  position: sticky;
+  top: 4.2rem;
+  align-self: start;
+}
+
+.mayo-toc p {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mayo-muted);
+  margin: 0 0 0.35rem;
+}
+
+.mayo-toc a {
+  text-decoration: none;
+  color: var(--mayo-ink);
+  font-size: 0.88rem;
+  padding: 0.2rem 0;
+  border-bottom: 1px solid transparent;
+}
+
+.mayo-toc a.is-active {
+  border-bottom-color: var(--mayo-blue);
+  color: var(--mayo-blue);
+}
+
+.mayo-body h2 {
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  margin: 0.2rem 0 0.7rem;
+}
+
+.mayo-body p,
+.mayo-body li {
+  color: var(--mayo-muted);
+  overflow-wrap: anywhere;
+}
+
+.mayo-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+  margin: 1.6rem 0;
+}
+
+.mayo-columns article {
+  background: var(--mayo-gray);
+  padding: 1.1rem 1.15rem;
+  border-top: 2px solid var(--mayo-blue);
+}
+
+.mayo-columns h3,
+.mayo-review h3 {
+  margin: 0 0 0.55rem;
+  font-size: 1.25rem;
+}
+
+.mayo-entities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.8rem;
+}
+
+.mayo-entities span {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  border: 1px solid var(--mayo-line);
+  background: #fff;
+  padding: 0.15rem 0.45rem;
+}
+
+.mayo-review {
+  border: 1px solid var(--mayo-line);
+  padding: 1.1rem 1.2rem;
+}
+
+.mayo-review ol {
+  margin: 0.6rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.mayo .ed-certs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.9rem 0 0;
+}
+
+.mayo .ed-certs li {
+  border: 1px solid var(--mayo-blue);
+  color: var(--mayo-blue);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.mayo .ed-contact {
+  margin-top: 2rem;
+  border-top: 1px solid var(--mayo-line);
+  padding-top: 1.2rem;
+}
+
+.mayo .ed-contact ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.2rem;
+  list-style: none;
+  padding: 0;
+}
+
+@media (max-width: 800px) {
+  .mayo-grid,
+  .mayo-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .mayo-toc {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+}

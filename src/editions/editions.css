@@ -1,0 +1,36 @@
+.edition-root {
+  min-height: 100vh;
+  background: var(--ed-bg);
+  color: var(--ed-fg);
+  isolation: isolate;
+  overflow-x: hidden;
+}
+
+.edition-root :focus-visible {
+  outline: 2px solid var(--ed-accent);
+  outline-offset: 3px;
+}
+
+.edition-input,
+.edition-textarea {
+  width: 100%;
+  background: transparent;
+  color: var(--ed-fg);
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ed-fg) 28%, transparent);
+  padding: 0.65rem 0;
+  font-size: 1rem;
+}
+
+.edition-input:user-invalid,
+.edition-textarea:user-invalid {
+  border-bottom-color: #c2410c;
+}
+
+.edition-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

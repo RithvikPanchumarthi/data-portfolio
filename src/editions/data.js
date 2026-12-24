@@ -28,10 +28,34 @@ export const interpolate = (template, vars) =>
     template,
   );
 
-export const isMinnesotaHq = (hq = '') =>
-  /\b(mn|minnesota|minneapolis|richfield|st\.?\s*cloud|saint cloud|st\.?\s*paul|saint paul|twin cities|bloomington|eden prairie|minnetonka|edina|eagan|maple grove|plymouth)\b/i.test(
-    String(hq),
-  );
+export const isMinnesotaHq = (hq = '') => /\bMN\b|Minnesota/i.test(String(hq));
+
+export const stripEmDash = plainText;
+export const cleanCopy = plainText;
+export const jobsWithHighlights = visibleJobs;
+export const featuredCertifications = featuredCerts;
+export const visibleCertifications = (data) =>
+  data.profile.certifications.filter((cert) => !cert.hidden);
+export const visibleCerts = visibleCertifications;
+export const period = formatPeriod;
+export const martianProject = (data) => projectById(data, 9);
+export const snowflakeProject = (data) => projectById(data, 7);
+
+export const MARTIAN_ID = 9;
+export const SNOWFLAKE_ID = 7;
+export const TABLEAU_ID = 4;
+export const SQL_ID = 2;
+export const POWERBI_ID = 6;
+
+export const showcaseLabel = (company) => {
+  const name = typeof company === 'string' ? company : company?.name ?? '';
+  return `Custom Recruiter Edition · Rithvik Panchumarthi × ${name}`;
+};
+
+export const affiliationNote = (company) => {
+  const name = typeof company === 'string' ? company : company?.name ?? '';
+  return `Independent recruiter showcase. Not affiliated with ${name}, not an employee or contractor of ${name}, and not an official ${name} site.`;
+};
 
 export const copyToClipboard = async (text) => {
   try {

@@ -1,0 +1,106 @@
+.amz {
+  --ink: #232f3e;
+  --orange: #ff9900;
+  --card: #ffffff;
+  --console: #f2f3f3;
+  background: var(--ink);
+  color: #f2f3f3;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: "Amazon Ember", Arial, sans-serif;
+}
+
+.amz main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.1rem 1rem 3.5rem;
+}
+
+.amz__console {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.amz h1 {
+  margin: 0.4rem 0 0.8rem;
+  font-size: clamp(1.55rem, 3.4vw, 2.2rem);
+}
+
+.amz__smile {
+  width: 3rem;
+  height: 1.2rem;
+}
+
+.amz__split {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .amz__split {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+.amz__paper,
+.amz__faq {
+  background: var(--card);
+  color: #16191f;
+  padding: 1.1rem;
+  min-width: 0;
+}
+
+.amz__paper h2,
+.amz__faq h2 {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
+.amz__kpis {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.amz__kpi {
+  background: var(--console);
+  color: #16191f;
+  padding: 0.85rem;
+  border-left: 4px solid var(--orange);
+  min-width: 0;
+}
+
+.amz__kpi strong {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.amz details {
+  border-bottom: 1px solid #d5d9d9;
+  padding: 0.45rem 0;
+}
+
+.amz summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.amz summary:focus-visible {
+  outline: 2px solid var(--orange);
+}
+
+.amz footer {
+  margin-top: 1.4rem;
+  font-size: 0.75rem;
+  color: #b0b7bf;
+}

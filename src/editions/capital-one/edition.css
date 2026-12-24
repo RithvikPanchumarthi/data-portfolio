@@ -1,0 +1,137 @@
+.cap {
+  --cap-navy: #004977;
+  --cap-red: #d03027;
+  background: #fff;
+  color: #102a43;
+  overflow-x: hidden;
+  min-width: 0;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.cap main {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.cap__hero {
+  background: var(--cap-navy);
+  color: #fff;
+  padding: 2rem 1.25rem;
+  border-radius: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.cap__mark {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.cap__kicker {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: #d9e8f5;
+}
+
+.cap h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.55rem, 4vw, 2.3rem);
+  letter-spacing: -0.03em;
+}
+
+.cap__hero p {
+  margin: 0;
+  max-width: 40rem;
+  color: #e8f1f8;
+}
+
+.cap__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+}
+
+.cap__tabs button {
+  font: inherit;
+  background: #fff;
+  color: var(--cap-navy);
+  border: 1px solid #9fb3c8;
+  border-radius: 0.4rem;
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+  min-height: 2.75rem;
+  text-align: left;
+  max-width: 100%;
+}
+
+.cap__tabs button.is-on {
+  background: var(--cap-navy);
+  color: #fff;
+  border-color: var(--cap-navy);
+  box-shadow: inset 0 -3px 0 var(--cap-red);
+}
+
+.cap__tabs button:focus-visible {
+  outline: 2px solid var(--cap-red);
+  outline-offset: 2px;
+}
+
+.cap__panel {
+  border: 1px solid #d9e2ec;
+  border-radius: 0.6rem;
+  padding: 1.1rem 1.15rem;
+  background: #f7fafc;
+}
+
+.cap__period {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cap-red);
+  margin: 0 0 0.35rem;
+}
+
+.cap__panel h2 {
+  margin: 0 0 0.7rem;
+  font-size: 1.15rem;
+  color: var(--cap-navy);
+}
+
+.cap__panel ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.cap__panel li {
+  margin-bottom: 0.45rem;
+  line-height: 1.5;
+}
+
+.cap__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.cap__stats article {
+  border: 1px solid #d9e2ec;
+  border-radius: 0.5rem;
+  padding: 0.85rem;
+}
+
+.cap__stats strong {
+  display: block;
+  font-size: 1.4rem;
+  color: var(--cap-red);
+}
+
+.cap footer {
+  margin-top: 1.75rem;
+  font-size: 0.75rem;
+  color: #627d98;
+}

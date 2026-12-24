@@ -1,0 +1,215 @@
+.dbx {
+  --dbx-white: #ffffff;
+  --dbx-lava: #ff3621;
+  --dbx-navy: #1b3139;
+  --dbx-ink: #0e1a1e;
+  --dbx-mist: #eef3f4;
+  --dbx-line: #d5dee1;
+  background: var(--dbx-white);
+  color: var(--dbx-ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.dbx * { box-sizing: border-box; }
+
+.dbx-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 15.5rem) minmax(0, 1fr);
+  min-height: calc(100vh - 3rem);
+}
+
+@media (max-width: 860px) {
+  .dbx-workspace { grid-template-columns: 1fr; }
+}
+
+.dbx-side {
+  background: var(--dbx-navy);
+  color: #e8f0f2;
+  padding: 1.1rem 0.95rem 2rem;
+  min-width: 0;
+}
+
+.dbx-mark {
+  width: 2.1rem;
+  height: 2.1rem;
+  display: block;
+  margin-bottom: 0.85rem;
+}
+
+.dbx-side h2,
+.dbx-side p { margin: 0; }
+
+.dbx-side h2 {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #9db0b6;
+  margin-bottom: 0.35rem;
+}
+
+.dbx-side .dbx-ws-name {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.92rem;
+  margin-bottom: 1.1rem;
+}
+
+.dbx-files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.dbx-files button {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  color: inherit;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+  padding: 0.45rem 0.5rem;
+  border-radius: 0.35rem;
+  cursor: pointer;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dbx-files button.is-on,
+.dbx-files button:hover {
+  background: rgba(255, 54, 33, 0.16);
+  border-color: var(--dbx-lava);
+}
+
+.dbx-files button:focus-visible {
+  outline: 2px solid var(--dbx-lava);
+  outline-offset: 1px;
+}
+
+.dbx-main { min-width: 0; padding: 1.25rem 1.15rem 2.5rem; }
+
+.dbx-hero h1 {
+  margin: 0.15rem 0 0.55rem;
+  font-size: clamp(1.65rem, 3.4vw, 2.55rem);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.dbx-kicker {
+  margin: 0;
+  color: var(--dbx-lava);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.dbx-lead {
+  max-width: 44rem;
+  margin: 0 0 1.1rem;
+  color: #33474d;
+}
+
+.dbx-cells { display: grid; gap: 0.7rem; }
+
+.dbx-cell {
+  border: 1px solid var(--dbx-line);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: var(--dbx-mist);
+}
+
+.dbx-cell-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.4rem 0.7rem;
+  background: var(--dbx-white);
+  border-bottom: 1px solid var(--dbx-line);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+}
+
+.dbx-run {
+  border: 0;
+  background: var(--dbx-lava);
+  color: #fff;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.55rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.dbx-run:focus-visible { outline: 2px solid var(--dbx-navy); outline-offset: 2px; }
+
+.dbx-code {
+  margin: 0;
+  padding: 0.85rem 0.9rem 1rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--dbx-navy);
+}
+
+.dbx-output {
+  margin: 0;
+  padding: 0.75rem 0.9rem 1rem;
+  border-top: 1px dashed var(--dbx-line);
+  background: var(--dbx-white);
+  font-size: 0.9rem;
+}
+
+.dbx-output h2 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+}
+
+.dbx-chips,
+.dbx-gates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dbx-chips li,
+.dbx-gates li {
+  background: var(--dbx-navy);
+  color: #fff;
+  font-size: 0.72rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 0.25rem;
+}
+
+.dbx-gates li { background: var(--dbx-lava); }
+
+.dbx-flag {
+  margin-top: 1.5rem;
+  padding: 1rem 1.05rem;
+  border-left: 4px solid var(--dbx-lava);
+  background: var(--dbx-mist);
+}
+
+.dbx-flag h2 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+
+.dbx-jobs { margin-top: 1.5rem; }
+
+.dbx-jobs h2 { margin: 0 0 0.7rem; font-size: 1.05rem; }
+
+.dbx-jobs ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.8rem; }
+
+.dbx-jobs h3 { margin: 0; font-size: 0.95rem; }
+
+.dbx-jobs ul { margin: 0.35rem 0 0; padding-left: 1.1rem; }
+
+.dbx .ed-foot { color: var(--dbx-navy); border-color: var(--dbx-line); }

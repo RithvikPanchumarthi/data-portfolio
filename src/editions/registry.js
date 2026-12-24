@@ -11,10 +11,23 @@ const metaModules = import.meta.glob('./*/meta.js', { eager: true });
 export const COMPANY_QUERY = 'company';
 export const DIRECTORY_SLUG = 'all';
 
+const normalizeMeta = (raw) => {
+  if (!raw || typeof raw.slug !== 'string') return null;
+  return {
+    bg: '#111111',
+    fg: '#f5f5f5',
+    recruiterPitch: raw.recruiterPitch || raw.description || raw.tagline || '',
+    layoutStyle: raw.layoutStyle || 'recruiter dossier',
+    ...raw,
+  };
+};
+
 export const editions = Object.values(metaModules)
-  .map((mod) => mod.meta)
-  .filter((meta) => meta && typeof meta.slug === 'string')
+  .map((mod) => normalizeMeta(mod.meta ?? mod.default))
+  .filter(Boolean)
   .sort((a, b) => a.name.localeCompare(b.name));
+
+export const listEditions = () => editions;
 
 const lazyCache = new Map();
 
@@ -36,6 +49,16 @@ const liveBase = () => {
 
 export const recruiterHref = (slug) =>
   `${liveBase()}?${COMPANY_QUERY}=${encodeURIComponent(slug)}`;
+
+export const writeCompanySlug = (slug) => {
+  if (typeof window === 'undefined') return;
+  const url = new URL(window.location.href);
+  if (!slug) url.searchParams.delete(COMPANY_QUERY);
+  else url.searchParams.set(COMPANY_QUERY, slug);
+  const next = `${url.pathname}${url.search}${url.hash}`;
+  window.history.pushState(null, '', next);
+  window.dispatchEvent(new PopStateEvent('popstate'));
+};
 
 export const recruiterOutreachNote = (meta, data = portfolioData) => {
   const job = visibleJobs(data)[0];

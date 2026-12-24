@@ -1,0 +1,138 @@
+.cat {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #18181b;
+  color: #fafafa;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.cat main {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3.5rem;
+  min-width: 0;
+}
+
+.cat__hazard {
+  height: 0.7rem;
+  margin: 0 0 1rem;
+  background: repeating-linear-gradient(
+    -45deg,
+    #18181b,
+    #18181b 10px,
+    #ffcd11 10px,
+    #ffcd11 20px
+  );
+}
+
+.cat__mark {
+  width: 5rem;
+  height: 1.75rem;
+}
+
+.cat__kicker,
+.cat__meta {
+  margin: 0.55rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffcd11;
+}
+
+.cat h1,
+.cat h2 {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 0.06em;
+  font-weight: 400;
+}
+
+.cat h1 {
+  font-size: clamp(1.9rem, 5vw, 3.1rem);
+  margin: 0.35rem 0;
+  color: #ffcd11;
+  line-height: 0.95;
+}
+
+.cat__hero p {
+  max-width: 44rem;
+  color: #e4e4e7;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.cat__strips {
+  display: grid;
+  gap: 0.45rem;
+  margin: 1.1rem 0;
+}
+
+.cat__strip {
+  font: inherit;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 6.2rem 1fr;
+  gap: 0.2rem 0.8rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #3f3f46;
+  background: #09090b;
+  color: #fafafa;
+}
+
+.cat__strip code {
+  color: #ffcd11;
+  grid-row: span 2;
+  align-self: center;
+}
+
+.cat__strip strong {
+  font-size: 0.95rem;
+}
+
+.cat__strip span {
+  grid-column: 2;
+  color: #d4d4d8;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.cat__strip.is-on {
+  border-color: #ffcd11;
+  box-shadow: inset 6px 0 0 #ffcd11;
+}
+
+.cat__panel {
+  background: #ffcd11;
+  color: #18181b;
+  padding: 1rem;
+}
+
+.cat__panel p {
+  font-family: Inter, system-ui, sans-serif;
+  margin: 0.4rem 0 0;
+}
+
+.cat footer {
+  margin-top: 1.75rem;
+  font-size: 0.75rem;
+  color: #a1a1aa;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.cat button:focus-visible {
+  outline: 2px solid #ffcd11;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .cat__strip {
+    grid-template-columns: 1fr;
+  }
+
+  .cat__strip code,
+  .cat__strip span {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
