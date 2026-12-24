@@ -3,7 +3,7 @@
 
 Durable context for Cursor agents. **Read this at session start. Update it after meaningful work.** Prefer facts written here over chat memory or guesses.
 
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 ## Ground truth (do not invent)
 
@@ -37,6 +37,7 @@ Last updated: 2026-12-23
 
 ## Current workspace state
 
+- Recruiter editions plugin (Wave 4 Batch 12, branch off dual-view): `src/editions/registry.js` Vite globs, `EditionSwitcherBar`, `EditionsDirectory` (`?company=all`). `App.jsx` routes `?company=<slug>` with popstate. Unknown slug keeps dual-view. Batch 12 folders: `apple`, `meta`, `palantir`, `jpmorgan-chase`, `capital-one`. `portfolioData.js` unchanged. Do not merge editions PRs from this work.
 - Content is `src/data/portfolioData.js` (`portfolioData`, `hasExperience`). Split files `profile.js`, `projects.js`, `pipelines.js`, `learning.js`, and `aiStats.js` are gone. `github.json` and `logos.js` remain.
 - Deploy is GitHub Actions only. `netlify.toml` and the `gh-pages` script/devDependency are gone. `deploy.yml` is unchanged.
 - PRs #3–#26 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro; 2026-12-03: #20 chat widget, deploy incl. the “Build chat knowledge” step succeeded; #22 Projects UI polish, deploy succeeded and the live bundle has the new labels; #24 Contact polish, deploy succeeded and the live bundle has the new form copy; #26 Pipelines tabs, deploy succeeded and the live bundle has the new tablist label).
@@ -45,6 +46,11 @@ Last updated: 2026-12-23
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2026-12-24 — [Cursor] Wave 4 Batch 12 recruiter editions
+
+- Added company editions plugin (same contract as Batches 1–10) plus five folders: Apple (keynote + bento), Meta (filterable engineering feed), Palantir (ontology object explorer), JPMorgan Chase (governance dossier), Capital One (cloud-first tabs).
+- Facts from `portfolioData.js` only (Frontier I Martian Dynamics, 46/46 on 653 demo orders / 90 days). No official logos. Unofficial homage footer. Did not edit `portfolioData.js`. Did not merge.
 
 ### 2026-12-23 — [Cursor] Martian Dynamics Frontier I copy (PR #30)
 

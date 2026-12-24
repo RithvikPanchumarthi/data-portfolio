@@ -1,0 +1,143 @@
+.mt {
+  --mt-blue: #0668e1;
+  --mt-wash: #f0f2f5;
+  background: #fff;
+  color: #050505;
+  overflow-x: hidden;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  padding: 0 1rem 3rem;
+  min-width: 0;
+}
+
+.mt__blog,
+.mt__filters,
+.mt__count,
+.mt__feed,
+.mt__arch,
+.mt footer {
+  max-width: 46rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mt__blog {
+  padding: 2.25rem 0 1rem;
+}
+
+.mt__mark {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.mt__kicker {
+  font-size: 0.78rem;
+  color: #65676b;
+  margin: 0 0 0.6rem;
+}
+
+.mt h1 {
+  font-size: clamp(1.7rem, 4vw, 2.35rem);
+  letter-spacing: -0.03em;
+  margin: 0 0 0.75rem;
+}
+
+.mt__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.mt__filters button {
+  font: inherit;
+  border: 1px solid #ccd0d5;
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+  min-height: 2.25rem;
+}
+
+.mt__filters button.is-on {
+  background: var(--mt-blue);
+  color: #fff;
+  border-color: var(--mt-blue);
+}
+
+.mt__filters button:focus-visible {
+  outline: 2px solid var(--mt-blue);
+  outline-offset: 2px;
+}
+
+.mt__count {
+  font-size: 0.85rem;
+  color: #65676b;
+  margin: 0 0 0.75rem;
+}
+
+.mt__feed {
+  list-style: none;
+  margin: 0 auto 1.5rem;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.mt__card {
+  background: var(--mt-wash);
+  border-radius: 0.75rem;
+  padding: 1.1rem 1.2rem;
+}
+
+.mt__card h2 {
+  margin: 0.2rem 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.mt__card p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.mt__tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mt-blue);
+  font-weight: 700;
+}
+
+.mt__impact {
+  margin-top: 0.65rem !important;
+  font-size: 0.82rem;
+  color: #1c2b33;
+  font-weight: 600;
+}
+
+.mt__arch {
+  border-top: 1px solid #e4e6eb;
+  padding-top: 1.25rem;
+}
+
+.mt__arch ol {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.mt__arch li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #e4e6eb;
+  min-width: 0;
+}
+
+.mt footer {
+  margin-top: 2rem;
+  font-size: 0.78rem;
+  color: #65676b;
+}

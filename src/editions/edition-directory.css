@@ -1,0 +1,89 @@
+.ed-dir {
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #0f172a;
+  overflow-x: hidden;
+}
+
+.ed-dir main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+.ed-dir h1 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  letter-spacing: -0.03em;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.ed-dir__lead {
+  max-width: 42rem;
+  color: #475569;
+  margin: 0 0 1.5rem;
+}
+
+.ed-dir__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+  gap: 1rem;
+}
+
+.ed-dir__card {
+  text-align: left;
+  width: 100%;
+  min-height: 11rem;
+  padding: 1.1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.9rem;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  box-shadow: 0 1px 0 #e2e8f0;
+}
+
+.ed-dir__card:hover {
+  border-color: #94a3b8;
+}
+
+.ed-dir__card:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: 2px;
+}
+
+.ed-dir__swatch {
+  width: 2.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--ed-accent, #0f172a);
+}
+
+.ed-dir__hq {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin: 0;
+}
+
+.ed-dir__card h2 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.ed-dir__tag {
+  margin: 0;
+  color: #334155;
+  font-size: 0.9rem;
+}
+
+.ed-dir footer {
+  margin-top: 2.5rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}
