@@ -42,6 +42,7 @@ npm run verify:editions
    - **Copy Recruiter Link** copies `https://rithvikpanchumarthi.github.io/data-portfolio/?company=<slug>`
    - **Copy Outreach Note** copies a short, honest recruiter message from verified Curi / cert facts
 4. On any edition, **Print / Save PDF** opens the browser print dialog. `@media print` hides the switcher, chat bubble, and contact form.
+5. The **Ask about Rithvik × [Company]** chat launcher is edition-aware: three starter chips map verified Curi / Databricks / Martian Dynamics / certification facts to that company. Answers never invent employment at the named company. Default `/` chat is unchanged.
 
 ## Catalog (60)
 

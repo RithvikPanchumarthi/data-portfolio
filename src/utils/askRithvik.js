@@ -3,8 +3,16 @@
 // Without it (or if the API fails) answers come from src/data/knowledge.json,
 // built by scripts/build_knowledge.py from the site's own content.
 import knowledge from '../data/knowledge.json';
+import {
+  boostTokensForEdition,
+  editionFooter,
+  formatEditionFitAnswer,
+  isEditionFitQuestion,
+  mentionsEdition,
+  stripEditionTokens,
+} from './editionChat.js';
 
-const API_URL = import.meta.env.VITE_CHAT_API_URL;
+const API_URL = import.meta.env?.VITE_CHAT_API_URL;
 
 const STOPWORDS = new Set([
   'a', 'an', 'and', 'the', 'of', 'for', 'to', 'in', 'on', 'with', 'at', 'by', 'from', 'or', 'is', 'are',
@@ -26,19 +34,21 @@ const weightOf = (token) => {
   return hits ? Math.log(1 + knowledge.entries.length / hits) : 0;
 };
 
-export function matchKnowledge(question) {
+const scoreEntries = (question, extraTokens = []) => {
   const tokens = tokenize(question);
-  // Nothing left after filler words ("tell me about Rithvik"): introduce him.
+  const extras = extraTokens.map((token) => token.toLowerCase()).filter((token) => token.length > 2);
   let best = tokens.length ? null : knowledge.entries.find((entry) => entry.id === 'intro') || null;
   let bestScore = 0;
 
   knowledge.entries.forEach((entry, index) => {
     let score = 0;
     for (const raw of tokens) {
-      // Try the word as typed, then without a plural "s".
       const token = keywordSets[index].has(raw) ? raw : raw.replace(/s$/, '');
       if (keywordSets[index].has(token)) score += weightOf(token);
       if (titleSets[index].has(token)) score += 0.5;
+    }
+    for (const extra of extras) {
+      if (keywordSets[index].has(extra)) score += weightOf(extra) * 0.35;
     }
     if (score > bestScore) {
       best = entry;
@@ -49,15 +59,47 @@ export function matchKnowledge(question) {
   return best
     ? { text: best.answer, links: best.links }
     : { text: knowledge.fallback.answer, links: knowledge.fallback.links };
+};
+
+export function matchKnowledge(question, edition = null) {
+  if (edition && isEditionFitQuestion(question, edition)) {
+    return formatEditionFitAnswer(edition, knowledge);
+  }
+
+  const cleaned = edition ? stripEditionTokens(question, edition) || question : question;
+  const boosts = edition ? boostTokensForEdition(edition, knowledge) : [];
+  const result = scoreEntries(cleaned, boosts);
+
+  if (edition && mentionsEdition(question, edition)) {
+    return {
+      text: `${result.text}\n\n${editionFooter(edition)}`,
+      links: result.links || [],
+    };
+  }
+
+  return result;
 }
 
-export async function askRithvik(question) {
+export async function askRithvik(question, edition = null) {
   if (API_URL) {
     try {
       const response = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question }),
+        body: JSON.stringify({
+          question,
+          edition: edition
+            ? {
+                slug: edition.slug,
+                name: edition.name,
+                hq: edition.hq,
+                industry: edition.industry,
+                tagline: edition.tagline,
+                description: edition.description || edition.recruiterPitch || '',
+                highlights: edition.highlights || [],
+              }
+            : null,
+        }),
       });
       if (response.ok) {
         const data = await response.json();
@@ -67,7 +109,7 @@ export async function askRithvik(question) {
       // Fall through to the local knowledge file.
     }
   }
-  return matchKnowledge(question);
+  return matchKnowledge(question, edition);
 }
 
 export const chatGreeting = knowledge.greeting;
