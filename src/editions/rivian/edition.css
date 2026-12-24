@@ -1,0 +1,149 @@
+.rv-root {
+  --ed-bar-bg: #1c2a27;
+  --ed-bar-fg: #f5f3ee;
+  --ed-bar-border: rgba(245, 184, 0, 0.35);
+  --ed-bar-accent: #f5b800;
+  min-height: 100vh;
+  background: #f5f3ee;
+  color: #1c2a27;
+  font-family: Inter, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.rv-hero {
+  padding: 2.75rem 1.25rem 1.5rem;
+  background: #1c2a27;
+  color: #f5f3ee;
+}
+
+.rv-hero-inner {
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.rv-kicker {
+  margin: 0 0 0.7rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f5b800;
+}
+
+.rv-hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+.rv-hero p {
+  margin: 0.85rem 0 0;
+  max-width: 36rem;
+  color: #d7ddd9;
+  line-height: 1.5;
+}
+
+.rv-trims {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (max-width: 720px) {
+  .rv-trims {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.rv-trim {
+  min-height: 3.25rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #1c2a27;
+  background: transparent;
+  color: #1c2a27;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  text-align: left;
+}
+
+.rv-trim[aria-pressed="true"] {
+  background: #1c2a27;
+  color: #f5b800;
+}
+
+.rv-trim:focus-visible {
+  outline: 2px solid #f5b800;
+  outline-offset: 2px;
+}
+
+.rv-trim small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
+.rv-spec {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 2.5rem;
+}
+
+.rv-spec h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+}
+
+.rv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+}
+
+.rv-card {
+  background: #fff;
+  border: 1px solid #d9d4c8;
+  padding: 1rem;
+  min-width: 0;
+}
+
+.rv-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rv-card p,
+.rv-card li {
+  margin: 0;
+  line-height: 1.5;
+  font-size: 0.92rem;
+}
+
+.rv-card ul {
+  margin: 0;
+  padding-left: 1.05rem;
+}
+
+.rv-card li + li {
+  margin-top: 0.35rem;
+}
+
+.rv-foot {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 2.5rem;
+  font-size: 0.75rem;
+  color: #4a5854;
+}
+
+.rv-foot a {
+  color: #1c2a27;
+  margin-right: 0.85rem;
+}

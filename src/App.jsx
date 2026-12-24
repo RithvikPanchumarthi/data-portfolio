@@ -1,9 +1,16 @@
-import React, { Suspense, lazy, useLayoutEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useLayoutEffect, useState } from 'react';
 import GrainOverlay from './components/GrainOverlay';
 import WorkbenchHeader from './components/WorkbenchHeader';
 import WorkbenchView from './views/WorkbenchView';
 import { ViewModeProvider, useViewMode } from './hooks/useViewMode';
 import { portfolioData } from './data/portfolioData.js';
+import EditionsDirectory from './editions/EditionsDirectory.jsx';
+import {
+  DIRECTORY_SLUG,
+  getEditionMeta,
+  loadEditionComponent,
+  readCompanySlug,
+} from './editions/registry.js';
 
 const ChatWidget = lazy(() => import('./components/ChatWidget'));
 const EditorialView = lazy(() => import('./views/EditorialView'));
@@ -29,6 +36,18 @@ const jumpToHash = () => {
   jump();
   return () => window.clearTimeout(timer);
 };
+
+function useCompanySlug() {
+  const [slug, setSlug] = useState(readCompanySlug);
+
+  useEffect(() => {
+    const onPopState = () => setSlug(readCompanySlug());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  return slug;
+}
 
 function Shell() {
   const { mode } = useViewMode();
@@ -60,10 +79,36 @@ function Shell() {
   );
 }
 
+const EditionFallback = () => (
+  <main id="main-content" className="min-h-screen px-4 py-24 text-sm text-muted-foreground">
+    Loading recruiter edition
+  </main>
+);
+
+function Root() {
+  const company = useCompanySlug();
+
+  if (company === DIRECTORY_SLUG) {
+    return <EditionsDirectory />;
+  }
+
+  if (company && getEditionMeta(company)) {
+    const Edition = loadEditionComponent(company);
+    if (!Edition) return <Shell />;
+    return (
+      <Suspense fallback={<EditionFallback />}>
+        <Edition />
+      </Suspense>
+    );
+  }
+
+  return <Shell />;
+}
+
 function App() {
   return (
     <ViewModeProvider>
-      <Shell />
+      <Root />
     </ViewModeProvider>
   );
 }

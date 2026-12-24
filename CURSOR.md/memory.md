@@ -3,7 +3,7 @@
 
 Durable context for Cursor agents. **Read this at session start. Update it after meaningful work.** Prefer facts written here over chat memory or guesses.
 
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 ## Ground truth (do not invent)
 
@@ -41,10 +41,17 @@ Last updated: 2026-12-23
 - Deploy is GitHub Actions only. `netlify.toml` and the `gh-pages` script/devDependency are gone. `deploy.yml` is unchanged.
 - PRs #3–#26 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro; 2026-12-03: #20 chat widget, deploy incl. the “Build chat knowledge” step succeeded; #22 Projects UI polish, deploy succeeded and the live bundle has the new labels; #24 Contact polish, deploy succeeded and the live bundle has the new form copy; #26 Pipelines tabs, deploy succeeded and the live bundle has the new tablist label).
 - Dual view on a branch for review (combines PR #28 Editorial and PR #29 Workbench). Default Workbench; Editorial lazy. Do not merge #28/#29 from this work.
+- Recruiter editions plugin (`?company=<slug>`): Wave 3 Batch 9 adds `xai`, `openai`, `anthropic`, `rivian`, `stripe` under `src/editions/<slug>/`. Shared registry uses Vite globs; `?company=all` is the directory. Unknown or missing slug falls back to the dual-view portfolio. `portfolioData.js` is unchanged.
 - The remote `claude` and `claude-cloud-session` branches are gone (2026-11-18: only `main` on origin), so `claude/*` branch names work again.
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2026-12-24 — [Cursor] Wave 3 Batch 9 recruiter editions (Frontier AI & engineering tech)
+
+- Plugin: `src/editions/registry.js` (`getEditionMeta`, `listEditions`, `loadEditionComponent`), `EditionSwitcherBar.jsx`, `EditionsDirectory.jsx`. `App.jsx` reads `?company=` with `popstate` + `pushState` client navigation.
+- Editions: xAI first-principles inspector, OpenAI research index, Anthropic safety monograph, Rivian capability configurator, Stripe API-docs split. Facts from `portfolioData.js` only. Unofficial homage footers. Geometric SVG mark on xAI only.
+- Did not edit `portfolioData.js`. Did not push `main` or merge.
 
 ### 2026-12-23 — [Cursor] Martian Dynamics Frontier I copy (PR #30)
 

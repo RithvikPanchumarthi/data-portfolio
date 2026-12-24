@@ -1,0 +1,150 @@
+.ed-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.55rem 1rem;
+  background: var(--ed-bar-bg, #111);
+  color: var(--ed-bar-fg, #f5f5f5);
+  border-bottom: 1px solid var(--ed-bar-border, rgba(255, 255, 255, 0.12));
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.ed-bar-kicker {
+  flex: 1 1 12rem;
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+}
+
+.ed-bar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ed-bar select,
+.ed-bar button,
+.ed-bar a {
+  font: inherit;
+  font-size: 0.72rem;
+  border-radius: 0.25rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.55rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--ed-bar-border, rgba(255, 255, 255, 0.22));
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ed-bar select {
+  max-width: min(16rem, 100%);
+  background: var(--ed-bar-bg, #111);
+}
+
+.ed-bar button:focus-visible,
+.ed-bar a:focus-visible,
+.ed-bar select:focus-visible {
+  outline: 2px solid var(--ed-bar-accent, #7dd3fc);
+  outline-offset: 2px;
+}
+
+.ed-dir {
+  min-height: 100vh;
+  background: #f4f1ea;
+  color: #1a1916;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.ed-dir-main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.ed-dir-kicker {
+  margin: 0 0 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b665c;
+}
+
+.ed-dir h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.ed-dir-lead {
+  max-width: 40rem;
+  margin: 0 0 1.75rem;
+  color: #4a463e;
+  line-height: 1.55;
+}
+
+.ed-dir-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+  gap: 1rem;
+}
+
+.ed-dir-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1rem 1.05rem 1.1rem;
+  border: 1px solid #ddd6c8;
+  background: #fffdf8;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  width: 100%;
+  font: inherit;
+}
+
+.ed-dir-card:focus-visible {
+  outline: 2px solid #1a1916;
+  outline-offset: 3px;
+}
+
+.ed-dir-swatch {
+  width: 2.4rem;
+  height: 0.35rem;
+  background: var(--ed-accent, #635bff);
+}
+
+.ed-dir-card h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.ed-dir-meta,
+.ed-dir-tag {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #5c574e;
+}
+
+.ed-dir-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.ed-dir-note {
+  margin: 2.5rem 0 0;
+  font-size: 0.75rem;
+  color: #6b665c;
+  max-width: 42rem;
+}
