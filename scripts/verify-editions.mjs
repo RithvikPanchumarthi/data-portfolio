@@ -7,6 +7,7 @@ import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { stubTelemetry } from './qa-telemetry.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -137,7 +138,7 @@ function attachPage(page, bucket) {
 
 async function gotoReady(page, pathAndQuery) {
   const url = pathAndQuery.startsWith('http') ? pathAndQuery : `${PAGE}${pathAndQuery.replace(/^\//, '')}`;
-  await page.goto(url, { waitUntil: 'networkidle0', timeout: 60000 });
+  await page.goto(url, { waitUntil: 'load', timeout: 60000 });
   await page.waitForSelector('h1', { timeout: 20000 });
 }
 
@@ -272,6 +273,7 @@ async function main() {
       const page = await browser.newPage();
       const bucket = { console: [], page: [] };
       attachPage(page, bucket);
+      await stubTelemetry(page);
       await page.setViewport(viewport);
       await gotoReady(page, path);
       const snap = await snapshot(page);
@@ -313,6 +315,7 @@ async function main() {
 
     const dirPage = await browser.newPage();
     attachPage(dirPage, { console: [], page: [] });
+    await stubTelemetry(dirPage);
     await dirPage.setViewport(VIEWPORTS[0]);
     await gotoReady(dirPage, '?company=all');
     const mnExpected = editions.filter((item) => isMinnesotaHq(item.hq)).length;

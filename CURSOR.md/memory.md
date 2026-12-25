@@ -48,6 +48,10 @@ Last updated: 2026-12-25
 
 ## Session log (newest first)
 
+### 2026-12-25: [Devin] Edition QA navigation
+
+- Both edition browser checks stub telemetry with HTTP 204 and wait for page load and the expected UI instead of global network idle. Production analytics and Google Fonts are unchanged.
+
 ### 2026-12-25 [Devin] Refresh onboarding and setup docs
 
 - Made the root README the first-run guide for clone, install, local development, PR checks, preview, and optional edition QA. Aligned the supporting docs with the workflows.
