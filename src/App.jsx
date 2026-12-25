@@ -45,7 +45,7 @@ const jumpToHash = () => {
 function DefaultPortfolio() {
   const { mode } = useViewMode();
 
-  useLayoutEffect(() => jumpToHash(), [mode]);
+  useLayoutEffect(() => jumpToHash(), []);
 
   return (
     <div id="top" className="min-h-screen bg-background text-foreground isolate">
