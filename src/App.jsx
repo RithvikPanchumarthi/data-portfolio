@@ -35,6 +35,7 @@ const jumpToHash = () => {
   let tries = 0;
   let timer;
   const jump = () => {
+    if (window.location.hash.replace(/^#/, '') !== id) return;
     document.getElementById(id)?.scrollIntoView();
     if (tries++ < 16) timer = window.setTimeout(jump, 50);
   };
