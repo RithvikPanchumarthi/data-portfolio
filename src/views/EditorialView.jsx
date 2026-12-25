@@ -21,7 +21,7 @@ const EditorialView = () => (
         <a href="#top" className="editorial-chrome-brand">
           {copy.name}
         </a>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <ViewToggle />
           <EditionsEntryButton short />
         </div>

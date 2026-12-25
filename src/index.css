@@ -290,6 +290,17 @@
   font-weight: 600;
 }
 
+@media (max-width: 639px) {
+  .editorial-chrome-inner {
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+  }
+
+  .view-toggle-option {
+    padding-inline: 0.5rem;
+  }
+}
+
 .entity-chip {
   font-family: 'IBM Plex Mono', ui-monospace, monospace;
 }
@@ -336,6 +347,14 @@
 
 .workbench-brand {
   min-width: 0;
+}
+
+@media (max-width: 639px) {
+  .workbench-header + #main-content,
+  .workbench-header + #main-content section[id],
+  .workbench-header + #main-content #pipelines {
+    scroll-margin-top: 7.5rem;
+  }
 }
 
 .workbench-shell {
