@@ -351,7 +351,8 @@
 
 @media (max-width: 639px) {
   .workbench-header + #main-content,
-  .workbench-header + #main-content section[id] {
+  .workbench-header + #main-content section[id],
+  .workbench-header + #main-content #pipelines {
     scroll-margin-top: 7.5rem;
   }
 }
