@@ -58,6 +58,18 @@ const MartianWalkthrough = () => {
         <p className="mt-4 max-w-3xl text-sm md:text-base text-muted-foreground leading-relaxed">
           {project.description}
         </p>
+        {project.highlights?.length > 0 && (
+          <ul className="mt-4 max-w-3xl space-y-2 text-sm text-muted-foreground leading-relaxed">
+            {project.highlights.map((point) => (
+              <li
+                key={point}
+                className="pl-4 relative before:content-[''] before:absolute before:left-0 before:top-[0.55em] before:h-1 before:w-1 before:rounded-full before:bg-accent"
+              >
+                {point}
+              </li>
+            ))}
+          </ul>
+        )}
         {copy.privateNote && (
           <p className="mt-3 text-xs text-muted-foreground">{copy.privateNote}</p>
         )}

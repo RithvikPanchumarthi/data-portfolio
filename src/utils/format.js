@@ -26,7 +26,7 @@ const DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 /**
  * ISO date -> "Oct 11, 2026".
- * Date-only strings (`YYYY-MM-DD`) are calendar dates, not UTC midnights — parse in local
+ * Date-only strings (`YYYY-MM-DD`) are calendar dates, not UTC midnights; parse in local
  * civil time so they do not shift back a day west of UTC.
  */
 export const formatDate = (iso) => {

@@ -154,7 +154,9 @@ def build(data: dict, github: dict) -> dict:
         entries.append(entry(
             f"project-{project['id']}", project["title"],
             ["project"] + words(project["title"], *project.get("technologies", [])),
-            f"{project['title']}: {project['description']} Built with {', '.join(project.get('technologies', []))}.",
+            f"{project['title']}: {project['description']}"
+            + (f" Highlights: {' '.join(project.get('highlights') or [])}" if project.get("highlights") else "")
+            + f" Built with {', '.join(project.get('technologies', []))}.",
             links,
         ))
     if projects:

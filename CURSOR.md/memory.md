@@ -3,7 +3,7 @@
 
 Durable context for Cursor agents. **Read this at session start. Update it after meaningful work.** Prefer facts written here over chat memory or guesses.
 
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 ## Ground truth (do not invent)
 
@@ -32,21 +32,25 @@ Last updated: 2026-12-24
 | Skills | `.cursor/skills/portfolio-init`, `portfolio-dev`, `portfolio-content`, `portfolio-sync` |
 | Claude Code | `CLAUDE.md` (imports `AGENTS.md` + this file); `.claude/skills/*` symlink to `.cursor/skills/*`; `.claude/settings.json`. Owner installed the `modern-web-guidance@googlechrome` plugin (user scope, not in the repo, 2026-12-03); run its CLI with `DISABLE_TELEMETRY=1`. |
 | Logos | Brand SVGs in `src/assets/logos/` (sources in its README), registered in `src/data/logos.js`. Used by About → Skills (logo per tool; `lucide-react` line icons for general skills and dbt) and by Projects: a project with `logos: [...]` and no `image` shows those logos on a plate (Snowflake id 7, WorkVibe id 8). |
-| Cursor rules | `.cursor/rules/portfolio-memory.mdc` (always-on): memory protocol + GrokBot Bridge (path lanes @Lew / @Roy / @Sam / @Val, data accuracy gate). `src/data/portfolioData.js` is the content module. **Planned** and not built: `/docs/contracts`, `/docs/architecture`, `/docs/ui/brief.md`, `/tests`, `/docs/qa-reports`, dark-mode toggle. |
-| Owner-verified facts | On the site: DP-203, DP-900, DP-600 (`portfolioData.profile`), Curi Databricks, Martian Dynamics (`portfolioData.projects` id 9; Frontier I wording: 8-agent Git-backed team, PostgreSQL 17 / Supabase Bronze–Silver, DuckDB / MotherDuck Gold, FSB / Jade Kitchen, 653 demo orders over 90 days with 46/46 checks, FSB-User 19 merged PRs, Data-Software 177/164 PRs; no Mars Warehouse #88; no revenue or churn-model score). The unverified About pull quote (“30% efficiency / 25% query performance”) was removed. Pending owner wording: Cloud IT Tec GCP Dataproc, Curi MLflow, Midtown Fabric / Synapse ML, UCF DARE. |
+| Cursor rules | `.cursor/rules/portfolio-memory.mdc` (always-on): memory protocol + GrokBot Bridge (path lanes @Lew / @Roy / @Sam / @Val, data accuracy gate, no em dashes in user-visible copy). Copy punctuation: `CURSOR.md/copy.md`. `src/data/portfolioData.js` is the content module. **Planned** and not built: `/docs/contracts`, `/docs/architecture`, `/docs/ui/brief.md`, `/tests`, `/docs/qa-reports`, dark-mode toggle. |
+| Owner-verified facts | On the site: DP-203, DP-900, DP-600 (`portfolioData.profile`), Curi Databricks (including silver_stage, duplicate detection, GitHub CI/CD from the owner resume where it matches Curi), Martian Dynamics (`portfolioData.projects` id 9; Frontier I wording: 8-agent Git-backed team, PostgreSQL 17 / Supabase Bronze–Silver, DuckDB / MotherDuck Gold, FSB / Jade Kitchen, 653 demo orders over 90 days with 46/46 checks, FSB-User 19 merged PRs, Data-Software 177/164 PRs; no Mars Warehouse #88; no revenue or churn-model score). Project cards carry verified `highlights` (no 25%/30% project metrics). The unverified About pull quote (“30% efficiency / 25% query performance”) was removed. Pending owner wording: Cloud IT Tec GCP Dataproc, Curi MLflow, Midtown Fabric / Synapse ML, UCF DARE. Serverless E-Commerce ETL (GCP/Airflow/PySpark) is on the resume under Professional Development and is not a site project yet (no public repo URL). |
 | Roadmap | `CURSOR.md/roadmap.md` — Phases 1–3 shipped (Phase 1 re-rank 2026-11-04); Phase 4 is the ongoing low-maintenance cadence |
 
 ## Current workspace state
 
 - Content is `src/data/portfolioData.js` (`portfolioData`, `hasExperience`). Split files `profile.js`, `projects.js`, `pipelines.js`, `learning.js`, and `aiStats.js` are gone. `github.json` and `logos.js` remain.
 - Deploy is GitHub Actions only. `netlify.toml` and the `gh-pages` script/devDependency are gone. `deploy.yml` is unchanged.
-- PRs #3–#26 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro; 2026-12-03: #20 chat widget, deploy incl. the “Build chat knowledge” step succeeded; #22 Projects UI polish, deploy succeeded and the live bundle has the new labels; #24 Contact polish, deploy succeeded and the live bundle has the new form copy; #26 Pipelines tabs, deploy succeeded and the live bundle has the new tablist label).
-- Dual view on a branch for review (combines PR #28 Editorial and PR #29 Workbench). Default Workbench; Editorial lazy. Do not merge #28/#29 from this work.
-- Company Editions: 60 plugin folders under `src/editions/<slug>/` on the unified editions branch (off recruiter-toolkit / dual-view). Recruiter toolkit, Share Pack, CSV export, CI `verify-editions.yml`, `npm run verify:editions`, edition-aware chat (`src/utils/editionChat.js`, `npm run verify:edition-chat`). Default Workbench/Editorial does not eager-load per-company UI; switcher chrome is shared. Frontier I Martian Dynamics copy intact (`site.chat.edition` copy added). Do not merge editions PRs unless the owner asks.
+- PRs #3–#31 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro; 2026-12-03: #20 chat widget, deploy incl. the “Build chat knowledge” step succeeded; #22 Projects UI polish, deploy succeeded and the live bundle has the new labels; #24 Contact polish, deploy succeeded and the live bundle has the new form copy; #26 Pipelines tabs, deploy succeeded and the live bundle has the new tablist label; 2026-12-23: #30 unified Workbench | Editorial toggle, merge commit `827c4be`, live at https://rithvikpanchumarthi.github.io/data-portfolio/; 2026-12-23: #31 no-em-dash copy + verified project `highlights`). PRs #28 and #29 were closed unmerged (superseded by #30).
+- Dual view is live on `main`. Default Workbench; Editorial lazy.
+- Company Editions: 60 plugin folders, recruiter toolkit, Share Pack, CSV export, CI `verify-editions.yml`, edition-aware chat. Live on `cursor/final-editions-rc-2d2e` (PR #51). `portfolioData.js` keeps PR #31 highlights and no-em-dash Frontier I copy plus `site.editions` / `site.chat.edition`. Do not merge editions PRs unless the owner asks.
 - The remote `claude` and `claude-cloud-session` branches are gone (2026-11-18: only `main` on origin), so `claude/*` branch names work again.
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2026-12-25 — [Cursor] Merge main (PR #31) into editions RC
+
+- Merged `origin/main` into `cursor/final-editions-rc-2d2e` (no rebase, no force-push). Kept PR #31 no-em-dash Martian/project `highlights` and regenerated knowledge. Kept `site.chat.edition`, Share Pack, CI/a11y, 60 editions. Shared chrome/chat strings have no U+2014. Owner-only merge of PR #51, retarget base to `main`.
 
 ### 2026-12-24 — [Cursor] Final all-in-one editions RC
 
@@ -94,7 +98,13 @@ Last updated: 2026-12-24
 - Batch 1: tesla (lineup bands), carvana (vending finder), mercedes-benz (obsidian showroom), target (merchandising grid), best-buy (spec sheets). Copy from `portfolioData` only. No official logos.
 - `npm run build` clean. Edition UI chunks ~1–1.4 KB gzip each. Headless Chrome 1440 and 390: 1 h1, no overflow, no console errors; Tesla Model Y maps to Snowflake; Carvana Analytics filter maps to Campaign Analytics.
 
-### 2026-12-23 — [Cursor] Martian Dynamics Frontier I copy (PR #30)
+### 2026-12-23 [Cursor] No em dashes, verified project bullets, record PR #30
+
+- Added a project-level no-em-dash rule (`CURSOR.md/copy.md`, `.cursor/rules/portfolio-memory.mdc` item 8, `AGENTS.md`). Scrubbed user-visible `—` (U+2014) from `portfolioData.js`, Experience/LearningJourney punctuation, Martian/WorkVibe titles, and regenerated `knowledge.json`.
+- Added `highlights` on every project (hiring-manager bullets from `github.json` + existing verified copy + owner resume facts that match current entries). Dropped unverified 25%/30% project metrics. Did not add Cloud IT Tec Dataproc, Curi MLflow, Midtown Fabric/Synapse ML, UCF DARE, or a new Serverless E-Commerce project (no matching public repo).
+- Recorded PR #30 merge (`827c4be`, 2026-12-23) and deploy to GitHub Pages; #28 and #29 closed unmerged.
+
+### 2026-12-23 [Cursor] Martian Dynamics Frontier I copy (PR #30)
 
 - Replaced Mars Warehouse #88 / synthetic-demo Martian Dynamics copy with the owner-submitted Founders Inc Frontier I facts in `portfolioData.projects` id 9 (description, architecture flow/controls, technologies) and `site.martian`. Both Workbench walkthrough and Editorial project card/modal read that module.
 - Kept featured first (9, 7, 4, 2). No new repo URLs. 653 orders labeled as a 90-day demo window. Regenerated `knowledge.json`.
@@ -312,7 +322,7 @@ Last updated: 2026-12-24
 
 - **Chat API (owner):** when the API exists, set `VITE_CHAT_API_URL` (build env / GitHub Actions) — request `{ question }`, response `{ text, links? }`. Until then the widget uses `knowledge.json`.
 0. **Elias hero, owner input:** portrait (transparent cut-out cropped at the waist → `public/portrait.webp`, then set `site.eliasHero.portrait` with its pixel size), personalized intro roles / headline, and optional “letter to tomorrow” text (add a `letter` prop in `EliasHero.jsx`).
-1. **Owner wording needed (owner will send later)** for the remaining verified facts: Cloud IT Tec GCP Dataproc highlight, Curi MLflow detail, Midtown Fabric / Synapse ML detail, and what UCF DARE is and where it belongs. Add them to `src/data/portfolioData.js` using the owner's wording only.
+1. **Owner wording needed (owner will send later)** for the remaining verified facts: Cloud IT Tec GCP Dataproc highlight, Curi MLflow detail, Midtown Fabric / Synapse ML detail, and what UCF DARE is and where it belongs. Add them to `src/data/portfolioData.js` using the owner's wording only. The resume's Serverless E-Commerce ETL (GCP, Airflow, PySpark) is not on the site until the owner wants a project card (no public repo URL in `github.json`).
 2. **Owner input needed:**
    - Resume PDF → put in `public/` and point “Resume & Links” (`portfolioData.site.hero.resume`) / Contact at it.
    - Certification verification links (Microsoft Learn / Credly) and dates → `portfolioData.profile.certifications`.

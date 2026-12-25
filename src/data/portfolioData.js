@@ -10,6 +10,7 @@
 // - pipelines restates only the Curi role in profile.experience. Do not add
 //   platforms, tools, or metrics that are not listed there.
 // - projects array order is display order. Featured is capped at four.
+//   Each project has description plus verified highlights. No em dashes.
 //   Martian Dynamics (id 9) restates the owner-submitted Founders Inc
 //   Frontier I application. No Mars Warehouse #88 copy. No invented
 //   production traction, revenue, or churn-model score. The 653 orders
@@ -35,11 +36,11 @@ export const portfolioData = {
         "end": null,
         "location": "Greater Minneapolis-St. Paul Area",
         "highlights": [
-          "Built an analytical platform on Databricks/AWS for Investment Management, Medical and Insurance datasets, using Apache Spark and Airflow to improve scalability and security.",
-          "Engineered 10+ SQL conversion notebooks with DDL and INSERT pipelines that populate silver-layer Delta tables (entity, address, phone, claim, policy, risk, coverage) in a Databricks medallion architecture.",
-          "Added primary-key uniqueness, NOT NULL, foreign-key orphan and row-count reconciliation checks to keep migrations reliable into gold-layer pipelines.",
-          "Optimized high-volume insurance transformations with anti-joins and ROW_NUMBER() partitioning to prevent fan-out and duplicates.",
-          "Maintained CI/CD with Git and GitHub for schema migrations, and led requirements and pull-request reviews in Agile sprints."
+          "Ran SQL-based ETL validation across Databricks and AWS pipelines (Spark, Airflow, Delta Lake) for Investment Management, Medical, and Insurance domains.",
+          "Mapped source columns to target schemas and checked foreign keys, primary-key uniqueness, NOT NULL, orphan records, duplicates, and row counts across bronze, silver, silver_stage, and gold.",
+          "Engineered 10+ SQL conversion notebooks with DDL and INSERT pipelines that populate silver-layer Delta tables (entity, address, phone, claim, policy, risk, coverage).",
+          "Used anti-joins and ROW_NUMBER() partitioning to enforce one-primary-per-entity rules on high-volume insurance data.",
+          "Maintained GitHub CI/CD workflows and pull-request reviews for Databricks notebooks and schema migrations."
         ]
       },
       {
@@ -68,9 +69,9 @@ export const portfolioData = {
         "end": "Jun 2025",
         "location": null,
         "highlights": [
-          "Designed end-to-end Azure pipelines: Data Factory for ingestion, Synapse Analytics for large-scale processing, and Data Lake Storage for storage.",
-          "Used Databricks on Azure for advanced transformation and ML workloads, and automated orchestration with ADF pipelines and Logic Apps.",
-          "Ran CI/CD through Azure DevOps and supported reporting with SQL managed instances and Synapse serverless SQL pools."
+          "Validated ingestion, curation, and provisioning workflows with Azure Data Factory, Azure Data Lake Storage, and Azure Synapse Analytics (client: University of Central Florida).",
+          "Applied SQL and Spark transformations and Azure DevOps CI/CD for automated pipeline releases.",
+          "Supported Power BI reporting from SQL managed instances and Synapse serverless SQL pools."
         ]
       },
       {
@@ -82,7 +83,7 @@ export const portfolioData = {
         "highlights": [
           "Built Power BI dashboards and Azure Analysis Services models for leadership KPI tracking.",
           "Added data validation rules and Azure Purview governance to catch data discrepancies.",
-          "Automated SQL and Power BI reporting for student feedback turnaround."
+          "Automated SQL and Power BI reporting for student-feedback turnaround (University of Central Florida)."
         ]
       },
       {
@@ -92,8 +93,8 @@ export const portfolioData = {
         "end": "Dec 2022",
         "location": "St Cloud, Minnesota, United States",
         "highlights": [
-          "Automated course evaluation reporting with SQL and Python.",
-          "Built Tableau dashboards for faculty to monitor student engagement."
+          "Built SQL Server stored procedures and Python data workflows for course-evaluation reporting.",
+          "Built Tableau dashboards for faculty course-evaluation reporting."
         ]
       },
       {
@@ -103,10 +104,10 @@ export const portfolioData = {
         "end": "Jul 2021",
         "location": null,
         "highlights": [
-          "Engineered AWS ETL workflows with Glue, S3 and Redshift, with Snowflake as the primary data warehouse.",
-          "Orchestrated pipelines with Apache Airflow on AWS, plus Lambda and Step Functions for serverless ingestion and validation.",
-          "Tuned Snowflake and Redshift schemas and queries.",
-          "Built Power BI and Tableau dashboards on Snowflake data for marketing campaign reporting."
+          "Built Spark-based ETL/ELT pipelines and Python validation routines for production and inventory analytics.",
+          "Redesigned SQL Server schemas and tuned Snowflake and Redshift queries.",
+          "Orchestrated AWS workflows with Glue, S3, Redshift, Airflow, Lambda, and Step Functions.",
+          "Published Power BI and Tableau dashboards for operational and campaign reporting."
         ]
       }
     ],
@@ -175,8 +176,14 @@ export const portfolioData = {
   "projects": [
     {
       "id": 9,
-      "title": "Martian Dynamics — Multi-Agent Data Team",
-      "description": "Git-backed 8-agent AI data team (Master/Orchestrator, Architect, Engineer, QA, Analyst, BI Developer, Data Scientist, and ML Engineer). Agents work from JSON task envelopes on stacked PRs under bot/<slug>/<workflow> branches, with automated lane_check, QA validation reports that include failed_layer, and a human-in-the-loop merge gate (a human merges PRs). Bronze and Silver run on PostgreSQL 17 / Supabase; Gold is a DuckDB / MotherDuck star schema that powers BI marts, a KPI semantic layer, and demand forecasting and churn models. Current domain is FSB / Jade Kitchen, with companion storefront FSB-User (19 merged PRs) and Data-Software (177 PRs, 164 merged). On 653 demo orders over 90 days, 46/46 product and QA checks passed — a demo window, not production traction.",
+      "title": "Martian Dynamics: Multi-Agent Data Team",
+      "description": "Git-backed 8-agent AI data team (Master/Orchestrator, Architect, Engineer, QA, Analyst, BI Developer, Data Scientist, and ML Engineer). Agents work from JSON task envelopes on stacked PRs under bot/<slug>/<workflow> branches, with automated lane_check, QA validation reports that include failed_layer, and a human-in-the-loop merge gate (a human merges PRs). Bronze and Silver run on PostgreSQL 17 / Supabase; Gold is a DuckDB / MotherDuck star schema that powers BI marts, a KPI semantic layer, and demand forecasting and churn models. Current domain is FSB / Jade Kitchen, with companion storefront FSB-User (19 merged PRs) and Data-Software (177 PRs, 164 merged). On 653 demo orders over 90 days, 46/46 product and QA checks passed (a demo window, not production traction).",
+      "highlights": [
+        "Orchestrator coordinates Architect, Engineer, QA, Analyst, BI Developer, Data Scientist, and ML Engineer from JSON task envelopes on stacked PRs.",
+        "Bronze and Silver on PostgreSQL 17 / Supabase; Gold is a DuckDB / MotherDuck star schema for BI marts, a KPI semantic layer, and forecasting models.",
+        "FSB / Jade Kitchen domain, with companion FSB-User (19 merged PRs) and Data-Software (177 PRs, 164 merged).",
+        "46/46 product and QA checks passed on 653 demo orders over 90 days (demo window, not production traction)."
+      ],
       "technologies": [
         "PostgreSQL 17",
         "Supabase",
@@ -218,7 +225,7 @@ export const portfolioData = {
           },
           {
             "label": "QA window",
-            "note": "46/46 product and QA checks passed on 653 demo orders over 90 days — demo orders, not production traction"
+            "note": "46/46 product and QA checks passed on 653 demo orders over 90 days (demo orders, not production traction)"
           }
         ]
       },
@@ -227,7 +234,13 @@ export const portfolioData = {
     {
       "id": 7,
       "title": "Snowflake Cloud Data Warehouse & Governance",
-      "description": "Architected a multi-layer Snowflake data warehouse (raw, harmonized, and analytics schemas) for the Tasty Bytes dataset, loading raw POS and customer data from S3 stages and building harmonized/analytics views that join orders, menu, location, and customer loyalty data. Designed a full RBAC role hierarchy (admin, data engineer, data scientist, BI, dev) with granular current and future object grants, and applied dynamic data masking policies with tag-based classification to protect PII. Implemented financial governance controls including resource monitors with tiered credit-quota alerts, warehouse auto-suspend/resume, statement and queued timeout limits, and on-demand warehouse scaling to balance query performance against compute cost.",
+      "description": "Tasty Bytes warehouse on Snowflake: raw, harmonized, and analytics schemas loaded from S3 stages, with RBAC, dynamic masking, and financial governance SQL in the public Snowflake repo.",
+      "highlights": [
+        "Loaded POS and customer files from S3 stages into raw tables, then joined orders, menu, location, and loyalty into harmonized and analytics views.",
+        "Designed RBAC roles (admin, data engineer, data scientist, BI, dev) with current and future object grants.",
+        "Applied dynamic data masking with tag-based PII classification.",
+        "Implemented resource monitors, auto-suspend/resume, statement timeouts, and on-demand warehouse scaling (Financial_Governance.sql)."
+      ],
       "technologies": [
         "Snowflake",
         "Data Warehousing",
@@ -281,7 +294,11 @@ export const portfolioData = {
     {
       "id": 4,
       "title": "Marketing Campaign Analytics Platform",
-      "description": "Engineered an end-to-end analytics solution combining data pipeline development with advanced visualization capabilities. Built robust ETL processes to clean and transform Airbnb dataset, then created comprehensive Tableau dashboards that enabled marketing teams to identify high-value demographics and optimize campaign targeting strategies.",
+      "description": "Tableau Public dashboards plus ETL on an Airbnb dataset, published from the Tableau repo (KPI workbook and geographic views).",
+      "highlights": [
+        "Cleaned and transformed an Airbnb dataset for dashboard use.",
+        "Published Tableau dashboards on Tableau Public (KPI metrics workbook and geographic analysis with filters)."
+      ],
       "technologies": [
         "Tableau",
         "ETL Pipelines",
@@ -302,7 +319,12 @@ export const portfolioData = {
     {
       "id": 2,
       "title": "Advanced SQL Data Processing",
-      "description": "Comprehensive data cleaning and transformation pipeline using SQL Server with performance-optimized queries. Developed automated data validation routines and quality checks that improved data integrity and reduced processing time for analytical workloads.",
+      "description": "SQL Server cleaning and transformation on the Nashville Housing dataset in WorkwithSQL/SQL2.ipynb.",
+      "highlights": [
+        "Profiled and cleaned Nashville Housing records in SQL Server (SQL2.ipynb).",
+        "Wrote transformation and validation queries for analytical workloads.",
+        "Published the notebook in the public WorkwithSQL repository."
+      ],
       "technologies": [
         "SQL Server",
         "Data Profiling",
@@ -320,8 +342,13 @@ export const portfolioData = {
     },
     {
       "id": 8,
-      "title": "WorkVibe — Talent Matching SaaS",
-      "description": "Built for the DataExpert.io Vibe Coding Challenge: a Next.js 15 SaaS that replaces keyword job search with a weighted \"Vibe Match\" score. Candidates rank skills on a 5-10-5 hierarchy (high confidence, moderate, aware) weighted at 100%, 60% and 20%, so employers see real proficiency in required skills. Includes Supabase auth with GitHub OAuth, Stripe webhooks for premium accounts, premium listings sorted via PostgreSQL indexing, and structured-output skill extraction from PDF resumes.",
+      "title": "WorkVibe: Talent Matching SaaS",
+      "description": "DataExpert.io Vibe Coding Challenge: a Next.js 15 SaaS that scores job fit with a weighted Vibe Match instead of keyword search.",
+      "highlights": [
+        "5-10-5 skill hierarchy (high confidence, moderate, aware) weighted at 100%, 60%, and 20%.",
+        "Supabase auth with GitHub OAuth; Stripe webhooks for premium accounts.",
+        "Premium listings sorted with PostgreSQL indexing; structured-output skill extraction from PDF resumes."
+      ],
       "technologies": [
         "Next.js",
         "TypeScript",
@@ -344,7 +371,12 @@ export const portfolioData = {
     {
       "id": 6,
       "title": "Sales Performance Analytics Dashboard",
-      "description": "Transformed raw customer data through comprehensive cleaning and validation processes in Excel, significantly improving data reliability for downstream financial analysis. Designed and deployed interactive Power BI dashboards that visualized sales performance across multiple dimensions, resulting in 25% increased stakeholder engagement.",
+      "description": "Power BI dashboards and Excel models from the Visualization_with_PowerBI repo (survey dashboard, store-expense views, DAX and Power Query workbooks).",
+      "highlights": [
+        "Built Power BI reports with DAX, Power Query, relationships, drill-down, bins, and conditional formatting.",
+        "Modeled Excel source workbooks used by those .pbix files.",
+        "Published a data-professionals survey dashboard alongside store-expense and scenario workbooks."
+      ],
       "technologies": [
         "Power BI",
         "Excel",
@@ -365,12 +397,14 @@ export const portfolioData = {
     {
       "id": 5,
       "title": "COVID-19 Data Intelligence System",
-      "description": "Developed a full-stack analytics pipeline using Python, Pandas, and SQLite to process and analyze COVID-19 spread and vaccination trends across multiple regions. Implemented optimized SQL queries and data extraction processes that increased insight accuracy by 30%, supporting more reliable public health recommendations.",
+      "description": "SQL analysis of COVID-19 deaths and vaccinations in WorkwithSQL/SQL.ipynb, using the repo's CovidDeaths.csv and CovidVaccinations.csv files.",
+      "highlights": [
+        "Queried COVID-19 death and vaccination tables in SQL.ipynb.",
+        "Joined and filtered regional spread and vaccination trends for reporting.",
+        "Kept the public notebook and CSV sources in the WorkwithSQL repository."
+      ],
       "technologies": [
-        "Python",
         "SQL",
-        "Pandas",
-        "SQLite",
         "Data Analysis",
         "Statistical Analysis"
       ],
@@ -385,7 +419,12 @@ export const portfolioData = {
     {
       "id": 1,
       "title": "Python Data Engineering Suite",
-      "description": "Advanced data manipulation and web scraping projects featuring automated data collection, processing, and analysis. Implemented scalable Python solutions for Amazon price tracking and cryptocurrency analysis using modern data science libraries and best practices.",
+      "description": "Python notebooks in the public python repo: analytics, pandas/NumPy, sqlite3, Spark, and an Amazon product-price scraper.",
+      "highlights": [
+        "Scraped an Amazon product page with BeautifulSoup and requests, writing title, price, and date to CSV.",
+        "Practiced pandas, NumPy, sqlite3, and Spark in dedicated Jupyter notebooks.",
+        "Included file-sorting and CSV-ingest notebooks in the same repository."
+      ],
       "technologies": [
         "Python",
         "Pandas",
@@ -406,7 +445,12 @@ export const portfolioData = {
     {
       "id": 3,
       "title": "Enterprise Excel Analytics Solutions",
-      "description": "Built comprehensive business analytics solutions using advanced Excel features including complex formulas, pivot tables, and automated reporting. Developed financial modeling templates and interactive dashboards that streamlined business decision-making processes.",
+      "description": "Excel workbooks in WorkwithExcel covering pivot tables, formulas, XLOOKUP, conditional formatting, charts, macros, data cleaning, and dashboards.",
+      "highlights": [
+        "Built worksheets with pivot tables, formulas, XLOOKUP, and conditional formatting.",
+        "Created charts, macros, and dashboard files in themed folders.",
+        "Documented the cleaning-to-dashboard approach in the repository README."
+      ],
       "technologies": [
         "Microsoft Excel",
         "Financial Modeling",
@@ -484,7 +528,7 @@ export const portfolioData = {
         "tone": "neutral",
         "summary": "Checks before anything moves to gold.",
         "points": [
-          "Primary-key uniqueness and NOT NULL checks.",
+          "Primary-key uniqueness, NOT NULL, and duplicate-detection checks.",
           "Foreign-key orphan checks and row-count reconciliation keep migrations into gold-layer pipelines reliable."
         ],
         "tech": [
@@ -629,6 +673,12 @@ export const portfolioData = {
         "name": "Row-count reconciliation",
         "layers": ["quality", "gold"],
         "description": "Row-count reconciliation to keep migrations into gold-layer pipelines reliable."
+      },
+      {
+        "key": "duplicates",
+        "name": "Duplicate detection",
+        "layers": ["silver", "quality", "gold"],
+        "description": "Duplicate-detection checks after SQL DDL and INSERT processing, before gold-layer promotion."
       }
     ]
   },
@@ -1095,6 +1145,8 @@ export const portfolioData = {
       ],
       "subtitle": "Roles, education and certifications, from my LinkedIn profile.",
       "presentLabel": "Present",
+      "rangeSeparator": " – ",
+      "certifiedJoiner": ",",
       "educationLabel": "Background",
       "educationTitle": "EDUCATION",
       "certificationsLabel": "Credentials",
@@ -1132,6 +1184,7 @@ export const portfolioData = {
       "newTabLabel": "(opens in a new tab)",
       "filterAria": "Filter projects",
       "techAria": "Technologies",
+      "highlightsAria": "Verified highlights",
       "filters": [
         {
           "key": "all",

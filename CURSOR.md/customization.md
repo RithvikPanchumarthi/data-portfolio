@@ -24,6 +24,8 @@ Rules:
 - Put image files in `public/` (served at `/data-portfolio/<filename>`).
 - `featured: true` surfaces the project as featured in the UI.
 - Keep descriptions concrete: stack, what was built, outcome when possible.
+- Optional `highlights: ["..."]` is the hiring-manager bullet list (Details modal and featured cards). Restate only verified facts from this module, `github.json`, or owner-approved resume wording. No invented metrics.
+- Avoid em dashes (`—`, U+2014) in titles, descriptions, highlights, and architecture notes. See [copy.md](copy.md).
 
 - `image` is optional. Without one, `logos: ["snowflake", ...]` (keys in `src/data/logos.js`) shows brand logos on the plate; with neither, a cream monogram plate. Never point `image` at a file that isn't in `public/`.
 - Array order is display order. Keep `featured: true` to about four projects: featured render as editorial image+text rows, the rest as hairline list rows. Full text shows in the Details modal.
