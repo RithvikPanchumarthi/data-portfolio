@@ -11,6 +11,7 @@ import {
   formatEditionFitAnswer,
   isEditionFitQuestion,
 } from '../src/utils/editionChat.js';
+import { stubTelemetry } from './qa-telemetry.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -224,9 +225,10 @@ async function main() {
         const page = await browser.newPage();
         const bucket = { console: [], page: [] };
         attachPage(page, bucket);
+        await stubTelemetry(page);
         await page.setViewport(vp);
         await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
-        await page.goto(`${PAGE}?company=${meta.slug}`, { waitUntil: 'networkidle0', timeout: 60000 });
+        await page.goto(`${PAGE}?company=${meta.slug}`, { waitUntil: 'load', timeout: 60000 });
         await page.waitForSelector('[data-chat-widget]', { timeout: 20000 });
 
         const issues = [];
@@ -314,8 +316,9 @@ async function main() {
     const defPage = await browser.newPage();
     const defBucket = { console: [], page: [] };
     attachPage(defPage, defBucket);
+    await stubTelemetry(defPage);
     await defPage.setViewport(VIEWPORTS[0]);
-    await defPage.goto(PAGE, { waitUntil: 'networkidle0', timeout: 60000 });
+    await defPage.goto(PAGE, { waitUntil: 'load', timeout: 60000 });
     await defPage.waitForSelector('[data-chat-widget="default"]', { timeout: 20000 });
     const defAria = await defPage.$eval(
       '[data-chat-widget] button[aria-expanded="false"]',
