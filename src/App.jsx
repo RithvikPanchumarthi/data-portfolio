@@ -35,6 +35,7 @@ const jumpToHash = () => {
   let tries = 0;
   let timer;
   const jump = () => {
+    if (window.location.hash.replace(/^#/, '') !== id) return;
     document.getElementById(id)?.scrollIntoView();
     if (tries++ < 16) timer = window.setTimeout(jump, 50);
   };
@@ -45,7 +46,7 @@ const jumpToHash = () => {
 function DefaultPortfolio() {
   const { mode } = useViewMode();
 
-  useLayoutEffect(() => jumpToHash(), [mode]);
+  useLayoutEffect(() => jumpToHash(), []);
 
   return (
     <div id="top" className="min-h-screen bg-background text-foreground isolate">

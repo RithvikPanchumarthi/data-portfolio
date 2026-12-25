@@ -5,18 +5,6 @@ export const VIEW_QUERY_PARAM = 'view';
 export const DEFAULT_VIEW = 'workbench';
 export const VIEW_MODES = ['workbench', 'editorial'];
 
-const SHARED_SECTIONS = new Set([
-  'projects',
-  'experience',
-  'contact',
-  'github',
-  'education',
-  'about',
-  'pipelines',
-  'main-content',
-  'top',
-]);
-
 const ViewModeContext = createContext(null);
 
 const isViewMode = (value) => value === 'workbench' || value === 'editorial';
@@ -34,49 +22,37 @@ export const readViewMode = () => {
   return DEFAULT_VIEW;
 };
 
-const writeUrl = (mode) => {
+const writeUrl = (mode, { preserveHash = true } = {}) => {
   const url = new URL(window.location.href);
   url.searchParams.set(VIEW_QUERY_PARAM, mode);
-  const hash = SHARED_SECTIONS.has(url.hash.replace(/^#/, '')) ? url.hash : window.location.hash;
-  const keepHash = SHARED_SECTIONS.has(hash.replace(/^#/, ''));
-  const next = `${url.pathname}${url.search}${keepHash ? hash : ''}`;
+  const hash = preserveHash ? url.hash : '';
+  const next = `${url.pathname}${url.search}${hash}`;
   window.history.replaceState(null, '', next);
 };
 
-const persist = (mode) => {
+const persist = (mode, options) => {
   try {
     window.localStorage.setItem(VIEW_STORAGE_KEY, mode);
   } catch {
     // ignore
   }
-  writeUrl(mode);
-};
-
-const scrollAfterSwitch = (mode) => {
-  const id = window.location.hash.replace(/^#/, '');
-  if (id && SHARED_SECTIONS.has(id) && document.getElementById(id)) {
-    document.getElementById(id).scrollIntoView();
-    return;
-  }
-  if (id === 'workbench' && mode === 'workbench') {
-    document.getElementById('workbench')?.scrollIntoView();
-    return;
-  }
-  window.scrollTo(0, 0);
+  writeUrl(mode, options);
 };
 
 export const ViewModeProvider = ({ children }) => {
   const [mode, setModeState] = useState(readViewMode);
 
   useLayoutEffect(() => {
-    persist(mode);
+    persist(mode, { preserveHash: true });
   }, [mode]);
 
   const setMode = useCallback((next) => {
     if (!isViewMode(next) || next === mode) return;
-    persist(next);
+    persist(next, { preserveHash: false });
     setModeState(next);
-    window.requestAnimationFrame(() => scrollAfterSwitch(next));
+    window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    });
   }, [mode]);
 
   const value = useMemo(() => ({ mode, setMode }), [mode, setMode]);

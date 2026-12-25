@@ -25,7 +25,7 @@ const writeUrl = (slug) => {
   const url = new URL(window.location.href);
   if (!slug) url.searchParams.delete(COMPANY_QUERY);
   else url.searchParams.set(COMPANY_QUERY, slug);
-  const next = `${url.pathname}${url.search}${url.hash}`;
+  const next = `${url.pathname}${url.search}`;
   window.history.pushState(null, '', next);
 };
 

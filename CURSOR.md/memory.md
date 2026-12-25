@@ -15,7 +15,7 @@ Last updated: 2026-12-25
 | Vite base | `/data-portfolio/` |
 | Local URL | Vite default http://localhost:5173/data-portfolio/. On the owner's machine this clone uses **5174** because a sibling clone holds 5173. Cloud sessions use 5173. The Claude desktop preview (`.claude/launch.json`) is pinned to **5180** (`--strictPort`). |
 | Theme | Cream-light editorial (warm cream page, charcoal type, pale yellow accent). Bebas Neue + Inter + IBM Plex Mono (SQL) + Figtree (Elias). Tokens in `src/index.css`. Elias hero keeps `--color-ea-*` orange/ink. No `ThemeToggle`. Dual **view** toggle (Workbench \| Editorial) is not dark mode. |
-| Views | Default `workbench`. Query `?view=workbench\|editorial` wins, then `localStorage` `portfolio_view_mode`, then workbench. Toggle labels in `site.views`. `history.replaceState` keeps shared hashes. Editorial is `React.lazy`. Only the active view mounts an `<h1>`. |
+| Views | Default `workbench`. Query `?view=workbench\|editorial` wins, then `localStorage` `portfolio_view_mode`, then workbench. Toggle labels in `site.views`. Initial hash deep links scroll on mount; switching views via `ViewToggle` clears stale section hashes and scrolls to the top. Editorial is `React.lazy`. Only the active view mounts an `<h1>`. |
 | Company editions | Optional recruiter skins via `?company=<slug>` (lazy UI) and `?company=all` (directory). Registry: `src/editions/registry.js` (`import.meta.glob` of 60 plugin folders). Unofficial showcases, typographic marks only, facts from `portfolioData`. Chrome copy in `site.editions`. Add companies with `npm run new:edition`. Directory: search + 7 category pills (`role="tablist"`) + Twin Cities / MN HQ (`MN` or `Minnesota` in HQ, `aria-pressed`). Copy Recruiter Link / Outreach Note / Share Pack (offline SVG QR + Direct Link, LinkedIn DM, Recruiter Email). Export CSV (60) downloads `rithvik-company-editions.csv`. `document.title` and meta description follow `?company=` (restore default on `/`). Print / Save PDF via `@media print` (share pack hidden). Headers show **Company Editions (N)** from `listEditions().length`. QA: `npm run verify:editions` (landmarks, images, `meta.js` schema, 0 console errors). CI: `.github/workflows/verify-editions.yml` on PR/push when editions, scripts, `App.jsx`, or `package.json` change. |
 | Pipelines | Workbench: `#workbench` 3-pane console (DAG + conceptual Silver DDL for 7 entities + 4 quality gates) with `#pipelines` alias. Editorial: `PipelineArchitecture.jsx` tabs plus Silver entity chips (`entity`, `address`, `phone`, `claim`, `policy`, `risk`, `coverage`). Same `portfolioData.pipelines`. No Fabric / AutoSys. Tokens `--bronze` / `--silver` / `--gold`. |
 | SEO / previews | `index.html`: title “Rithvik Panchumarthi \| Senior Data Engineer”, JSON-LD `Person`, canonical, Open Graph + Twitter tags, `public/og-image.png`, `public/favicon.svg` as `href="/favicon.svg"`. |
@@ -47,6 +47,10 @@ Last updated: 2026-12-25
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2026-12-25: [Devin] Fix Workbench and Editorial view toggle jumping to Projects
+
+- Switching between Workbench and Editorial in `useViewMode.jsx` now clears any stale section hash (such as `#projects`) from the URL and scrolls to the top instead of scrolling into the hashed section. `DefaultPortfolio` in `App.jsx` runs `jumpToHash()` on initial mount only so direct deep links (`/#projects`, `?view=editorial#projects`) still work, and `useCompanyEdition.jsx` also clears stale hashes when switching to or from company editions.
 
 ### 2026-12-25: [Devin] Edition QA navigation
 
