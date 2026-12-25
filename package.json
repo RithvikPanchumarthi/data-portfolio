@@ -8,12 +8,16 @@
     "build": "vite build",
     "preview": "vite preview",
     "sync:github": "node scripts/sync-github.mjs",
-    "build:knowledge": "python3 scripts/build_knowledge.py"
+    "build:knowledge": "python3 scripts/build_knowledge.py",
+    "new:edition": "node scripts/create-edition.mjs",
+    "verify:editions": "node scripts/verify-editions.mjs",
+    "verify:edition-chat": "node scripts/verify-edition-chat.mjs"
   },
   "dependencies": {
     "border-beam": "^1.4.1",
     "framer-motion": "^11.18.2",
     "lucide-react": "^0.263.1",
+    "qrcode": "^1.5.4",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },

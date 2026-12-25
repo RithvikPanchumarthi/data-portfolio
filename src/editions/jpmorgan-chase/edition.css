@@ -1,0 +1,148 @@
+.jpm {
+  --jpm-ink: #111827;
+  --jpm-gold: #8b6f4e;
+  background: #fff;
+  color: var(--jpm-ink);
+  overflow-x: hidden;
+  min-width: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.jpm main {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1.75rem 1rem 3rem;
+}
+
+.jpm__kicker {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: #4b5563;
+  margin: 0 0 1rem;
+}
+
+.jpm__mast {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  border-bottom: 3px solid var(--jpm-ink);
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.jpm__mark {
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+}
+
+.jpm__class {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--jpm-gold);
+  margin: 0 0 0.35rem;
+}
+
+.jpm h1 {
+  font-size: clamp(1.7rem, 4.5vw, 2.55rem);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.jpm__layout {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.jpm nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.jpm nav button {
+  font: inherit;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  padding: 0.65rem 0.75rem;
+  cursor: pointer;
+  display: flex;
+  gap: 0.65rem;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.jpm nav button span {
+  color: var(--jpm-gold);
+  font-size: 0.8rem;
+  min-width: 1.2rem;
+}
+
+.jpm nav button.is-on {
+  border-color: var(--jpm-ink);
+  background: #faf7f2;
+}
+
+.jpm nav button:focus-visible {
+  outline: 2px solid var(--jpm-gold);
+  outline-offset: 2px;
+}
+
+.jpm article {
+  border: 1px solid #e5e7eb;
+  padding: 1.2rem;
+}
+
+.jpm__roman {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--jpm-gold);
+  margin: 0 0 0.35rem;
+}
+
+.jpm article h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.4rem;
+}
+
+.jpm article p {
+  line-height: 1.6;
+  margin: 0;
+}
+
+.jpm__certs {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.8rem;
+}
+
+.jpm__certs li {
+  border: 1px solid var(--jpm-gold);
+  color: var(--jpm-gold);
+  padding: 0.25rem 0.55rem;
+}
+
+.jpm footer {
+  margin-top: 2rem;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+@media (min-width: 840px) {
+  .jpm__layout {
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+    align-items: start;
+  }
+}

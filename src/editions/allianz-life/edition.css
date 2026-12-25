@@ -1,0 +1,93 @@
+.allianz {
+  --blue: #003781;
+  --sky: #edf4fc;
+  --ink: #0c1b33;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--sky);
+  color: var(--ink);
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.allianz main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.15rem 1rem 3.5rem;
+}
+
+.allianz__kicker {
+  margin: 0;
+  color: var(--blue);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+.allianz h1 {
+  margin: 0.4rem 0 0.75rem;
+  font-size: clamp(1.55rem, 3.4vw, 2.3rem);
+  color: var(--blue);
+}
+
+.allianz__mark {
+  width: 3rem;
+  height: 3rem;
+}
+
+.allianz [role="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.8rem 0;
+}
+
+.allianz [role="tab"] {
+  border: 1px solid var(--blue);
+  background: #fff;
+  color: var(--blue);
+  min-height: 2.5rem;
+  padding: 0.45rem 0.75rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+.allianz [role="tab"][aria-selected="true"] {
+  background: var(--blue);
+  color: #fff;
+}
+
+.allianz [role="tab"]:focus-visible {
+  outline: 2px solid #0c1b33;
+  outline-offset: 2px;
+}
+
+.allianz__cards {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.allianz__card {
+  background: #fff;
+  border: 1px solid #c5d6ea;
+  padding: 1rem;
+  min-width: 0;
+  min-height: 9rem;
+}
+
+.allianz__card h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+  color: var(--blue);
+}
+
+.allianz__card p,
+.allianz__card li {
+  font-size: 0.92rem;
+}
+
+.allianz footer {
+  margin-top: 1.4rem;
+  font-size: 0.75rem;
+  color: #4b6080;
+}

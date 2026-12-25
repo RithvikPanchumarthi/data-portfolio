@@ -4,6 +4,7 @@ import { ArrowUp, MessageCircle, X } from 'lucide-react';
 import { BorderBeam } from './ui/border-beam';
 import { askRithvik, chatGreeting, chatSuggestions } from '../utils/askRithvik';
 import { portfolioData } from '../data/portfolioData.js';
+import { editionGreeting, editionLabels, editionSuggestions } from '../utils/editionChat.js';
 
 const copy = portfolioData.site.chat;
 const FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, [tabindex]:not([tabindex="-1"])';
@@ -27,12 +28,22 @@ const CHIP = {
 
 const isInternal = (href) => href.startsWith('#');
 
-const ChatWidget = () => {
+const ChatWidget = ({ edition = null }) => {
   const reduceMotion = useReducedMotion();
+  const labels = edition ? editionLabels(edition) : null;
+  const suggestions = edition ? editionSuggestions(edition) : chatSuggestions;
+  const greeting = edition ? editionGreeting(edition) : chatGreeting;
+  const title = labels?.title || copy.title;
+  const subtitle = labels?.subtitle || copy.subtitle;
+  const placeholder = labels?.placeholder || copy.placeholder;
+  const openLabel = labels?.openLabel || copy.openLabel;
+  const openShort = labels?.openShort || copy.openShort;
+  const accent = edition?.accent || '';
+
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState('');
   const [thinking, setThinking] = useState(false);
-  const [messages, setMessages] = useState([{ from: 'bot', text: chatGreeting, links: [] }]);
+  const [messages, setMessages] = useState([{ from: 'bot', text: greeting, links: [] }]);
 
   const bubbleRef = useRef(null);
   const panelRef = useRef(null);
@@ -80,13 +91,19 @@ const ChatWidget = () => {
     if (list) list.scrollTop = list.scrollHeight;
   }, [messages, thinking]);
 
+  useEffect(() => {
+    setMessages([{ from: 'bot', text: greeting, links: [] }]);
+    setDraft('');
+    setThinking(false);
+  }, [edition?.slug, greeting]);
+
   const send = async (text) => {
     const question = text.trim();
     if (!question || thinking) return;
     setDraft('');
     setMessages((previous) => [...previous, { from: 'user', text: question, links: [] }]);
     setThinking(true);
-    const answer = await askRithvik(question);
+    const answer = await askRithvik(question, edition);
     if (!reduceMotion) await new Promise((resolve) => window.setTimeout(resolve, 350));
     setMessages((previous) => [...previous, { from: 'bot', text: answer.text, links: answer.links || [] }]);
     setThinking(false);
@@ -102,7 +119,10 @@ const ChatWidget = () => {
   const showSuggestions = messages.length === 1;
 
   return (
-    <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3 md:bottom-6 md:right-6">
+    <div
+      className="chat-widget print:hidden fixed bottom-4 right-4 z-40 flex max-w-[calc(100vw-2rem)] flex-col items-end gap-3 md:bottom-6 md:right-6"
+      data-chat-widget={edition?.slug || 'default'}
+    >
       <AnimatePresence>
         {open && (
           <motion.div
@@ -124,9 +144,9 @@ const ChatWidget = () => {
                 <div className="flex items-center justify-between px-4 pb-2 pt-3">
                   <div>
                     <p id="ask-rithvik-title" className="text-[13px] font-medium leading-4 text-[#e6e7ea]">
-                      {copy.title}
+                      {title}
                     </p>
-                    <p className="text-[11px] leading-4 text-[#6b6e75]">{copy.subtitle}</p>
+                    <p className="text-[11px] leading-4 text-[#6b6e75]">{subtitle}</p>
                   </div>
                   <button
                     type="button"
@@ -157,7 +177,7 @@ const ChatWidget = () => {
                           : { borderRadius: 14, ...CHIP }
                       }
                     >
-                      <p className="whitespace-pre-line">{message.text}</p>
+                      <p className="whitespace-pre-line break-words">{message.text}</p>
                       {message.links.length > 0 && (
                         <div className="mt-2 flex flex-wrap gap-1.5">
                           {message.links.map((item) => (
@@ -185,13 +205,17 @@ const ChatWidget = () => {
                   )}
                   {showSuggestions && (
                     <div className="flex flex-wrap gap-1.5 pt-1">
-                      {chatSuggestions.map((suggestion) => (
+                      {suggestions.map((suggestion) => (
                         <button
                           key={suggestion}
                           type="button"
                           onClick={() => send(suggestion)}
-                          className="h-6 px-2.5 text-[12px] leading-[14px] text-[#caccd2] transition-colors hover:text-white"
-                          style={CHIP}
+                          className={`${edition ? 'min-h-6 h-auto py-1 text-left' : 'h-6'} max-w-full px-2.5 text-[12px] leading-[14px] text-[#caccd2] transition-colors hover:text-white`}
+                          style={
+                            edition && accent
+                              ? { ...CHIP, boxShadow: `inset 0 0 0 1px ${accent}55, inset 0 1px 0 0 rgba(255,255,255,0.04)` }
+                              : CHIP
+                          }
                         >
                           {suggestion}
                         </button>
@@ -218,7 +242,7 @@ const ChatWidget = () => {
                     value={draft}
                     onChange={(event) => setDraft(event.target.value)}
                     onKeyDown={onKeyDown}
-                    placeholder={copy.placeholder}
+                    placeholder={placeholder}
                     className="max-h-24 min-h-[28px] flex-1 resize-none bg-transparent py-1.5 text-[13px] leading-4 text-[#e6e7ea] placeholder:text-[#4e4e4e] focus:outline-none"
                   />
                   <button
@@ -242,18 +266,33 @@ const ChatWidget = () => {
           ref={bubbleRef}
           type="button"
           onClick={() => (open ? close() : setOpen(true))}
-          aria-label={open ? copy.closeLabel : copy.openLabel}
+          aria-label={open ? copy.closeLabel : openLabel}
           aria-expanded={open}
-          className="flex h-[52px] items-center gap-2 px-4 text-[13px] font-medium text-[#e6e7ea]"
+          className="flex h-[52px] max-w-[calc(100vw-2rem)] items-center gap-2 px-4 text-[13px] font-medium text-[#e6e7ea]"
           style={{
             borderRadius: 26,
             background: '#1d1d1d',
-            boxShadow: 'inset 0 0 0 1px rgba(44,47,54,0.52), 0 12px 32px -12px rgba(0,0,0,0.5)',
+            boxShadow: accent
+              ? `inset 0 0 0 1px ${accent}, 0 12px 32px -12px rgba(0,0,0,0.5)`
+              : 'inset 0 0 0 1px rgba(44,47,54,0.52), 0 12px 32px -12px rgba(0,0,0,0.5)',
             fontFamily: 'system-ui, -apple-system, sans-serif',
           }}
         >
-          {open ? <X size={18} aria-hidden="true" /> : <MessageCircle size={18} aria-hidden="true" />}
-          <span className="hidden sm:inline">{open ? copy.closeShort : copy.openShort}</span>
+          {open ? (
+            <X size={18} aria-hidden="true" />
+          ) : (
+            <MessageCircle size={18} aria-hidden="true" color={accent || 'currentColor'} />
+          )}
+          {open ? (
+            <span className="hidden sm:inline">{copy.closeShort}</span>
+          ) : edition ? (
+            <>
+              <span className="hidden max-w-[16rem] truncate sm:inline">{openLabel}</span>
+              <span className="max-w-[min(11rem,calc(100vw-6rem))] truncate sm:hidden">{openShort}</span>
+            </>
+          ) : (
+            <span className="hidden sm:inline">{copy.openShort}</span>
+          )}
         </button>
       </BorderBeam>
     </div>

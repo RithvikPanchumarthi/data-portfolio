@@ -1,0 +1,208 @@
+.ed-dir {
+  --ed-bg: #f6f3ec;
+  --ed-fg: #1c1915;
+  --ed-accent: #1c1915;
+  --ed-on-accent: #f6f3ec;
+  --ed-line: #d8d1c6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--ed-bg);
+  color: var(--ed-fg);
+}
+
+.ed-dir-hero {
+  padding: 2.5rem 1.25rem 1.5rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.ed-dir-hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.6rem, 8vw, 5.2rem);
+  letter-spacing: 0.02em;
+  line-height: 0.9;
+  margin: 0.35rem 0 0.8rem;
+}
+
+.ed-dir-hero p {
+  max-width: 40rem;
+  margin: 0;
+  color: #3f3a34;
+}
+
+.ed-dir :focus-visible {
+  outline: 2px solid #1c1915;
+  outline-offset: 3px;
+}
+
+.ed-dir-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ed-dir-unknown {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #c45c3a;
+  background: #f8e8e2;
+}
+
+.ed-dir-tools {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 720px) {
+  .ed-dir-tools {
+    grid-template-columns: 1.4fr auto auto;
+    align-items: stretch;
+  }
+}
+
+.ed-dir-tools input {
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--ed-line);
+  background: #fff;
+  color: inherit;
+  border-radius: 0.4rem;
+  width: 100%;
+}
+
+.ed-dir-toggle {
+  font: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--ed-line);
+  background: #fff;
+  color: inherit;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ed-dir-toggle.is-on,
+.ed-dir-pills button.is-on {
+  background: #1c1915;
+  color: #f6f3ec;
+  border-color: #1c1915;
+}
+
+.ed-dir-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+}
+
+.ed-dir-pills button {
+  font: inherit;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--ed-line);
+  background: #fff;
+  color: inherit;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.ed-dir-grid {
+  display: grid;
+  gap: 1rem;
+  padding: 0 1.25rem 3rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 700px) {
+  .ed-dir-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .ed-dir-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.ed-dir-card {
+  border: 1px solid var(--ed-line);
+  background: #fff;
+  padding: 1.1rem 1.15rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-height: 18rem;
+}
+
+.ed-dir-swatch {
+  width: 100%;
+  height: 4.5rem;
+  border-radius: 0.2rem;
+}
+
+.ed-dir-card h2 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.ed-dir-meta {
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #4a453c;
+}
+
+.ed-dir-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  flex: 1;
+}
+
+.ed-dir-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.ed-dir-card-actions button {
+  font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #1c1915;
+  background: #1c1915;
+  color: #f6f3ec;
+  cursor: pointer;
+}
+
+.ed-dir-card-actions button.ghost {
+  background: transparent;
+  color: #1c1915;
+}
+
+.ed-dir-empty {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-dir *,
+  .ed-dir *::before,
+  .ed-dir *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

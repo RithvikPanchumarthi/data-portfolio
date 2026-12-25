@@ -1,0 +1,138 @@
+.cvs {
+  --cvs-red: #cc0000;
+  --cvs-ink: #1e293b;
+  --cvs-paper: #ffffff;
+  --cvs-mist: #f1f5f9;
+  background: var(--cvs-mist);
+  color: var(--cvs-ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+.cvs main {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3.5rem;
+}
+
+.cvs__mast {
+  display: grid;
+  gap: 1rem;
+  background: var(--cvs-paper);
+  border: 1px solid #e2e8f0;
+  border-top: 6px solid var(--cvs-red);
+  padding: 1.25rem;
+}
+
+.cvs__mark {
+  width: 3rem;
+  height: 3rem;
+}
+
+.cvs__kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cvs-red);
+  font-weight: 700;
+}
+
+.cvs h1 {
+  margin: 0.2rem 0 0.5rem;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.cvs__grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 900px) {
+  .cvs__grid {
+    grid-template-columns: 16rem 1fr;
+  }
+}
+
+.cvs nav {
+  background: var(--cvs-paper);
+  border: 1px solid #e2e8f0;
+  padding: 0.85rem;
+}
+
+.cvs nav p {
+  margin: 0 0 0.5rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.cvs nav button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 0.55rem 0.4rem;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+}
+
+.cvs nav button[aria-current="true"] {
+  border-left-color: var(--cvs-red);
+  background: #fff5f5;
+  font-weight: 700;
+}
+
+.cvs nav button:focus-visible {
+  outline: 2px solid var(--cvs-red);
+}
+
+.cvs article {
+  background: var(--cvs-paper);
+  border: 1px solid #e2e8f0;
+  padding: 1.1rem;
+}
+
+.cvs article h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.2rem;
+}
+
+.cvs__cards {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.cvs__card {
+  border: 1px solid #e2e8f0;
+  padding: 0.8rem;
+  min-width: 0;
+}
+
+.cvs__card strong {
+  display: block;
+  color: var(--cvs-red);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cvs ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.cvs footer {
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}

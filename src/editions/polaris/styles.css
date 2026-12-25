@@ -1,0 +1,181 @@
+.polaris {
+  --p-amber: #f0a202;
+  --p-blue: #3d7ea6;
+  --p-muted: #c4c0b4;
+  --p-line: #3a3f46;
+  min-height: 100vh;
+  background: #1a1d21;
+  color: #f3f1ea;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.polaris a {
+  color: var(--p-amber);
+}
+
+.polaris a:focus-visible,
+.polaris button:focus-visible {
+  outline: 2px solid var(--p-amber);
+  outline-offset: 3px;
+}
+
+.polaris-hero {
+  padding: 1.6rem 1.25rem 1.4rem;
+  background:
+    linear-gradient(115deg, rgb(240 162 2 / 0.12), transparent 42%),
+    repeating-linear-gradient(-18deg, transparent, transparent 18px, rgb(61 126 166 / 0.08) 18px, rgb(61 126 166 / 0.08) 19px),
+    #14171b;
+  border-bottom: 4px solid var(--p-amber);
+}
+
+.polaris-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.polaris .ed-mark {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  background: var(--p-amber);
+  color: #1a1d21;
+  font-weight: 800;
+  clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%);
+}
+
+.polaris-kicker {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--p-amber);
+  margin: 0;
+}
+
+.polaris-hero h1 {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(2.2rem, 7vw, 4.4rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 1rem 0 0.5rem;
+}
+
+.polaris-lede,
+.polaris .ed-banner {
+  max-width: 42rem;
+  color: var(--p-muted);
+}
+
+.polaris-main {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 1.4rem 1.25rem 3.2rem;
+}
+
+.polaris-sheet {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1rem;
+}
+
+.polaris-sheet__head {
+  grid-column: 1 / -1;
+}
+
+.polaris-sheet h2 {
+  margin: 0 0 0.3rem;
+}
+
+.polaris table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.polaris th,
+.polaris td {
+  border-bottom: 1px solid var(--p-line);
+  padding: 0.55rem 0.35rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.polaris thead th {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--p-blue);
+}
+
+.polaris table button {
+  font: inherit;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  min-height: 2.25rem;
+}
+
+.polaris table button.is-on {
+  color: var(--p-amber);
+}
+
+.polaris-callout {
+  background: #22262c;
+  border-left: 4px solid var(--p-blue);
+  padding: 1rem 1.1rem;
+}
+
+.polaris-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+.polaris-split article {
+  border: 1px solid var(--p-line);
+  padding: 1.05rem 1.1rem;
+}
+
+.polaris-split p,
+.polaris-split li,
+.polaris-sheet p {
+  color: var(--p-muted);
+}
+
+.polaris .ed-certs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin-top: 0.8rem;
+}
+
+.polaris .ed-certs li {
+  border: 1px solid var(--p-amber);
+  color: var(--p-amber);
+  font-size: 0.75rem;
+  padding: 0.2rem 0.45rem;
+}
+
+.polaris .ed-contact ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.2rem;
+  list-style: none;
+  padding: 0;
+}
+
+@media (max-width: 800px) {
+  .polaris-sheet,
+  .polaris-split {
+    grid-template-columns: 1fr;
+  }
+}

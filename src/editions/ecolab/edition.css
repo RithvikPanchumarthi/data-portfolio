@@ -1,0 +1,61 @@
+.ec {
+  --ed-accent: #0077c8;
+  --ed-bg: #f3f8fc;
+  --ed-fg: #0a2a43;
+  background: var(--ed-bg);
+  color: var(--ed-fg);
+  font-family: Inter, system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.ec a { color: var(--ed-accent); }
+.ec main { max-width: 70rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+.ec-hero { background: #fff; border: 1px solid #c9dde9; padding: 1.4rem 1.2rem; }
+.ec-brand { display: flex; gap: 0.8rem; align-items: center; }
+.ec-mark { width: 2.1rem; height: 2.5rem; color: var(--ed-accent); }
+.ec-hq { font-size: 0.75rem; color: #5a7388; }
+.ec h1 { font-size: clamp(1.7rem, 4vw, 2.7rem); margin: 0.9rem 0 0.5rem; font-weight: 700; letter-spacing: -0.03em; }
+.ec-hero > p { max-width: 46rem; color: #2f4a5e; }
+
+.ec-strip { display: grid; gap: 0.6rem; margin-top: 0.8rem; }
+@media (min-width: 800px) { .ec-strip { grid-template-columns: repeat(3, 1fr); } }
+.ec-strip article { background: var(--ed-accent); color: #fff; padding: 1rem; }
+.ec-strip h2 { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.85; }
+.ec-strip p { margin-top: 0.35rem; font-size: 0.9rem; }
+
+.ec-sources { margin-top: 1.2rem; background: #fff; border: 1px solid #c9dde9; padding: 1rem; }
+.ec-sources ul { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; padding: 0; margin-top: 0.6rem; }
+.ec-sources li { border: 1px solid var(--ed-accent); color: var(--ed-accent); padding: 0.25rem 0.55rem; font-size: 0.78rem; }
+
+.ec-monitor { margin-top: 1rem; display: grid; gap: 0; background: #fff; border: 1px solid #c9dde9; }
+@media (min-width: 800px) { .ec-monitor { grid-template-columns: 16rem 1fr; } }
+.ec-sites { display: flex; flex-direction: column; background: #0a2a43; }
+.ec-sites button {
+  text-align: left; color: #d5e6f1; padding: 0.8rem 1rem; background: transparent;
+  border-bottom: 1px solid #163a58;
+  display: flex; gap: 0.5rem; align-items: center; font-size: 0.85rem;
+}
+.ec-sites button.is-on { background: #083352; color: #fff; box-shadow: inset 3px 0 0 #7fd0ff; }
+.ec-dot { width: 0.5rem; height: 0.5rem; border-radius: 99px; background: #3ddc84; }
+.ec-panel { padding: 1.1rem; }
+.ec-panel h2 { font-size: 1.2rem; }
+.ec-layers { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--ed-accent); margin: 0.4rem 0 0.8rem; }
+.ec-entities { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0.4rem 0 0.8rem; }
+.ec-entities li { background: #e7f3fb; padding: 0.2rem 0.5rem; font-size: 0.78rem; }
+
+.ec-kpi { margin-top: 1rem; padding: 1.1rem; background: #0a2a43; color: #eaf4fb; }
+.ec-kpi h2 { color: #7fd0ff; font-size: 1rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.ec-kpi p { margin-top: 0.6rem; line-height: 1.65; font-size: 0.92rem; }
+.ec-kpi ul { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin-top: 0.8rem; }
+.ec-kpi li { border: 1px solid #3d6f90; padding: 0.2rem 0.45rem; font-size: 0.75rem; }
+
+.ec-certs { display: grid; gap: 0.6rem; margin-top: 0.6rem; }
+@media (min-width: 700px) { .ec-certs { grid-template-columns: repeat(3, 1fr); } }
+.ec-certs article { background: #fff; border-top: 4px solid var(--ed-accent); padding: 0.9rem; box-shadow: 0 1px 0 #c9dde9; }
+.ec-certs h3 { font-size: 1rem; }
+
+.ec-job { background: #fff; border: 1px solid #c9dde9; padding: 0.9rem 1rem; margin-top: 0.6rem; }
+.ec-job header p { font-size: 0.78rem; color: var(--ed-accent); }
+.ec-job ul { padding-left: 1.1rem; font-size: 0.88rem; color: #2f4a5e; }
+
+.ec h2 { font-size: 1.05rem; }

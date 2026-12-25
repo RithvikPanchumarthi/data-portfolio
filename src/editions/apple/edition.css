@@ -1,0 +1,199 @@
+.apl {
+  --apl-blue: #0071e3;
+  background: #fff;
+  color: #000;
+  overflow-x: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Inter, sans-serif;
+  min-width: 0;
+}
+
+.apl main {
+  min-width: 0;
+}
+
+.apl section,
+.apl footer {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem;
+}
+
+.apl__keynote {
+  text-align: center;
+  padding: 4.5rem 1.25rem 3.5rem;
+}
+
+.apl__mark {
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto 1.25rem;
+  display: block;
+}
+
+.apl__kicker {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: #515154;
+}
+
+.apl h1 {
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  letter-spacing: -0.045em;
+  font-weight: 600;
+  margin: 0 auto 1rem;
+  max-width: 18ch;
+  line-height: 1.05;
+}
+
+.apl__lead {
+  margin: 0 auto 1.25rem;
+  max-width: 38rem;
+  color: #1d1d1f;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.apl__link {
+  color: var(--apl-blue);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.apl__link:focus-visible {
+  outline: 2px solid var(--apl-blue);
+  outline-offset: 3px;
+}
+
+.apl__bento-band {
+  background: #f5f5f7;
+  max-width: none;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+.apl__bento {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.apl__tile {
+  text-align: left;
+  border: 1px solid #e8e8ed;
+  background: #fff;
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  min-height: 9rem;
+  cursor: pointer;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+}
+
+.apl__tile span {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6e6e73;
+  margin-bottom: 0.4rem;
+}
+
+.apl__tile strong {
+  display: block;
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+}
+
+.apl__tile p {
+  margin: 0;
+  color: #424245;
+  font-size: 0.92rem;
+}
+
+.apl__tile.is-on {
+  box-shadow: 0 0 0 2px var(--apl-blue);
+}
+
+.apl__tile:focus-visible {
+  outline: 2px solid var(--apl-blue);
+  outline-offset: 2px;
+}
+
+.apl__inspect {
+  max-width: 72rem;
+  margin: 1rem auto 0;
+  background: #fff;
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+}
+
+.apl__inspect h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.apl__obsidian {
+  background: #000;
+  color: #fff;
+  max-width: none;
+}
+
+.apl__obsidian .apl__kicker {
+  color: #a1a1a6;
+}
+
+.apl__obsidian ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  max-width: 72rem;
+}
+
+.apl__obsidian li {
+  border: 1px solid #333;
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-family: ui-monospace, 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+}
+
+.apl footer {
+  color: #515154;
+  font-size: 0.78rem;
+  padding-bottom: 3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apl *,
+  .apl *::before,
+  .apl *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (min-width: 900px) {
+  .apl__bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .apl__tile--wide {
+    grid-column: span 2;
+  }
+
+  .apl__tile--tall {
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 639px) {
+  .apl__bento {
+    grid-template-columns: 1fr;
+  }
+}

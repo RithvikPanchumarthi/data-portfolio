@@ -1,0 +1,142 @@
+.ed-bb {
+  --ed-bg: #0a2f86;
+  --ed-fg: #fff;
+  --ed-accent: #fff200;
+  --ed-on-accent: #04163f;
+  --ed-line: rgba(255, 242, 0, 0.35);
+  background: #0a2f86;
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.bb-hero {
+  padding: 2.4rem 1.25rem 1.5rem;
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+.bb-hero h1 {
+  font-size: clamp(2.2rem, 6vw, 4.2rem);
+  letter-spacing: -0.035em;
+  margin: 0.35rem 0;
+  max-width: 16ch;
+}
+
+.bb-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.bb-tag {
+  background: #fff200;
+  color: #04163f;
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 0.35rem 0.55rem;
+  transform: rotate(-2deg);
+}
+
+.bb-sheets {
+  display: grid;
+  gap: 1rem;
+  padding: 0 1.25rem 2rem;
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 900px) {
+  .bb-sheets {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.bb-sheet {
+  background: #04163f;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 1.2rem 1.15rem 1.4rem;
+}
+
+.bb-sheet h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1.35rem;
+}
+
+.bb-row {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.6rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.92rem;
+}
+
+.bb-row dt {
+  margin: 0;
+  color: #fff200;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bb-row dd {
+  margin: 0;
+}
+
+.bb-certs {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.bb-cert {
+  background: #fff;
+  color: #04163f;
+  padding: 0.85rem 0.9rem;
+}
+
+.bb-cert strong {
+  display: block;
+}
+
+.bb-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0 1.25rem 3rem;
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+.bb-skills span {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 0.35rem 0.55rem;
+  font-size: 0.78rem;
+}
+
+.bb-compare {
+  padding: 0 1.25rem 2.5rem;
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+.bb-compare h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.ed-bb :focus-visible {
+  outline: 2px solid #fff200;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-bb *,
+  .ed-bb *::before,
+  .ed-bb *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,235 @@
+.jamf {
+  --jamf-ink: #1d1d1f;
+  --jamf-muted: #6e6e73;
+  --jamf-line: #d2d2d7;
+  --jamf-card: #ffffff;
+  min-height: 100vh;
+  background: #f5f5f7;
+  color: var(--jamf-ink);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.jamf a {
+  color: var(--jamf-ink);
+}
+
+.jamf a:focus-visible,
+.jamf button:focus-visible {
+  outline: 2px solid var(--jamf-ink);
+  outline-offset: 3px;
+}
+
+.jamf-chrome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1.15rem;
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid var(--jamf-line);
+  backdrop-filter: blur(12px);
+}
+
+.jamf-chrome__left {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.jamf .ed-mark {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.45rem;
+  background: var(--jamf-ink);
+  color: #fff;
+  font-weight: 600;
+}
+
+.jamf-kicker {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--jamf-muted);
+  margin: 0;
+}
+
+.jamf-title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.jamf-status {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--jamf-muted);
+  margin: 0;
+}
+
+.jamf-shell {
+  display: grid;
+  grid-template-columns: 14.5rem 1fr;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.jamf-side {
+  padding: 1.1rem 1rem 2rem;
+  border-right: 1px solid var(--jamf-line);
+}
+
+.jamf-side p {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--jamf-muted);
+  margin: 0 0 0.7rem;
+}
+
+.jamf-side ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.jamf-side li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  padding: 0.38rem 0;
+}
+
+.jamf-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #34c759;
+}
+
+.jamf-main {
+  padding: 1.25rem 1.2rem 3rem;
+}
+
+.jamf .ed-banner {
+  font-size: 0.84rem;
+  color: var(--jamf-muted);
+  max-width: 44rem;
+}
+
+.jamf-main h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: -0.04em;
+  margin: 0.7rem 0 0.15rem;
+}
+
+.jamf-role,
+.jamf-pitch,
+.jamf-ia p,
+.jamf-tags p,
+.jamf-stack p,
+.jamf-stack li {
+  color: var(--jamf-muted);
+}
+
+.jamf-ia,
+.jamf-tags,
+.jamf-stack {
+  background: var(--jamf-card);
+  border: 1px solid var(--jamf-line);
+  border-radius: 1rem;
+  padding: 1rem 1.1rem 1.15rem;
+  margin-top: 1rem;
+}
+
+.jamf-ia h2,
+.jamf-tags h2,
+.jamf-stack h2 {
+  font-size: 1.05rem;
+  margin: 0 0 0.45rem;
+}
+
+.jamf-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.jamf-tag-row button {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  min-height: 2.2rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--jamf-line);
+  background: #f5f5f7;
+  color: var(--jamf-ink);
+  padding: 0.2rem 0.55rem;
+  cursor: pointer;
+}
+
+.jamf-tag-row button.is-on {
+  background: var(--jamf-ink);
+  color: #fff;
+  border-color: var(--jamf-ink);
+}
+
+.jamf pre {
+  margin: 0 0 0.7rem;
+  background: #1d1d1f;
+  color: #f5f5f7;
+  border-radius: 0.7rem;
+  padding: 0.85rem 0.95rem;
+  overflow-x: auto;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+}
+
+.jamf .ed-certs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.7rem 0 0;
+}
+
+.jamf .ed-certs li {
+  background: #f5f5f7;
+  border: 1px solid var(--jamf-line);
+  font-size: 0.74rem;
+  padding: 0.22rem 0.5rem;
+  border-radius: 0.4rem;
+}
+
+.jamf .ed-contact ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.2rem;
+  list-style: none;
+  padding: 0;
+}
+
+@media (max-width: 800px) {
+  .jamf-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .jamf-side {
+    border-right: 0;
+    border-bottom: 1px solid var(--jamf-line);
+  }
+
+  .jamf-side ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.85rem;
+  }
+
+  .jamf-chrome {
+    flex-wrap: wrap;
+  }
+}

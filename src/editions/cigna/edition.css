@@ -1,0 +1,105 @@
+.cigna {
+  --navy: #003b71;
+  --blue: #0072ce;
+  --green: #43b02a;
+  background: #f4f7fb;
+  color: var(--navy);
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+.cigna main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3.5rem;
+}
+
+.cigna__hero {
+  background: var(--navy);
+  color: #fff;
+  padding: 1.4rem 1.2rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.cigna__hero h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+}
+
+.cigna__kicker {
+  margin: 0;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  color: #9ec9ef;
+}
+
+.cigna__mark {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.cigna [role="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1rem 0;
+}
+
+.cigna [role="tab"] {
+  border: 1px solid #c5d4e4;
+  background: #fff;
+  color: var(--navy);
+  padding: 0.55rem 0.8rem;
+  font: inherit;
+  cursor: pointer;
+  min-height: 2.5rem;
+}
+
+.cigna [role="tab"][aria-selected="true"] {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+.cigna [role="tab"]:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.cigna [role="tabpanel"] {
+  background: #fff;
+  border: 1px solid #d7e2ee;
+  padding: 1.1rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.cigna__grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.cigna__tile {
+  border: 1px solid #d7e2ee;
+  padding: 0.85rem;
+  min-width: 0;
+}
+
+.cigna__tile span {
+  display: block;
+  color: var(--green);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.cigna footer {
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  color: #4a5d73;
+}

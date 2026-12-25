@@ -1,0 +1,85 @@
+.usb {
+  --ed-accent: #c8102e;
+  --ed-bg: #071428;
+  --ed-fg: #f6f7f2;
+  background: var(--ed-bg);
+  color: var(--ed-fg);
+  font-family: Inter, system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.usb a { color: var(--ed-fg); }
+.usb-shell { display: grid; }
+@media (min-width: 900px) {
+  .usb-shell { grid-template-columns: 16.5rem 1fr; min-height: 100vh; }
+}
+
+.usb-side {
+  background: #050f1f;
+  border-right: 1px solid #1c3354;
+  padding: 1.25rem 1rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.usb-brand { display: flex; gap: 0.7rem; align-items: center; }
+.usb-mark { width: 2rem; height: 2.2rem; color: var(--ed-accent); }
+.usb-word { font-weight: 800; letter-spacing: 0.2em; font-size: 0.95rem; }
+.usb-brand p:last-child { font-size: 0.7rem; color: #8fa3b8; }
+.usb-side nav { display: flex; flex-direction: column; gap: 0.15rem; }
+.usb-side nav a {
+  padding: 0.55rem 0.6rem;
+  font-size: 0.8rem;
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  color: #c5d2e0;
+}
+.usb-side nav a.is-on, .usb-side nav a:hover {
+  background: #0c1d38;
+  border-left-color: var(--ed-accent);
+  color: #fff;
+}
+.usb-side-note { margin-top: auto; font-size: 0.65rem; color: #7d93ab; line-height: 1.4; }
+
+.usb-main { padding: 1.5rem 1.25rem 3rem; }
+.usb-main section[id] { scroll-margin-top: 4.75rem; }
+.usb-top h1 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 650; margin: 0.35rem 0 0.75rem; }
+.usb-top > p:first-child { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ed-accent); }
+.usb-disclaimer { font-size: 0.82rem; color: #9eb0c3; max-width: 46rem; }
+
+.usb-cards { display: grid; gap: 0.75rem; margin: 1.5rem 0; }
+@media (min-width: 800px) { .usb-cards { grid-template-columns: repeat(3, 1fr); } }
+.usb-cards article { background: #0c1c36; border: 1px solid #1e3a5f; padding: 1rem; border-top: 3px solid var(--ed-accent); }
+.usb-cards h2 { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: #8fa3b8; }
+.usb-big { font-size: 1.25rem; font-weight: 650; margin: 0.4rem 0; }
+.usb-cards li { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.85rem; border-bottom: 1px solid #1e3a5f; padding: 0.35rem 0; }
+
+.usb-audit, .usb-vault, #rails, #career, .usb-flag { margin-top: 2rem; }
+.usb h2 { font-size: 1.15rem; }
+.usb-audit table { width: 100%; border-collapse: collapse; margin-top: 0.8rem; font-size: 0.88rem; }
+.usb-audit th, .usb-audit td { border-bottom: 1px solid #1e3a5f; padding: 0.65rem 0.4rem; text-align: left; vertical-align: top; }
+.usb-audit th[scope='row'] { color: var(--ed-accent); width: 8rem; }
+.usb-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin-top: 0.8rem; }
+.usb-chips li { border: 1px solid #c8102e; color: #fff; font-size: 0.72rem; padding: 0.25rem 0.5rem; }
+
+.usb-cert-grid { display: grid; gap: 0.7rem; margin-top: 0.8rem; }
+@media (min-width: 700px) { .usb-cert-grid { grid-template-columns: repeat(3, 1fr); } }
+.usb-cert-grid article { background: #fff; color: #071428; padding: 1rem; }
+.usb-cert-grid article p:first-child { font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ed-accent); }
+.usb-cert-grid h3 { font-size: 1.05rem; margin: 0.3rem 0; }
+
+.usb-rails { display: grid; gap: 0.5rem; margin: 0.8rem 0 1.2rem; }
+.usb-rails div { display: grid; grid-template-columns: 8rem 1fr; gap: 0.75rem; background: #0c1c36; padding: 0.7rem; }
+.usb-rails dt { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ed-accent); }
+@media (max-width: 639px) { .usb-rails div { grid-template-columns: 1fr; } }
+
+.usb-gates { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+.usb-gates li { border-left: 4px solid var(--ed-accent); padding: 0.6rem 0.8rem; background: #0c1c36; }
+.usb-gates em { display: block; font-style: normal; font-size: 0.72rem; color: #8fa3b8; margin-top: 0.3rem; }
+
+.usb-job { border-bottom: 1px solid #1e3a5f; padding: 1rem 0; }
+.usb-job header p { font-size: 0.8rem; color: #8fa3b8; }
+.usb-job ul { margin-top: 0.5rem; padding-left: 1.1rem; font-size: 0.9rem; color: #d5deea; }
+
+.usb-flag { background: #0c1c36; padding: 1rem; border: 1px solid #1e3a5f; }
+.usb-flag p { line-height: 1.6; font-size: 0.92rem; }

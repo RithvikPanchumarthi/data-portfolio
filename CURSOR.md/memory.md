@@ -3,7 +3,7 @@
 
 Durable context for Cursor agents. **Read this at session start. Update it after meaningful work.** Prefer facts written here over chat memory or guesses.
 
-Last updated: 2026-12-23
+Last updated: 2026-12-25
 
 ## Ground truth (do not invent)
 
@@ -16,12 +16,13 @@ Last updated: 2026-12-23
 | Local URL | Vite default http://localhost:5173/data-portfolio/. On the owner's machine this clone uses **5174** because a sibling clone holds 5173. Cloud sessions use 5173. The Claude desktop preview (`.claude/launch.json`) is pinned to **5180** (`--strictPort`). |
 | Theme | Cream-light editorial (warm cream page, charcoal type, pale yellow accent). Bebas Neue + Inter + IBM Plex Mono (SQL) + Figtree (Elias). Tokens in `src/index.css`. Elias hero keeps `--color-ea-*` orange/ink. No `ThemeToggle`. Dual **view** toggle (Workbench \| Editorial) is not dark mode. |
 | Views | Default `workbench`. Query `?view=workbench\|editorial` wins, then `localStorage` `portfolio_view_mode`, then workbench. Toggle labels in `site.views`. `history.replaceState` keeps shared hashes. Editorial is `React.lazy`. Only the active view mounts an `<h1>`. |
+| Company editions | Optional recruiter skins via `?company=<slug>` (lazy UI) and `?company=all` (directory). Registry: `src/editions/registry.js` (`import.meta.glob` of 60 plugin folders). Unofficial showcases, typographic marks only, facts from `portfolioData`. Chrome copy in `site.editions`. Add companies with `npm run new:edition`. Directory: search + 7 category pills (`role="tablist"`) + Twin Cities / MN HQ (`MN` or `Minnesota` in HQ, `aria-pressed`). Copy Recruiter Link / Outreach Note / Share Pack (offline SVG QR + Direct Link, LinkedIn DM, Recruiter Email). Export CSV (60) downloads `rithvik-company-editions.csv`. `document.title` and meta description follow `?company=` (restore default on `/`). Print / Save PDF via `@media print` (share pack hidden). Headers show **Company Editions (N)** from `listEditions().length`. QA: `npm run verify:editions` (landmarks, images, `meta.js` schema, 0 console errors). CI: `.github/workflows/verify-editions.yml` on PR/push when editions, scripts, `App.jsx`, or `package.json` change. |
 | Pipelines | Workbench: `#workbench` 3-pane console (DAG + conceptual Silver DDL for 7 entities + 4 quality gates) with `#pipelines` alias. Editorial: `PipelineArchitecture.jsx` tabs plus Silver entity chips (`entity`, `address`, `phone`, `claim`, `policy`, `risk`, `coverage`). Same `portfolioData.pipelines`. No Fabric / AutoSys. Tokens `--bronze` / `--silver` / `--gold`. |
 | SEO / previews | `index.html`: title “Rithvik Panchumarthi \| Senior Data Engineer”, JSON-LD `Person`, canonical, Open Graph + Twitter tags, `public/og-image.png`, `public/favicon.svg` as `href="/favicon.svg"`. |
 | Hero | Workbench: sticky `WorkbenchHeader` H1 (name + Senior Data Engineer) + medallion console. Editorial: Elias author hero (`site.eliasHero`) with Curi/Databricks intro; sticky chrome holds the view toggle. Portrait off. |
 | Header | Workbench sticky header (H1 + ViewToggle + `site.header.nav`). Editorial sticky chrome (name + ViewToggle) above the Elias navbar. |
 | Intro | `PoolIntro` / `lazy-float-pool` are **not** on the landing path in either view, so `#projects` / `#contact` exist on first paint. |
-| Chat widget | `ChatWidget.jsx` lazy-loaded from `App.jsx`: `aria-modal="true"` + focus trap. Answers via `askRithvik.js` / `knowledge.json`. Copy in `site.chat`. |
+| Chat widget | `ChatWidget.jsx` lazy-loaded from `App.jsx`: `aria-modal="true"` + focus trap. Answers via `askRithvik.js` / `knowledge.json`. Copy in `site.chat`. On `?company=<slug>` editions the launcher is **Ask about Rithvik × [Company]** (accent ring, print-hidden) with 3 meta-derived chips; fit answers cite edition highlights plus verified Curi / Databricks / Martian / cert facts and never claim employment at the named company. Default `/` chat is unchanged. |
 | Motion | `framer-motion` 11 is in the lazy Chat and Editorial chunks, not the Workbench main bundle. Grain overlay in `GrainOverlay.jsx`. Reveal is CSS. |
 | Project data | Array order = display order. Featured (capped at four): **9, 7, 4, 2** (Martian Dynamics, Snowflake, Tableau campaign analytics, Advanced SQL). Martian Dynamics (9) is the Frontier I 8-agent platform (FSB / Jade Kitchen demo domain; no public repo URL). Snowflake (7) and Martian Dynamics (9) have `architecture` diagrams. |
 | Contact | Formspree `https://formspree.io/f/xgvlranb` in `portfolioData.site.contact.formspreeUrl`; analytics GA `G-HSZSSRQ2ST`, Clarity `s37la0ur19` in `index.html`. Form errors appear only after interaction (CSS `:user-invalid`, messages in `site.contact.fields.*.error`, `--destructive` token); `useUserInvalidAria` in `Contact.jsx` syncs `aria-invalid` / `aria-describedby` and announces via one polite live region. Submit sends a `_gotcha` honeypot field (Formspree spam filter). |
@@ -39,12 +40,63 @@ Last updated: 2026-12-23
 
 - Content is `src/data/portfolioData.js` (`portfolioData`, `hasExperience`). Split files `profile.js`, `projects.js`, `pipelines.js`, `learning.js`, and `aiStats.js` are gone. `github.json` and `logos.js` remain.
 - Deploy is GitHub Actions only. `netlify.toml` and the `gh-pages` script/devDependency are gone. `deploy.yml` is unchanged.
-- PRs #3–#30 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro; 2026-12-03: #20 chat widget, deploy incl. the “Build chat knowledge” step succeeded; #22 Projects UI polish, deploy succeeded and the live bundle has the new labels; #24 Contact polish, deploy succeeded and the live bundle has the new form copy; #26 Pipelines tabs, deploy succeeded and the live bundle has the new tablist label; 2026-12-23: #30 unified Workbench | Editorial toggle, merge commit `827c4be`, live at https://rithvikpanchumarthi.github.io/data-portfolio/). PRs #28 and #29 were closed unmerged (superseded by #30).
+- PRs #3–#31 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro; 2026-12-03: #20 chat widget, deploy incl. the “Build chat knowledge” step succeeded; #22 Projects UI polish, deploy succeeded and the live bundle has the new labels; #24 Contact polish, deploy succeeded and the live bundle has the new form copy; #26 Pipelines tabs, deploy succeeded and the live bundle has the new tablist label; 2026-12-23: #30 unified Workbench | Editorial toggle, merge commit `827c4be`, live at https://rithvikpanchumarthi.github.io/data-portfolio/; 2026-12-23: #31 no-em-dash copy + verified project `highlights`). PRs #28 and #29 were closed unmerged (superseded by #30).
 - Dual view is live on `main`. Default Workbench; Editorial lazy.
+- Company Editions: 60 plugin folders, recruiter toolkit, Share Pack, CSV export, CI `verify-editions.yml`, edition-aware chat. Live on `cursor/final-editions-rc-2d2e` (PR #51). `portfolioData.js` keeps PR #31 highlights and no-em-dash Frontier I copy plus `site.editions` / `site.chat.edition`. Do not merge editions PRs unless the owner asks.
 - The remote `claude` and `claude-cloud-session` branches are gone (2026-11-18: only `main` on origin), so `claude/*` branch names work again.
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2026-12-25 — [Cursor] Merge main (PR #31) into editions RC
+
+- Merged `origin/main` into `cursor/final-editions-rc-2d2e` (no rebase, no force-push). Kept PR #31 no-em-dash Martian/project `highlights` and regenerated knowledge. Kept `site.chat.edition`, Share Pack, CI/a11y, 60 editions. Shared chrome/chat strings have no U+2014. Owner-only merge of PR #51, retarget base to `main`.
+
+### 2026-12-24 — [Cursor] Final all-in-one editions RC
+
+- New branch `cursor/final-editions-rc-2d2e` off `cursor/unified-60-editions-a0b6`. Merged Upgrade A `origin/cursor/editions-ci-a11y-ce74` (PR #48), Upgrade B `origin/cursor/recruiter-share-pack-e2f1` (PR #49), Upgrade C `origin/cursor/edition-aware-chat-8e68` (PR #50). Did not touch those PR branches, `main`, or rebase.
+- Integration: kept a11y print `aria-label` with Share Pack in `EditionChrome`. Share Pack modal now `createPortal`s to `document.body` so sticky chrome `backdrop-filter` does not clip the QR dialog.
+- QA: `npm run build` (main JS **92.07 KB gzip**, Editorial **24.18 KB gzip**, ChatWidget **37.38 KB gzip**, SharePackModal **11.07 KB gzip**). `verify:editions` **60/60 PASS** at 1440 and 390. `verify:edition-chat` pass (60 logic + tesla/medtronic/databricks/target/xai at 1440 and 390). Headless: titles for `/`, `?company=tesla`, `?company=all`; CSV 60 rows; SVG QR + Direct Link / LinkedIn DM / Recruiter Email + QR download; 390 Tesla overflow 0. Frontier I Martian Dynamics copy intact. Owner-only merge. Target `cursor/dual-view-toggle-a82c`.
+
+### 2026-12-24 — [Cursor] Edition-aware AI recruiter chat (Upgrade C)
+
+- On `cursor/edition-aware-chat-8e68` off unified 60 editions. `ChatWidget` receives edition `meta` from `App.jsx` only when `kind === 'edition'`. Default `/` and `?company=all` keep the original greeting, chips, and retrieval.
+- Starter chips and fit answers come from `src/utils/editionChat.js` using edition `slug/name/hq/industry/tagline/description/highlights` plus verified `portfolioData` / `knowledge.json` (Curi Databricks medallion, quality gates, Snowflake, Martian Dynamics, DP-203/DP-900/DP-600). Affiliation note is mandatory. No invented employment or metrics.
+- Launcher label `Ask about Rithvik × [Company]`, accent ring, `print:hidden` plus existing `.chat-widget` print hide. QA: `npm run verify:edition-chat` (60 logic checks + tesla/medtronic/databricks/target/xai at 1440 and 390).
+
+### 2026-12-24 — [Cursor] Recruiter Share Pack (Upgrade B)
+
+- Share Pack modal (`SharePackModal.jsx`): offline SVG QR via `qrcode` (no image APIs), Direct Link / LinkedIn DM / Recruiter Email copy tabs, Download QR SVG. Facts from Curi Databricks, 5+ yrs ETL/ELT (Aarleo Mar 2019 onward), DP-203/DP-600/DP-900, Minneapolis MN, unofficial homage. Button in edition chrome and on directory cards; hidden in print. Modal chunk **11.06 KB gzip**.
+- Dynamic `document.title` and meta description for `?company=<slug>`, `?company=all`, restored on default `/`.
+- Directory **Export CSV (60)** writes `rithvik-company-editions.csv`. `npm run build` then `verify:editions`: **60/60**. Headless Chrome 1440 and 390: titles, QR `<svg>`, copy tabs, QR download, CSV 60 rows, 0 console errors, 0 overflow. Did not push `main` or merge. Main JS **91.33 KB gzip**.
+
+### 2026-12-24 — [Cursor] Editions CI workflow + WCAG / keyboard polish
+
+- Added `.github/workflows/verify-editions.yml` (Node 18, npm cache, Playwright Chromium if system Chrome is missing, `npm run build`, `npm run verify:editions`) on PR/push for `src/editions/**`, `scripts/**`, `src/App.jsx`, `package.json`. Did not change `deploy.yml` or `ci.yml`. Did not push `main`.
+- Switcher/directory: `:focus-visible` outlines, combobox search with `aria-expanded` / `aria-controls`, native select `aria-label`, directory industry pills as `role="tablist"` with arrow keys, MN HQ stays `aria-pressed`. Shared `src/editions/a11y.js`. `prefers-reduced-motion` on chrome, directory, and site-wide.
+- Flagship editions (tesla, databricks, unitedhealth-group, medtronic, target, best-buy, xai, nvidia, apple, palantir): tablists/keyboard where interactive, contrast bumps on dark/light kickers and badges. `EditionFrame` main id is `#main-content`.
+- `verify-editions.mjs` now imports each `meta.js` and requires `slug`, `name`, `hq`, `industry`, `accent`, `tagline`; asserts `<main>` or landmark, no broken/missing-alt `<img>`, 0 console/page errors. Playwright Chromium path is discovered if present.
+- `npm run build` then verify: **60/60 PASS** at 1440 and 390. Main JS **90.00 KB gzip**. Branch `cursor/editions-ci-a11y-ce74` off `cursor/unified-60-editions-a0b6`. Owner merges.
+
+### 2026-12-24 — [Cursor] Unified 60 company editions + QA suite
+
+- Combined Batch 1 (already on recruiter-toolkit) with 55 plugin folders from 11 remote batch branches onto `cursor/unified-60-editions-a0b6`. Did not touch those batch branches or `main`. Shared helpers reconciled (`kit.jsx`, `fromPortfolio.js`, `EditionFrame`, `EditionSwitcherBar` wrapping `EditionChrome`) so mixed batch imports resolve.
+- Directory pills collapsed to 7 categories. MN HQ filter matches `MN` or `Minnesota` in `meta.hq`. Headers link to `?company=all` as **Company Editions (60)**. App wraps every edition with searchable grouped switcher chrome (inner bars no-op when hosted).
+- Added `npm run verify:editions` (`scripts/verify-editions.mjs`). `npm run build` then verify: **60/60** pass at 1440 and 390 (1 h1, no overflow, banner, 0 console/page errors). Directory cards 60, MN filter, Tesla search OK.
+- Build: main JS **89.87 KB gzip** (shared chrome + registry), Editorial **24.18 KB gzip**, ChatWidget **34.96 KB gzip**. Per-edition JS chunks ~0.9–2.5 KB gzip. Catalog in `src/editions/README.md`. `portfolioData.js` not edited.
+
+### 2026-12-24 — [Cursor] Recruiter toolkit and edition scaffolder
+
+- Added `scripts/create-edition.mjs` / `npm run new:edition` (`--slug`, `--name`, `--hq`, `--industry`, `--accent`, `--tagline`, `--dry-run`). Writes `src/editions/<slug>/{meta.js,index.jsx}` for `import.meta.glob`. Temporary `qa-tmp` scaffold + `npm run build` succeeded; temp folder removed.
+- Directory (`?company=all`): search by name/HQ/industry, industry pills, Twin Cities / MN HQ toggle, Copy Recruiter Link (live `https://rithvikpanchumarthi.github.io/data-portfolio/?company=<slug>`), Copy Outreach Note from verified Curi / cert facts.
+- Edition switcher: Print / Save PDF. `@media print` hides chrome, chat, and the contact form.
+- Batch 1 folders unchanged. Docs: `src/editions/README.md`.
+
+### 2026-12-24 — [Cursor] Company Editions framework + Batch 1
+
+- Added extensible plugin registry (`import.meta.glob` lazy `index.jsx`, eager `meta.js`), `?company=` routing, directory at `?company=all`, header Editions button, and per-edition switcher chrome.
+- Batch 1: tesla (lineup bands), carvana (vending finder), mercedes-benz (obsidian showroom), target (merchandising grid), best-buy (spec sheets). Copy from `portfolioData` only. No official logos.
+- `npm run build` clean. Edition UI chunks ~1–1.4 KB gzip each. Headless Chrome 1440 and 390: 1 h1, no overflow, no console errors; Tesla Model Y maps to Snowflake; Carvana Analytics filter maps to Campaign Analytics.
 
 ### 2026-12-23 [Cursor] No em dashes, verified project bullets, record PR #30
 

@@ -1,0 +1,172 @@
+.ford {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.ford main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3.5rem;
+  min-width: 0;
+}
+
+.ford__hero {
+  border-bottom: 4px solid #003478;
+  padding-bottom: 1.25rem;
+}
+
+.ford__mark {
+  width: 5.5rem;
+  height: 2.25rem;
+  display: block;
+}
+
+.ford__kicker,
+.ford__hq,
+.ford__badge {
+  margin: 0.65rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #003478;
+}
+
+.ford h1,
+.ford h2 {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 0.04em;
+  margin: 0.35rem 0;
+  font-weight: 400;
+}
+
+.ford h1 {
+  font-size: clamp(1.85rem, 5vw, 3.2rem);
+  color: #003478;
+  line-height: 0.95;
+}
+
+.ford__lead,
+.ford__drive {
+  color: #334155;
+  max-width: 46rem;
+}
+
+.ford__trim {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0 1rem;
+}
+
+.ford__trim button,
+.ford__car {
+  font: inherit;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.ford__trim button {
+  border: 1px solid #003478;
+  background: #ffffff;
+  color: #003478;
+  padding: 0.45rem 0.8rem;
+  min-height: 2.5rem;
+  display: grid;
+  gap: 0.1rem;
+  text-align: left;
+}
+
+.ford__trim button span {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ford__trim button.is-on,
+.ford__car.is-on {
+  background: #003478;
+  color: #ffffff;
+}
+
+.ford__lot {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.75rem;
+}
+
+.ford__car {
+  border: 1px solid #e5e7eb;
+  background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%);
+  padding: 1rem;
+  text-align: left;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.ford__car em {
+  font-style: normal;
+  font-size: 0.8rem;
+  color: inherit;
+  opacity: 0.8;
+}
+
+.ford__silhouette {
+  display: block;
+  height: 2.4rem;
+  background:
+    linear-gradient(#003478, #003478) 12% 70% / 18% 8% no-repeat,
+    linear-gradient(#003478, #003478) 70% 70% / 18% 8% no-repeat,
+    linear-gradient(#003478, #003478) 20% 40% / 62% 28% no-repeat;
+  opacity: 0.85;
+}
+
+.ford__sheet {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+}
+
+.ford table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+}
+
+.ford caption {
+  text-align: left;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #003478;
+  padding-bottom: 0.4rem;
+}
+
+.ford th,
+.ford td {
+  border-top: 1px solid #e5e7eb;
+  padding: 0.55rem 0.4rem;
+  text-align: left;
+  vertical-align: top;
+  word-break: break-word;
+}
+
+.ford th {
+  width: 8.5rem;
+  color: #003478;
+  font-size: 0.8rem;
+}
+
+.ford footer {
+  margin-top: 2rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.ford button:focus-visible {
+  outline: 2px solid #003478;
+  outline-offset: 2px;
+}

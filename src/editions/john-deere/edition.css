@@ -1,0 +1,99 @@
+.deere {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #fafbf9;
+  color: #1a2e16;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.deere main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3.5rem;
+  min-width: 0;
+}
+
+.deere__mark {
+  width: 2.4rem;
+  height: 2.8rem;
+}
+
+.deere__kicker,
+.deere__meta {
+  margin: 0.55rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #367C2B;
+}
+
+.deere h1 {
+  font-size: clamp(1.7rem, 4.2vw, 2.7rem);
+  margin: 0.35rem 0;
+  color: #367C2B;
+}
+
+.deere__hero p {
+  max-width: 44rem;
+}
+
+.deere__views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.1rem 0;
+}
+
+.deere__views button {
+  font: inherit;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.85rem;
+  border: 2px solid #367C2B;
+  background: transparent;
+  color: #367C2B;
+  cursor: pointer;
+}
+
+.deere__views .is-on {
+  background: #367C2B;
+  color: #ffde00;
+}
+
+.deere__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+}
+
+.deere article {
+  background: #ffffff;
+  border: 1px solid #d7e3d3;
+  padding: 0.9rem;
+  min-width: 0;
+}
+
+.deere h3 {
+  margin: 0 0 0.4rem;
+  color: #367C2B;
+}
+
+.deere article p {
+  margin: 0;
+}
+
+.deere__tech {
+  margin-top: 0.55rem !important;
+  font-size: 0.75rem;
+  color: #4d7c1f;
+}
+
+.deere footer {
+  margin-top: 1.75rem;
+  font-size: 0.75rem;
+  color: #5b6b57;
+}
+
+.deere button:focus-visible {
+  outline: 2px solid #ffde00;
+  outline-offset: 2px;
+}

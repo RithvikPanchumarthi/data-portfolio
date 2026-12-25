@@ -1,0 +1,115 @@
+/* Shared layout for CLI-scaffolded editions. Custom company CSS can replace this import. */
+
+.ed-scaffold {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--ed-bg, #111);
+  color: var(--ed-fg, #f4f1ea);
+}
+
+.ed-scaffold main {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
+.ed-sc-hero {
+  padding: 2.4rem 0 1.6rem;
+}
+
+.ed-sc-kicker,
+.ed-sc-meta {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  margin: 0 0 0.75rem;
+}
+
+.ed-sc-hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.4rem, 7vw, 4.6rem);
+  letter-spacing: 0.02em;
+  line-height: 0.92;
+  margin: 0 0 0.85rem;
+}
+
+.ed-sc-lede {
+  max-width: 42rem;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.ed-sc-section {
+  padding: 1.4rem 0 1.6rem;
+  border-top: 1px solid var(--ed-line, rgba(255, 255, 255, 0.16));
+}
+
+.ed-sc-section h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.7rem;
+}
+
+.ed-sc-section ul {
+  margin: 0.6rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.ed-sc-grid {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 800px) {
+  .ed-sc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ed-sc-grid article {
+  border: 1px solid var(--ed-line, rgba(255, 255, 255, 0.16));
+  padding: 0.95rem 1rem;
+}
+
+.ed-sc-grid h3,
+.ed-sc-stages h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.ed-sc-grid p,
+.ed-sc-stages p {
+  margin: 0;
+  font-size: 0.92rem;
+  opacity: 0.88;
+}
+
+.ed-sc-stages {
+  list-style: none;
+  padding: 0;
+  margin: 0.85rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 800px) {
+  .ed-sc-stages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.ed-sc-certs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0;
+}
+
+.ed-sc-certs li {
+  border: 1px solid var(--ed-line, rgba(255, 255, 255, 0.16));
+  padding: 0.4rem 0.65rem;
+  font-size: 0.85rem;
+}

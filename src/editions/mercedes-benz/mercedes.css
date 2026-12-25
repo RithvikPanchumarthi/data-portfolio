@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap');
+
+.ed-mb {
+  --ed-bg: #0b0c0e;
+  --ed-fg: #eeeae2;
+  --ed-accent: #c9c4b8;
+  --ed-on-accent: #0b0c0e;
+  --ed-line: rgba(201, 196, 184, 0.35);
+  background: #0b0c0e;
+  color: #eeeae2;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.ed-mb h1,
+.ed-mb h2,
+.ed-mb h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+}
+
+.mb-hero {
+  padding: 4.5rem 1.25rem 3rem;
+  text-align: center;
+  border-bottom: 1px solid var(--ed-line);
+}
+
+.mb-star {
+  width: 3.2rem;
+  height: 3.2rem;
+  margin: 0 auto 1.2rem;
+  border: 1px solid #c9c4b8;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  letter-spacing: 0.2em;
+  font-size: 0.7rem;
+}
+
+.mb-hero h1 {
+  font-size: clamp(2.4rem, 7vw, 5.2rem);
+  margin: 0.3rem 0;
+  letter-spacing: -0.02em;
+}
+
+.mb-hero p {
+  max-width: 38rem;
+  margin: 0.7rem auto 0;
+  color: #cfc9bd;
+}
+
+.mb-gallery {
+  display: grid;
+  gap: 0;
+}
+
+@media (min-width: 900px) {
+  .mb-gallery {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+.mb-flagship,
+.mb-side {
+  padding: 2rem 1.25rem;
+  border-bottom: 1px solid var(--ed-line);
+}
+
+@media (min-width: 900px) {
+  .mb-side {
+    border-left: 1px solid var(--ed-line);
+    border-bottom: 1px solid var(--ed-line);
+  }
+}
+
+.mb-kicker {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #c9c4b8;
+}
+
+.mb-flagship h2 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  margin: 0.4rem 0 0.8rem;
+}
+
+.mb-tele {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.mb-tele article {
+  border-top: 1px solid var(--ed-line);
+  padding-top: 0.75rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+@media (min-width: 700px) {
+  .mb-tele {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.mb-chip {
+  font-size: 0.78rem;
+  color: #d7d1c5;
+}
+
+.mb-roles {
+  padding: 2.2rem 1.25rem 3rem;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.mb-roles ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.mb-roles li {
+  border-top: 1px solid var(--ed-line);
+  padding: 1rem 0;
+}
+
+.mb-roles h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.4rem;
+}

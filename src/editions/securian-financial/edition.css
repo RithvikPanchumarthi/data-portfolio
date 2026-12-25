@@ -1,0 +1,80 @@
+.sec {
+  --ed-accent: #1f5c45;
+  --ed-slate: #5b6770;
+  --ed-bg: #f7f8f4;
+  --ed-fg: #1c2420;
+  background: var(--ed-bg);
+  color: var(--ed-fg);
+  font-family: Inter, system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.sec a { color: var(--ed-accent); }
+.sec-shell { max-width: 74rem; margin: 0 auto; padding: 1.1rem 1rem 3rem; }
+
+.sec-hero {
+  background: #16392c;
+  color: #f7f8f4;
+  padding: 1.5rem 1.25rem 1.7rem;
+}
+.sec-hero-row { display: flex; gap: 0.85rem; align-items: center; }
+.sec-mark { width: 2.2rem; height: 2.4rem; color: #d5e8dc; }
+.sec-kicker { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: #b7cfc3; }
+.sec h1 { font-size: clamp(1.7rem, 4.2vw, 2.7rem); font-weight: 700; letter-spacing: -0.03em; margin: 0.7rem 0 0.5rem; }
+.sec-hero > p { max-width: 48rem; color: #dce7e1; font-size: 0.92rem; line-height: 1.6; }
+
+.sec-life {
+  display: grid;
+  gap: 0;
+  margin-top: 1rem;
+  border: 1px solid #c9d3cc;
+  background: #fff;
+}
+@media (min-width: 900px) { .sec-life { grid-template-columns: 16rem 1fr; } }
+.sec-life-nav { background: #1c2420; color: #f7f8f4; display: flex; flex-direction: column; }
+.sec-life-nav button {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  background: transparent;
+  color: inherit;
+  border-bottom: 1px solid #314039;
+  font-size: 0.85rem;
+}
+.sec-life-nav button.is-on { background: #1f5c45; }
+.sec-life-panel { padding: 1.1rem 1.15rem; }
+.sec-life-panel h2 { font-size: 1.15rem; }
+.sec-life-panel { overflow-x: auto; max-width: 100%; }
+.sec-life-panel table { width: 100%; border-collapse: collapse; margin-top: 0.7rem; font-size: 0.82rem; }
+.sec-life-panel th, .sec-life-panel td { border-bottom: 1px solid #e2e8e4; padding: 0.4rem 0.35rem; text-align: left; }
+.sec-life-panel th { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--ed-accent); }
+
+.sec-schema { margin-top: 1.1rem; background: #fff; border: 1px solid #c9d3cc; padding: 1.1rem; }
+.sec-schema h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.1em; }
+.sec-stars { display: grid; gap: 0.7rem; margin-top: 0.8rem; }
+@media (min-width: 800px) { .sec-stars { grid-template-columns: 1fr 1fr; } }
+.sec-stars article { border: 1px solid #d5ddd8; padding: 0.85rem; }
+.sec-stars h3 { font-family: 'IBM Plex Mono', monospace; font-size: 0.82rem; color: var(--ed-accent); }
+.sec-stars p { font-size: 0.82rem; color: var(--ed-slate); margin-top: 0.35rem; }
+
+.sec-etl { margin-top: 1.1rem; display: grid; gap: 0.6rem; }
+@media (min-width: 800px) { .sec-etl { grid-template-columns: repeat(5, 1fr); } }
+.sec-etl article { background: #fff; border-top: 4px solid var(--ed-accent); padding: 0.8rem; min-width: 0; }
+.sec-etl article[data-tone='bronze'] { border-top-color: #b87333; }
+.sec-etl article[data-tone='silver'] { border-top-color: #8a97a6; }
+.sec-etl article[data-tone='gold'] { border-top-color: #c9a227; }
+.sec-etl h3 { font-size: 0.92rem; }
+.sec-etl p, .sec-etl li { font-size: 0.76rem; color: var(--ed-slate); }
+.sec-ents { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; color: var(--ed-accent); margin-top: 0.4rem; }
+
+.sec-risk { margin-top: 1.1rem; background: #16392c; color: #f7f8f4; padding: 1.15rem; }
+.sec-risk h2 { font-size: 1.1rem; }
+.sec-risk p { margin-top: 0.6rem; line-height: 1.65; font-size: 0.92rem; color: #dce7e1; }
+.sec-risk ul { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin-top: 0.8rem; }
+.sec-risk li { border: 1px solid #4d7a68; padding: 0.2rem 0.5rem; font-size: 0.75rem; }
+
+.sec-jobs { margin-top: 1.1rem; }
+.sec-jobs article { background: #fff; border: 1px solid #c9d3cc; padding: 0.9rem 1rem; margin-top: 0.6rem; }
+.sec-jobs h3 { font-size: 1.02rem; }
+.sec-jobs header p { font-size: 0.78rem; color: var(--ed-accent); }
+.sec-jobs ul { padding-left: 1.1rem; font-size: 0.86rem; color: var(--ed-slate); }

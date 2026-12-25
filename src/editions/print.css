@@ -1,0 +1,75 @@
+/* Recruiter dossier: hide floating chrome and avoid broken splits when Save as PDF. */
+
+.ed-print-banner {
+  display: none;
+}
+
+@media print {
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  @page {
+    margin: 0.55in;
+  }
+
+  .ed-print-banner {
+    display: block;
+    margin: 0 0 1rem;
+    padding: 0 0 0.75rem;
+    border-bottom: 1px solid currentColor;
+  }
+
+  .ed-print-banner p {
+    margin: 0 0 0.25rem;
+    font-size: 11pt;
+  }
+
+  .ed-print-url {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 9pt;
+    word-break: break-all;
+  }
+
+  .ed-chrome,
+  .editions-entry,
+  .ed-share-pack,
+  .ed-share-trigger,
+  .ed-csv-export,
+  .grain-overlay,
+  .chat-widget,
+  .skip-link,
+  [role='tablist'],
+  .tgt-pills,
+  .tesla-nav,
+  .ed-contact form {
+    display: none !important;
+  }
+
+  .ed-chrome {
+    position: static;
+  }
+
+  a[href^='http']::after {
+    content: none;
+  }
+
+  article,
+  .ed-dir-card,
+  .ed-sc-grid article,
+  .tgt-card,
+  .ed-contact form,
+  .tesla-band,
+  .tesla-pipe ol li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}

@@ -1,0 +1,184 @@
+.nv {
+  --jet: #0a0a0a;
+  --green: #76b900;
+  --silver: #c5c9ce;
+  --paper: #f4f5f6;
+  min-height: 100vh;
+  background: var(--jet);
+  color: var(--paper);
+  overflow-x: hidden;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.nv * { box-sizing: border-box; }
+
+.nv-wrap {
+  width: min(1120px, calc(100% - 1.5rem));
+  margin: 0 auto;
+  padding: 1.15rem 0 3rem;
+}
+
+.nv-kicker {
+  margin: 0 0 0.4rem;
+  color: var(--green);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.nv h1 {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.7rem, 3.8vw, 2.8rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.nv-lead {
+  margin: 0 0 1.2rem;
+  max-width: 46rem;
+  color: #d8dce0;
+}
+
+.nv-mark {
+  width: 3rem;
+  height: 3rem;
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+.nv-specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.7rem;
+  margin-bottom: 1.3rem;
+}
+
+.nv-spec {
+  border: 1px solid rgba(197, 201, 206, 0.22);
+  background: #111;
+  padding: 0.9rem 1rem;
+  min-width: 0;
+}
+
+.nv-spec h2 {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.nv-spec p { margin: 0; color: var(--silver); font-size: 0.9rem; }
+
+.nv-console {
+  border: 1px solid rgba(118, 185, 0, 0.45);
+  background: #050505;
+}
+
+.nv-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.65rem 0.65rem 0.2rem;
+}
+
+.nv-stages button {
+  border: 1px solid rgba(197, 201, 206, 0.28);
+  background: transparent;
+  color: var(--paper);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.55rem;
+  cursor: pointer;
+}
+
+.nv-stages button.is-on {
+  background: var(--green);
+  color: #0a0a0a;
+  border-color: var(--green);
+  font-weight: 700;
+}
+
+.nv-stages button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.nv-readout {
+  padding: 0.9rem 1rem 1.15rem;
+  min-width: 0;
+}
+
+.nv-readout h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+}
+
+.nv-readout p { margin: 0 0 0.7rem; color: var(--silver); }
+
+.nv-kv {
+  margin: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.nv-kv div {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 9rem) minmax(0, 1fr);
+  gap: 0.5rem;
+  font-size: 0.88rem;
+}
+
+.nv-kv dt {
+  margin: 0;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  color: var(--green);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nv-kv dd { margin: 0; overflow-wrap: anywhere; }
+
+.nv-metrics {
+  margin-top: 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.55rem;
+}
+
+.nv-metrics article {
+  background: #111;
+  padding: 0.75rem 0.8rem;
+  border-left: 3px solid var(--green);
+}
+
+.nv-metrics strong {
+  display: block;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 1.2rem;
+}
+
+.nv-metrics span {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--silver);
+  font-size: 0.78rem;
+}
+
+.nv .ed-foot {
+  border-color: rgba(197, 201, 206, 0.22);
+  color: #d8dce0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv *,
+  .nv *::before,
+  .nv *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
