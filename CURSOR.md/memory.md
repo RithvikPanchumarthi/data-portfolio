@@ -48,6 +48,10 @@ Last updated: 2026-12-25
 
 ## Session log (newest first)
 
+### 2026-12-25: [Devin] Edition QA navigation
+
+- Both edition browser checks stub telemetry with HTTP 204 and wait for page load and the expected UI instead of global network idle. Production analytics and Google Fonts are unchanged.
+
 ### 2026-12-25 — [Cursor] Merge main (PR #31) into editions RC
 
 - Merged `origin/main` into `cursor/final-editions-rc-2d2e` (no rebase, no force-push). Kept PR #31 no-em-dash Martian/project `highlights` and regenerated knowledge. Kept `site.chat.edition`, Share Pack, CI/a11y, 60 editions. Shared chrome/chat strings have no U+2014. Owner-only merge of PR #51, retarget base to `main`.
