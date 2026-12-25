@@ -1,31 +1,17 @@
 # Getting started
 
-## Prerequisites
+Start with the [README quick start](../README.md#quick-start) for prerequisites,
+cloning, installing from the lockfile, and starting Vite. The default dev URL
+is http://localhost:5173/data-portfolio/. If the port is busy, use the URL
+printed by Vite.
 
-- Node.js 16+
-- npm (or yarn)
-
-## Install and run
-
-```bash
-npm install
-npm run dev
-```
-
-Open: http://localhost:5173/data-portfolio/
-
-## Common commands
-
-```bash
-npm run dev       # Vite dev server
-npm run build     # Production build → dist/
-npm run preview   # Preview production build
-npm install <pkg> # Add dependency
-npm update        # Update dependencies
-```
+Follow [Build, check, and preview](../README.md#build-check-and-preview) before
+opening a pull request. The [script reference](../README.md#scripts) covers
+data refresh and company edition QA. See [Deployment](deployment.md) for how
+GitHub Pages publishes the production build.
 
 ## Notes for agents
 
 - Prefer `npm run dev` for iterative UI work.
 - After content-only edits, verify the Projects/Contact sections in the browser.
-- Do not change `base` in `vite.config.js` unless deployment path changes.
+- Keep `base: '/data-portfolio/'` in `vite.config.js`.
