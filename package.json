@@ -16,7 +16,7 @@
   "dependencies": {
     "border-beam": "^1.4.1",
     "framer-motion": "^11.18.2",
-    "lucide-react": "^0.263.1",
+    "lucide-react": "^1.96.0",
     "qrcode": "^1.5.4",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
