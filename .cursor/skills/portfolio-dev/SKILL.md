@@ -22,7 +22,7 @@ description: >-
 ```
 Task Progress:
 - [ ] Confirm Node/npm available
-- [ ] npm install (if node_modules missing)
+- [ ] npm ci (if node_modules missing)
 - [ ] npm run dev
 - [ ] Open http://localhost:5173/data-portfolio/
 - [ ] For ship: npm run build, then deploy path as requested
@@ -31,7 +31,7 @@ Task Progress:
 ### Local development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 

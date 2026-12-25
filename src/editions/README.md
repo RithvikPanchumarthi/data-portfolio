@@ -25,6 +25,7 @@ Then share `?company=acme`. Customize the generated dossier (or add a company CS
 ```bash
 npm run build
 npm run verify:editions
+npm run verify:edition-chat
 ```
 
 `verify:editions` serves `dist/` with Vite preview and checks in headless Chrome (system Chrome or Playwright Chromium):
@@ -34,7 +35,14 @@ npm run verify:editions
 - Directory (`?company=all`): 60 cards, Twin Cities / MN HQ filter, search, 0 errors
 - Every edition at 1440px and 390px: 0 console/page errors, exactly one `h1`, `<main>` or landmark, no broken images, no horizontal overflow, and the "Custom Recruiter Edition" banner
 
-CI runs this on pull requests and pushes that touch `src/editions/**`, `scripts/**`, `src/App.jsx`, or `package.json` (`.github/workflows/verify-editions.yml`).
+`verify:edition-chat` tests chat logic for every edition and the chat UI on
+representative editions at desktop and mobile sizes. It needs Chrome. If
+Chrome is outside the usual install locations, set `CHROME_PATH` to its
+absolute executable path.
+
+CI runs `verify:editions` on pull requests and pushes that touch
+`src/editions/**`, `scripts/**`, `src/App.jsx`, `package.json`, or
+`.github/workflows/verify-editions.yml` itself.
 
 ## Recruiter sharing workflow
 
