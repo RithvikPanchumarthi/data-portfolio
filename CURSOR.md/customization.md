@@ -25,7 +25,7 @@ Rules:
 - `featured: true` surfaces the project as featured in the UI.
 - Keep descriptions concrete: stack, what was built, outcome when possible.
 - Optional `highlights: ["..."]` is the hiring-manager bullet list (Details modal and featured cards). Restate only verified facts from this module, `github.json`, or owner-approved resume wording. No invented metrics.
-- Avoid em dashes (`—`, U+2014) in titles, descriptions, highlights, and architecture notes. See [copy.md](copy.md).
+- Avoid em dashes (U+2014) in titles, descriptions, highlights, and architecture notes. See [copy.md](copy.md).
 
 - `image` is optional. Without one, `logos: ["snowflake", ...]` (keys in `src/data/logos.js`) shows brand logos on the plate; with neither, a cream monogram plate. Never point `image` at a file that isn't in `public/`.
 - Array order is display order. Keep `featured: true` to about four projects: featured render as editorial image+text rows, the rest as hairline list rows. Full text shows in the Details modal.
@@ -46,7 +46,7 @@ Rules:
 
 ## Chat widget ("Ask about me")
 
-The bottom-right bubble (`src/components/ChatWidget.jsx`) answers from `src/data/knowledge.json`, which `scripts/build_knowledge.py` builds from `portfolioData.js` and `github.json`. After editing content, run `npm run build:knowledge` (CI also runs it before each build). Answers only restate site data. To use a real API later, set `VITE_CHAT_API_URL`: `src/utils/askRithvik.js` POSTs `{ question }` and expects `{ text, links? }`, falling back to the knowledge file on errors.
+The bottom-right bubble (`src/components/ChatWidget.jsx`) answers from `src/data/knowledge.json`, which `scripts/build_knowledge.py` builds from `portfolioData.js` and `github.json`. After editing content, run `npm run build:knowledge` before building the site. Deployment does this before the production build; pull request CI runs it after the build as a separate check. Answers only restate site data. To use a real API later, set `VITE_CHAT_API_URL`: `src/utils/askRithvik.js` POSTs `{ question }` and expects `{ text, links? }`, falling back to the knowledge file on errors.
 
 ## Synced data (see the `portfolio-sync` skill)
 
