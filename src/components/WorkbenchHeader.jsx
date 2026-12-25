@@ -13,8 +13,8 @@ const WorkbenchHeader = () => {
   return (
     <header className="workbench-header">
       <div className="workbench-header-inner">
-        <div className="flex items-center gap-3 min-w-0">
-          <a href="#workbench" className="workbench-brand min-w-0">
+        <div className="flex items-center gap-3 min-w-0 max-sm:contents">
+          <a href="#workbench" className="workbench-brand min-w-0 max-sm:shrink-0">
             <h1 className="text-sm md:text-base font-medium text-foreground tracking-tight truncate">
               {copy.name}
             </h1>
@@ -38,7 +38,7 @@ const WorkbenchHeader = () => {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 md:gap-4 shrink-0">
+        <div className="flex items-center gap-3 md:gap-4 shrink-0 max-sm:ml-auto">
           <a
             href={resume.href}
             target="_blank"
@@ -59,7 +59,7 @@ const WorkbenchHeader = () => {
           ))}
           <button
             type="button"
-            className="lg:hidden text-xs tracking-widest uppercase text-muted-foreground"
+            className="lg:hidden inline-flex min-h-11 items-center px-2 text-xs tracking-widest uppercase text-muted-foreground"
             aria-expanded={open}
             aria-controls="workbench-mobile-nav"
             onClick={() => setOpen((value) => !value)}
@@ -72,7 +72,7 @@ const WorkbenchHeader = () => {
       {open && (
         <nav
           id="workbench-mobile-nav"
-          className="lg:hidden border-t border-border px-4 py-3 flex flex-wrap gap-x-5 gap-y-2"
+          className="lg:hidden border-t border-border px-2 py-1 flex flex-wrap gap-x-1"
           aria-label={copy.navLabel}
         >
           {copy.nav.map((item) => (
@@ -80,7 +80,7 @@ const WorkbenchHeader = () => {
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground"
+              className="inline-flex min-h-11 items-center px-2 text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground"
             >
               {item.label}
             </a>
