@@ -2,12 +2,12 @@
 
 React 18 + Vite 4 + Tailwind 3 site for Rithvik Panchumarthi, a Senior Data Engineer. Live at [https://rithvikpanchumarthi.github.io/data-portfolio/](https://rithvikpanchumarthi.github.io/data-portfolio/).
 
-The site has two views behind one persistent **Workbench | Editorial** toggle (default **Workbench**):
+The site has two views behind one persistent **Workbench | Editorial** toggle (default **Editorial**):
 
 - **Workbench** (`?view=workbench`): read-only medallion console (Bronze → Silver DDL → Gold quality gates), Martian Dynamics walkthrough, then experience, projects, a collapsible GitHub drawer, and a compact Building with AI strip.
 - **Editorial** (`?view=editorial`): cream Elias author hero, Pipelines with the seven verified Silver-entity chips, experience, projects, GitHub activity, and Building with AI below Projects.
 
-The toggle lives in the top chrome on both views. It is keyboard-accessible (`role="radiogroup"`), writes `localStorage` key `portfolio_view_mode`, and updates `?view=` with `history.replaceState` without dropping a shared section hash (`#projects`, `#experience`, `#contact`, …). Editorial is lazy-loaded so the first Workbench paint stays a small JS chunk.
+The toggle lives in the top chrome on both views. It is keyboard-accessible (`role="radiogroup"`), writes `localStorage` key `portfolio_view_mode_v2`, and updates `?view=` with `history.replaceState` while preserving initial section hash deep links (`#projects`, `#experience`, `#contact`, …). Workbench is lazy-loaded so the default Editorial view loads eagerly.
 
 One content module feeds both views: `src/data/portfolioData.js`. Pool intro / WebGL float-pool are not on the landing path, so hash deep links resolve on first paint.
 
@@ -98,7 +98,7 @@ data-portfolio/
 ├── scripts/                # Data refresh, edition scaffolding, and QA
 ├── src/
 │   ├── components/         # Shared sections, Workbench, Elias hero, ChatWidget, ViewToggle
-│   ├── views/              # WorkbenchView (eager) and EditorialView (lazy)
+│   ├── views/              # EditorialView (eager default) and WorkbenchView (lazy)
 │   ├── editions/           # Company editions and directory
 │   ├── hooks/              # useViewMode.jsx
 │   ├── data/

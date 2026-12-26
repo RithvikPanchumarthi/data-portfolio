@@ -48,6 +48,10 @@ Last updated: 2026-12-26
 
 ## Session log (newest first)
 
+### 2026-12-26: [Devin] Align docs and rules with Editorial default view
+
+- Updated `README.md`, `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/portfolio-memory.mdc`, `CURSOR.md/project-structure.md`, `CURSOR.md/customization.md`, and `.cursor/skills/portfolio-init/SKILL.md` so all docs and rules reflect Editorial as the default eager view, Workbench as lazy-loaded, and `portfolio_view_mode_v2` as the `localStorage` key.
+
 ### 2026-12-26: [Devin] Editorial landing and hero
 
 - Editorial is the default for new and returning visitors without a saved v2 preference. Workbench remains selectable and honors its explicit URL.
