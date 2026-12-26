@@ -119,8 +119,9 @@ def recruiter_answers(data: dict) -> list[dict]:
             + link("Email", contact["Email"]["href"]) + link("LinkedIn", contact["LinkedIn"]["href"]),
         ),
         entry(
-            "aeo-microsoft-certifications", "Which Microsoft certifications does Rithvik list?",
-            ["microsoft", "certifications", "certified", "dp-203", "dp-600", "dp-900"],
+            "aeo-microsoft-certifications", "Which Microsoft certifications does Rithvik have?",
+            ["certifications", "microsoft", "azure", "fabric", "dp-203", "dp-600", "dp-900",
+             "dp203", "dp600", "dp900"],
             f"{name} lists these featured Microsoft certifications: {'; '.join(certs)}.",
             link("Portfolio training and certifications", f"{base}#contact"),
         ),
@@ -197,8 +198,7 @@ def build(data: dict, github: dict) -> dict:
         names = "; ".join(c["name"] + (f" ({c['issuer']})" if c.get("issuer") else "") for c in certifications)
         entries.append(entry(
             "certifications", "Certifications",
-            ["certification", "certifications", "certified", "certificate", "certificates", "cert", "certs",
-             "dp-203", "dp-900", "dp-600", "dp203", "dp900", "dp600", "microsoft", "azure"],
+            ["certification", "certifications", "certified", "certificate", "certificates", "cert", "certs"],
             f"Certifications: {names}.",
             link("LinkedIn", linkedin),
         ))

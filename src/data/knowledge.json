@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T23:05:05Z",
+  "generatedAt": "2026-12-26T23:09:19Z",
   "greeting": "Hi! Ask me about Rithvik: his current role, projects, skills, certifications or how to reach him.",
   "suggestions": [
     "Current role",
@@ -243,15 +243,7 @@
         "certificate",
         "certificates",
         "cert",
-        "certs",
-        "dp-203",
-        "dp-900",
-        "dp-600",
-        "dp203",
-        "dp900",
-        "dp600",
-        "microsoft",
-        "azure"
+        "certs"
       ],
       "answer": "Certifications: Microsoft Azure DP-203 (Microsoft); Microsoft Azure DP-900 (Microsoft); Microsoft DP-600 (Microsoft); DataOps with Apache Iceberg using Spark, Nessie, and Dremio; Data Analytics and Visualization Virtual Experience; Microsoft Excel Skills Virtual Experience Program; Google Analytics Beginner; 30-Minute Resume Refresh.",
       "links": [
@@ -813,14 +805,18 @@
     },
     {
       "id": "aeo-microsoft-certifications",
-      "topic": "Which Microsoft certifications does Rithvik list?",
+      "topic": "Which Microsoft certifications does Rithvik have?",
       "keywords": [
-        "microsoft",
         "certifications",
-        "certified",
+        "microsoft",
+        "azure",
+        "fabric",
         "dp-203",
         "dp-600",
-        "dp-900"
+        "dp-900",
+        "dp203",
+        "dp600",
+        "dp900"
       ],
       "answer": "Rithvik Panchumarthi lists these featured Microsoft certifications: Microsoft Azure DP-203; Microsoft Azure DP-900; Microsoft DP-600.",
       "links": [
