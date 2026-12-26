@@ -1,5 +1,4 @@
-import React from 'react';
-import EliasHero from '../components/EliasHero';
+import React, { Suspense, lazy } from 'react';
 import About from '../components/About';
 import Experience from '../components/Experience';
 import PipelineArchitecture from '../components/PipelineArchitecture';
@@ -11,6 +10,12 @@ import Contact from '../components/Contact';
 import ViewToggle from '../components/ViewToggle';
 import EditionsEntryButton from '../editions/EditionsEntryButton.jsx';
 import { portfolioData } from '../data/portfolioData.js';
+
+const EliasHero = lazy(() => import('../components/EliasHero'));
+
+const HeroFallback = () => (
+  <div className="min-h-[100svh] bg-[#f6f4f0]" aria-hidden="true" />
+);
 
 const copy = portfolioData.site.header;
 
@@ -28,7 +33,9 @@ const EditorialView = () => (
       </div>
     </header>
     <main id="main-content">
-      <EliasHero />
+      <Suspense fallback={<HeroFallback />}>
+        <EliasHero />
+      </Suspense>
       <About />
       <Experience />
       <PipelineArchitecture />

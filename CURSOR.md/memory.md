@@ -48,6 +48,12 @@ Last updated: 2026-12-26
 
 ## Session log (newest first)
 
+### 2026-12-26: [Devin] Split hero and motion chunks to reduce main bundle size
+
+- Lazy-loaded `EliasHero` inside `EditorialView.jsx` with a `100svh` `#f6f4f0` Suspense fallback so `elias-author-hero` and `framer-motion` stay out of the main entry chunk and are skipped on Workbench and edition routes.
+- Switched `ChatWidget.jsx` from `motion` to `LazyMotion` + `domAnimation` + `m` so it shares the same lightweight animation feature set as `EliasHero` instead of pulling in `domMax`.
+- Added `manualChunks` in `vite.config.js` (`react-vendor`, `motion-vendor`), keeping `base: '/data-portfolio/'` unchanged. Main `index` chunk dropped from 522.22 kB (170.07 kB gzip) to 184.32 kB (57.17 kB gzip) with zero Vite chunk-size warnings.
+
 ### 2026-12-26: [Devin] Editorial landing and hero
 
 - Editorial is the default for new and returning visitors without a saved v2 preference. Workbench remains selectable and honors its explicit URL.
