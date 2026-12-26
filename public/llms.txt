@@ -1,0 +1,19 @@
+# Rithvik Panchumarthi
+
+> Senior Data Engineer | SQL, Azure, Databricks, Snowflake, Python, GCP, BI. Minneapolis, MN, USA (Open to Relocation).
+
+## Portfolio and agent resources
+
+- [Live portfolio](https://rithvikpanchumarthi.github.io/data-portfolio/)
+- [Full portfolio dossier](https://rithvikpanchumarthi.github.io/data-portfolio/llms-full.txt)
+- [Machine-readable profile](https://rithvikpanchumarthi.github.io/data-portfolio/profile.json)
+- [Sitemap](https://rithvikpanchumarthi.github.io/data-portfolio/sitemap.xml)
+- [GitHub](https://github.com/RithvikPanchumarthi)
+- [LinkedIn](https://www.linkedin.com/in/rithvikpanchumarthi/)
+
+## Featured projects
+
+- [Martian Dynamics: Multi-Agent Data Team](https://rithvikpanchumarthi.github.io/data-portfolio/#projects)
+- [Snowflake Cloud Data Warehouse & Governance](https://github.com/RithvikPanchumarthi/Snowflake)
+- [Marketing Campaign Analytics Platform](https://public.tableau.com/app/profile/rithvik.sai.panchumarthi)
+- [Advanced SQL Data Processing](https://github.com/RithvikPanchumarthi/WorkwithSQL/blob/main/SQL2.ipynb)

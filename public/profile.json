@@ -1,0 +1,566 @@
+{
+  "name": "Rithvik Panchumarthi",
+  "headline": "Senior Data Engineer | SQL, Azure, Databricks, Snowflake, Python, GCP, BI",
+  "location": "Minneapolis, MN, USA (Open to Relocation)",
+  "summary": "I'm a Senior Data Engineer with expertise in designing scalable data solutions and transforming complex datasets into actionable business insights. With hands-on experience across the full data lifecycle, I specialize in building robust ETL/ELT pipelines, optimizing cloud architectures, and creating analytics-ready datasets that drive strategic decision-making. My technical foundation spans cloud platforms including Azure, Snowflake, and GCP, combined with strong analytical skills in SQL, Python, and visualization tools.",
+  "asOf": "2026-10-11",
+  "links": {
+    "portfolio": "https://rithvikpanchumarthi.github.io/data-portfolio/",
+    "email": "rithvikpanchumarthi@gmail.com",
+    "mailto": "mailto:rithvikpanchumarthi@gmail.com",
+    "github": "https://github.com/RithvikPanchumarthi",
+    "linkedin": "https://www.linkedin.com/in/rithvikpanchumarthi/",
+    "linktree": "https://linktr.ee/rithvikpanchumarthi",
+    "tableau": "https://public.tableau.com/app/profile/rithvik.sai.panchumarthi"
+  },
+  "currentRole": {
+    "role": "Senior Data Engineer",
+    "company": "Curi",
+    "start": "Oct 2025",
+    "end": null,
+    "location": "Greater Minneapolis-St. Paul Area",
+    "highlights": [
+      "Ran SQL-based ETL validation across Databricks and AWS pipelines (Spark, Airflow, Delta Lake) for Investment Management, Medical, and Insurance domains.",
+      "Mapped source columns to target schemas and checked foreign keys, primary-key uniqueness, NOT NULL, orphan records, duplicates, and row counts across bronze, silver, silver_stage, and gold.",
+      "Engineered 10+ SQL conversion notebooks with DDL and INSERT pipelines that populate silver-layer Delta tables (entity, address, phone, claim, policy, risk, coverage).",
+      "Used anti-joins and ROW_NUMBER() partitioning to enforce one-primary-per-entity rules on high-volume insurance data.",
+      "Maintained GitHub CI/CD workflows and pull-request reviews for Databricks notebooks and schema migrations."
+    ]
+  },
+  "experience": [
+    {
+      "role": "Senior Data Engineer",
+      "company": "Curi",
+      "start": "Oct 2025",
+      "end": null,
+      "location": "Greater Minneapolis-St. Paul Area",
+      "highlights": [
+        "Ran SQL-based ETL validation across Databricks and AWS pipelines (Spark, Airflow, Delta Lake) for Investment Management, Medical, and Insurance domains.",
+        "Mapped source columns to target schemas and checked foreign keys, primary-key uniqueness, NOT NULL, orphan records, duplicates, and row counts across bronze, silver, silver_stage, and gold.",
+        "Engineered 10+ SQL conversion notebooks with DDL and INSERT pipelines that populate silver-layer Delta tables (entity, address, phone, claim, policy, risk, coverage).",
+        "Used anti-joins and ROW_NUMBER() partitioning to enforce one-primary-per-entity rules on high-volume insurance data.",
+        "Maintained GitHub CI/CD workflows and pull-request reviews for Databricks notebooks and schema migrations."
+      ]
+    },
+    {
+      "role": "Data Consultant",
+      "company": "On-Demand Group",
+      "start": "Oct 2025",
+      "end": "Jun 2026",
+      "location": null,
+      "highlights": [
+        "Represented On-Demand Group as a data consultant on modern data platforms for Curi.",
+        "Developed SQL and Databricks expertise and implemented CI/CD deployments to streamline project workflows."
+      ]
+    },
+    {
+      "role": "Software Engineer",
+      "company": "Cloud IT Tec Inc",
+      "start": "Sep 2025",
+      "end": "Oct 2025",
+      "location": null,
+      "highlights": []
+    },
+    {
+      "role": "Data Engineer",
+      "company": "Midtown Consulting Group",
+      "start": "Jan 2025",
+      "end": "Jun 2025",
+      "location": null,
+      "highlights": [
+        "Validated ingestion, curation, and provisioning workflows with Azure Data Factory, Azure Data Lake Storage, and Azure Synapse Analytics (client: University of Central Florida).",
+        "Applied SQL and Spark transformations and Azure DevOps CI/CD for automated pipeline releases.",
+        "Supported Power BI reporting from SQL managed instances and Synapse serverless SQL pools."
+      ]
+    },
+    {
+      "role": "Data Analyst",
+      "company": "Midtown Consulting Group",
+      "start": "Nov 2023",
+      "end": "Dec 2024",
+      "location": "Orlando, Florida, United States",
+      "highlights": [
+        "Built Power BI dashboards and Azure Analysis Services models for leadership KPI tracking.",
+        "Added data validation rules and Azure Purview governance to catch data discrepancies.",
+        "Automated SQL and Power BI reporting for student-feedback turnaround (University of Central Florida)."
+      ]
+    },
+    {
+      "role": "Graduate Research Assistant",
+      "company": "St. Cloud State University",
+      "start": "Jan 2022",
+      "end": "Dec 2022",
+      "location": "St Cloud, Minnesota, United States",
+      "highlights": [
+        "Built SQL Server stored procedures and Python data workflows for course-evaluation reporting.",
+        "Built Tableau dashboards for faculty course-evaluation reporting."
+      ]
+    },
+    {
+      "role": "Data Analyst",
+      "company": "Aarleo technologies",
+      "start": "Mar 2019",
+      "end": "Jul 2021",
+      "location": null,
+      "highlights": [
+        "Built Spark-based ETL/ELT pipelines and Python validation routines for production and inventory analytics.",
+        "Redesigned SQL Server schemas and tuned Snowflake and Redshift queries.",
+        "Orchestrated AWS workflows with Glue, S3, Redshift, Airflow, Lambda, and Step Functions.",
+        "Published Power BI and Tableau dashboards for operational and campaign reporting."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "St. Cloud State University",
+      "degree": "Master's degree, Computer and Information Systems Security/Information Assurance",
+      "start": "Aug 2021",
+      "end": "May 2023"
+    },
+    {
+      "school": "Jawaharlal Nehru Technological University",
+      "degree": "Bachelor of Technology (BTech), Computer Science",
+      "start": "2016",
+      "end": "2020"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Microsoft Azure DP-203",
+      "issuer": "Microsoft",
+      "date": null,
+      "featured": true
+    },
+    {
+      "name": "Microsoft Azure DP-900",
+      "issuer": "Microsoft",
+      "date": null,
+      "featured": true
+    },
+    {
+      "name": "Microsoft DP-600",
+      "issuer": "Microsoft",
+      "date": null,
+      "featured": true
+    },
+    {
+      "name": "DataOps with Apache Iceberg using Spark, Nessie, and Dremio",
+      "issuer": null,
+      "date": null,
+      "featured": false
+    },
+    {
+      "name": "Data Analytics and Visualization Virtual Experience",
+      "issuer": null,
+      "date": null,
+      "featured": false
+    },
+    {
+      "name": "Microsoft Excel Skills Virtual Experience Program",
+      "issuer": null,
+      "date": null,
+      "featured": false
+    }
+  ],
+  "skills": [
+    "Azure (Data Factory, Synapse, Databricks)",
+    "Snowflake",
+    "GCP (BigQuery, Cloud Storage)",
+    "AWS S3",
+    "ETL/ELT Pipelines",
+    "Apache Spark",
+    "Data Modeling",
+    "Apache Airflow",
+    "dbt",
+    "SQL (Advanced)",
+    "Python",
+    "Statistical Analysis",
+    "Data Validation",
+    "Power BI",
+    "Tableau",
+    "Excel (Advanced)",
+    "Jupyter Notebooks"
+  ],
+  "domains": [
+    {
+      "title": "Data & Analytics Engineering",
+      "text": "End-to-end data solutions from pipeline engineering to analytical insights."
+    },
+    {
+      "title": "Cloud Architecture Expertise",
+      "text": "Azure certified with hands-on experience in Snowflake, GCP, and multi-cloud solutions."
+    }
+  ],
+  "medallionArchitecture": {
+    "context": {
+      "role": "Senior Data Engineer, Curi",
+      "summary": "Analytical platform on Databricks / AWS for investment management, medical and insurance datasets, built with Apache Spark and orchestrated with Airflow."
+    },
+    "stages": [
+      {
+        "key": "sources",
+        "name": "Sources",
+        "summary": "Investment management, medical and insurance datasets.",
+        "points": [
+          "Source systems feeding the Databricks / AWS analytical platform."
+        ],
+        "technologies": [
+          "AWS",
+          "Databricks"
+        ]
+      },
+      {
+        "key": "bronze",
+        "name": "Bronze",
+        "summary": "Data landed as ingested.",
+        "points": [
+          "The raw layer that silver tables are rebuilt from, processed with Apache Spark."
+        ],
+        "technologies": [
+          "Apache Spark",
+          "Delta Lake"
+        ]
+      },
+      {
+        "key": "silver",
+        "name": "Silver",
+        "summary": "Cleaned, conformed entity tables.",
+        "entities": [
+          "entity",
+          "address",
+          "phone",
+          "claim",
+          "policy",
+          "risk",
+          "coverage"
+        ],
+        "points": [
+          "10+ SQL conversion notebooks with DDL and INSERT pipelines populate silver Delta tables: entity, address, phone, claim, policy, risk and coverage.",
+          "Anti-joins and ROW_NUMBER() partitioning prevent fan-out and duplicates in high-volume insurance transformations."
+        ],
+        "technologies": [
+          "Spark SQL",
+          "Delta Lake"
+        ]
+      },
+      {
+        "key": "quality",
+        "name": "Quality gate",
+        "summary": "Checks before anything moves to gold.",
+        "points": [
+          "Primary-key uniqueness, NOT NULL, and duplicate-detection checks.",
+          "Foreign-key orphan checks and row-count reconciliation keep migrations into gold-layer pipelines reliable."
+        ],
+        "technologies": [
+          "Data Quality",
+          "SQL"
+        ]
+      },
+      {
+        "key": "gold",
+        "name": "Gold",
+        "summary": "Analytics-ready layer.",
+        "points": [
+          "Gold-layer pipelines fed only by data that passed the silver checks."
+        ],
+        "technologies": [
+          "Delta Lake",
+          "Analytics"
+        ]
+      }
+    ],
+    "rails": [
+      {
+        "label": "Orchestration",
+        "value": "Apache Airflow"
+      },
+      {
+        "label": "Compute",
+        "value": "Apache Spark on Databricks / AWS"
+      },
+      {
+        "label": "CI/CD",
+        "value": "Git + GitHub schema migrations, PR reviews in Agile sprints"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": 9,
+      "title": "Martian Dynamics: Multi-Agent Data Team",
+      "description": "Git-backed 8-agent AI data team (Master/Orchestrator, Architect, Engineer, QA, Analyst, BI Developer, Data Scientist, and ML Engineer). Agents work from JSON task envelopes on stacked PRs under bot/<slug>/<workflow> branches, with automated lane_check, QA validation reports that include failed_layer, and a human-in-the-loop merge gate (a human merges PRs). Bronze and Silver run on PostgreSQL 17 / Supabase; Gold is a DuckDB / MotherDuck star schema that powers BI marts, a KPI semantic layer, and demand forecasting and churn models. Current domain is FSB / Jade Kitchen, with companion storefront FSB-User (19 merged PRs) and Data-Software (177 PRs, 164 merged). On 653 demo orders over 90 days, 46/46 product and QA checks passed (a demo window, not production traction).",
+      "highlights": [
+        "Orchestrator coordinates Architect, Engineer, QA, Analyst, BI Developer, Data Scientist, and ML Engineer from JSON task envelopes on stacked PRs.",
+        "Bronze and Silver on PostgreSQL 17 / Supabase; Gold is a DuckDB / MotherDuck star schema for BI marts, a KPI semantic layer, and forecasting models.",
+        "FSB / Jade Kitchen domain, with companion FSB-User (19 merged PRs) and Data-Software (177 PRs, 164 merged).",
+        "46/46 product and QA checks passed on 653 demo orders over 90 days (demo window, not production traction)."
+      ],
+      "technologies": [
+        "PostgreSQL 17",
+        "Supabase",
+        "DuckDB",
+        "MotherDuck",
+        "Medallion Architecture",
+        "Star Schema",
+        "Multi-Agent Orchestration",
+        "Git",
+        "Forecasting"
+      ],
+      "featured": true,
+      "architecture": {
+        "flow": [
+          {
+            "label": "Orchestrator",
+            "note": "Master/Orchestrator plus Architect, Engineer, QA, Analyst, BI Developer, Data Scientist, and ML Engineer"
+          },
+          {
+            "label": "BRONZE",
+            "note": "Bronze layer on PostgreSQL 17 / Supabase"
+          },
+          {
+            "label": "SILVER",
+            "note": "Silver layer on PostgreSQL 17 / Supabase"
+          },
+          {
+            "label": "GOLD",
+            "note": "DuckDB / MotherDuck star schema: BI marts, KPI semantic layer, demand forecasting and churn models"
+          }
+        ],
+        "controls": [
+          {
+            "label": "Governance",
+            "note": "JSON task envelopes, stacked PRs on bot/<slug>/<workflow>, automated lane_check, QA reports with failed_layer, human merge gate"
+          },
+          {
+            "label": "Domain",
+            "note": "FSB / Jade Kitchen; companion FSB-User (19 merged PRs) and Data-Software (177 PRs, 164 merged)"
+          },
+          {
+            "label": "QA window",
+            "note": "46/46 product and QA checks passed on 653 demo orders over 90 days (demo orders, not production traction)"
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "title": "Snowflake Cloud Data Warehouse & Governance",
+      "description": "Tasty Bytes warehouse on Snowflake: raw, harmonized, and analytics schemas loaded from S3 stages, with RBAC, dynamic masking, and financial governance SQL in the public Snowflake repo.",
+      "highlights": [
+        "Loaded POS and customer files from S3 stages into raw tables, then joined orders, menu, location, and loyalty into harmonized and analytics views.",
+        "Designed RBAC roles (admin, data engineer, data scientist, BI, dev) with current and future object grants.",
+        "Applied dynamic data masking with tag-based PII classification.",
+        "Implemented resource monitors, auto-suspend/resume, statement timeouts, and on-demand warehouse scaling (Financial_Governance.sql)."
+      ],
+      "technologies": [
+        "Snowflake",
+        "Data Warehousing",
+        "RBAC",
+        "Data Masking",
+        "Resource Monitors",
+        "Cost Governance",
+        "SQL",
+        "Cloud Architecture"
+      ],
+      "featured": true,
+      "architecture": {
+        "flow": [
+          {
+            "label": "S3 stages",
+            "note": "Raw POS and customer files"
+          },
+          {
+            "label": "RAW",
+            "note": "Landed tables"
+          },
+          {
+            "label": "HARMONIZED",
+            "note": "Orders, menu, location and loyalty joined"
+          },
+          {
+            "label": "ANALYTICS",
+            "note": "Analytics views"
+          }
+        ],
+        "controls": [
+          {
+            "label": "RBAC",
+            "note": "Admin, data engineer, data scientist, BI and dev roles with current and future grants"
+          },
+          {
+            "label": "Data masking",
+            "note": "Dynamic masking policies with tag-based PII classification"
+          },
+          {
+            "label": "Cost governance",
+            "note": "Resource monitors with tiered credit alerts, auto-suspend/resume, timeouts and on-demand scaling"
+          }
+        ]
+      },
+      "repository": "https://github.com/RithvikPanchumarthi/Snowflake"
+    },
+    {
+      "id": 4,
+      "title": "Marketing Campaign Analytics Platform",
+      "description": "Tableau Public dashboards plus ETL on an Airbnb dataset, published from the Tableau repo (KPI workbook and geographic views).",
+      "highlights": [
+        "Cleaned and transformed an Airbnb dataset for dashboard use.",
+        "Published Tableau dashboards on Tableau Public (KPI metrics workbook and geographic analysis with filters)."
+      ],
+      "technologies": [
+        "Tableau",
+        "ETL Pipelines",
+        "Data Cleaning",
+        "Business Intelligence",
+        "Campaign Analytics",
+        "Visualization"
+      ],
+      "featured": true,
+      "demo": "https://public.tableau.com/app/profile/rithvik.sai.panchumarthi"
+    },
+    {
+      "id": 2,
+      "title": "Advanced SQL Data Processing",
+      "description": "SQL Server cleaning and transformation on the Nashville Housing dataset in WorkwithSQL/SQL2.ipynb.",
+      "highlights": [
+        "Profiled and cleaned Nashville Housing records in SQL Server (SQL2.ipynb).",
+        "Wrote transformation and validation queries for analytical workloads.",
+        "Published the notebook in the public WorkwithSQL repository."
+      ],
+      "technologies": [
+        "SQL Server",
+        "Data Profiling",
+        "ETL",
+        "Data Validation",
+        "Performance Optimization"
+      ],
+      "featured": true,
+      "repository": "https://github.com/RithvikPanchumarthi/WorkwithSQL/blob/main/SQL2.ipynb"
+    },
+    {
+      "id": 8,
+      "title": "WorkVibe: Talent Matching SaaS",
+      "description": "DataExpert.io Vibe Coding Challenge: a Next.js 15 SaaS that scores job fit with a weighted Vibe Match instead of keyword search.",
+      "highlights": [
+        "5-10-5 skill hierarchy (high confidence, moderate, aware) weighted at 100%, 60%, and 20%.",
+        "Supabase auth with GitHub OAuth; Stripe webhooks for premium accounts.",
+        "Premium listings sorted with PostgreSQL indexing; structured-output skill extraction from PDF resumes."
+      ],
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL",
+        "Prisma",
+        "Stripe",
+        "Tailwind CSS"
+      ],
+      "featured": false,
+      "repository": "https://github.com/RithvikPanchumarthi/Vibing-with-ZACH-LI",
+      "demo": "https://vibing-with-zach-li-guvx.vercel.app/"
+    },
+    {
+      "id": 6,
+      "title": "Sales Performance Analytics Dashboard",
+      "description": "Power BI dashboards and Excel models from the Visualization_with_PowerBI repo (survey dashboard, store-expense views, DAX and Power Query workbooks).",
+      "highlights": [
+        "Built Power BI reports with DAX, Power Query, relationships, drill-down, bins, and conditional formatting.",
+        "Modeled Excel source workbooks used by those .pbix files.",
+        "Published a data-professionals survey dashboard alongside store-expense and scenario workbooks."
+      ],
+      "technologies": [
+        "Power BI",
+        "Excel",
+        "DAX",
+        "Data Modeling",
+        "KPI Dashboards",
+        "Financial Analysis",
+        "Visualization"
+      ],
+      "featured": false,
+      "repository": "https://github.com/RithvikPanchumarthi/Visualization_with_PowerBI"
+    },
+    {
+      "id": 5,
+      "title": "COVID-19 Data Intelligence System",
+      "description": "SQL analysis of COVID-19 deaths and vaccinations in WorkwithSQL/SQL.ipynb, using the repo's CovidDeaths.csv and CovidVaccinations.csv files.",
+      "highlights": [
+        "Queried COVID-19 death and vaccination tables in SQL.ipynb.",
+        "Joined and filtered regional spread and vaccination trends for reporting.",
+        "Kept the public notebook and CSV sources in the WorkwithSQL repository."
+      ],
+      "technologies": [
+        "SQL",
+        "Data Analysis",
+        "Statistical Analysis"
+      ],
+      "featured": false,
+      "repository": "https://github.com/RithvikPanchumarthi/WorkwithSQL/blob/main/SQL.ipynb"
+    },
+    {
+      "id": 1,
+      "title": "Python Data Engineering Suite",
+      "description": "Python notebooks in the public python repo: analytics, pandas/NumPy, sqlite3, Spark, and an Amazon product-price scraper.",
+      "highlights": [
+        "Scraped an Amazon product page with BeautifulSoup and requests, writing title, price, and date to CSV.",
+        "Practiced pandas, NumPy, sqlite3, and Spark in dedicated Jupyter notebooks.",
+        "Included file-sorting and CSV-ingest notebooks in the same repository."
+      ],
+      "technologies": [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "Seaborn",
+        "Web Scraping",
+        "API Integration"
+      ],
+      "featured": false,
+      "repository": "https://github.com/RithvikPanchumarthi/python"
+    },
+    {
+      "id": 3,
+      "title": "Enterprise Excel Analytics Solutions",
+      "description": "Excel workbooks in WorkwithExcel covering pivot tables, formulas, XLOOKUP, conditional formatting, charts, macros, data cleaning, and dashboards.",
+      "highlights": [
+        "Built worksheets with pivot tables, formulas, XLOOKUP, and conditional formatting.",
+        "Created charts, macros, and dashboard files in themed folders.",
+        "Documented the cleaning-to-dashboard approach in the repository README."
+      ],
+      "technologies": [
+        "Microsoft Excel",
+        "Financial Modeling",
+        "Business Intelligence",
+        "Automated Reporting"
+      ],
+      "featured": false,
+      "repository": "https://github.com/RithvikPanchumarthi/WorkwithExcel"
+    }
+  ],
+  "contact": {
+    "email": "rithvikpanchumarthi@gmail.com",
+    "location": "Minneapolis, MN, USA",
+    "links": [
+      {
+        "label": "Email",
+        "href": "mailto:rithvikpanchumarthi@gmail.com"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/rithvikpanchumarthi/"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/RithvikPanchumarthi"
+      },
+      {
+        "label": "Training & Certifications",
+        "href": "https://linktr.ee/rithvikpanchumarthi"
+      },
+      {
+        "label": "Tableau Public",
+        "href": "https://public.tableau.com/app/profile/rithvik.sai.panchumarthi"
+      }
+    ]
+  }
+}
