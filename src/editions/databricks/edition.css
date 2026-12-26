@@ -38,10 +38,9 @@
   margin-bottom: 0.85rem;
 }
 
-.dbx-side h2,
 .dbx-side p { margin: 0; }
 
-.dbx-side h2 {
+.dbx-side .dbx-side-label {
   font-size: 0.78rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;

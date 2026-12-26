@@ -7,7 +7,8 @@ const hero = site.eliasHero;
 
 // The first sentence of a description, cut at a word boundary so it fits the open book's page.
 const excerpt = (text, max = 140) => {
-  const sentence = text.split(/(?<=\.)\s/)[0];
+  const sentenceEnd = text.search(/\.\s/);
+  const sentence = sentenceEnd === -1 ? text : text.slice(0, sentenceEnd + 1);
   if (sentence.length <= max) return sentence;
   return `${sentence.slice(0, sentence.lastIndexOf(' ', max))}…`;
 };
@@ -32,9 +33,8 @@ const books = hero.books
 
 const socialLinks = [...site.header.socialLinks, site.hero.resume];
 
-// Hash deep links skip the ink splash so overflow:hidden never blocks first-paint scroll.
 const EliasHero = () => {
-  const [skipSplashForDeepLink] = useState(
+  const [isDeepLink] = useState(
     () => typeof window !== 'undefined' && Boolean(window.location.hash),
   );
 
@@ -42,12 +42,13 @@ const EliasHero = () => {
     <Elias
       name={hero.name}
       nameScale={hero.nameScale}
+      showSplash={false}
       intro={{ ...hero.intro, description: site.header.quote }}
       {...(hero.portrait ? { portrait: hero.portrait } : {})}
       books={books}
       bookCard={hero.bookCard}
       socialLinks={socialLinks}
-      {...(skipSplashForDeepLink ? { reducedMotion: true } : {})}
+      {...(isDeepLink ? { reducedMotion: true } : {})}
     />
   );
 };
