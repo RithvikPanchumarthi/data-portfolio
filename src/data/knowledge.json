@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T23:09:19Z",
+  "generatedAt": "2026-12-26T23:09:28Z",
   "greeting": "Hi! Ask me about Rithvik: his current role, projects, skills, certifications or how to reach him.",
   "suggestions": [
     "Current role",
@@ -822,7 +822,7 @@
       "links": [
         {
           "label": "Portfolio training and certifications",
-          "href": "https://rithvikpanchumarthi.github.io/data-portfolio/#contact"
+          "href": "https://rithvikpanchumarthi.github.io/data-portfolio/#education"
         }
       ]
     },

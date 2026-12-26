@@ -123,7 +123,7 @@ def recruiter_answers(data: dict) -> list[dict]:
             ["certifications", "microsoft", "azure", "fabric", "dp-203", "dp-600", "dp-900",
              "dp203", "dp600", "dp900"],
             f"{name} lists these featured Microsoft certifications: {'; '.join(certs)}.",
-            link("Portfolio training and certifications", f"{base}#contact"),
+            link("Portfolio training and certifications", f"{base}#education"),
         ),
         entry(
             "aeo-agentic-engineering", "What AI and multi-agent data engineering work has Rithvik done?",

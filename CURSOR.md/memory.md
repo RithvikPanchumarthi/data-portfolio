@@ -51,6 +51,7 @@ Last updated: 2026-12-26
 ### 2026-12-26: [Devin] SEO, AEO, and agent discovery Step 2
 
 - Added six recruiter Q&As grounded in portfolio data, surfaced in chat knowledge and the prerendered FAQ.
+- General certification queries retain the full chat answer; Microsoft-specific queries link to the Education and certifications section.
 - Verified canonical and robots metadata for company routes and added PR checks for generated discovery assets and edition chat. Scheduled freshness remains a separate step.
 
 ### 2026-12-26: [Devin] Build SEO, AEO, and agent-discovery assets

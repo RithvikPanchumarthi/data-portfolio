@@ -357,6 +357,9 @@ async function main() {
         [...document.querySelectorAll('[role="dialog"] p')].some((message) => message.textContent === answer),
       { timeout: 5000 }, expected);
     }
+    if (!(await defPage.$('[role="dialog"] a[href$="#education"]')) || !(await defPage.$('#education'))) {
+      failures.push('FAIL default certifications: missing link to the Education section');
+    }
     if (defBucket.console.length) failures.push(`FAIL default console: ${defBucket.console.join(' | ')}`);
     await defPage.close();
     process.stdout.write('.');
