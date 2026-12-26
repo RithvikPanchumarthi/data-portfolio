@@ -69,7 +69,9 @@ export function createProfile({ profile, projects, pipelines, site } = portfolio
   };
 }
 
-export function createFaq(entries = JSON.parse(readFileSync(knowledgeFile, 'utf8')).entries) {
+const readKnowledge = () => JSON.parse(readFileSync(knowledgeFile, 'utf8'));
+
+export function createFaq(entries = readKnowledge().entries) {
   return Object.entries(questions).flatMap(([id, question]) => {
     const entry = entries.find((candidate) => candidate.id === id);
     return entry?.answer ? [{ question, answer: entry.answer }] : [];
@@ -252,10 +254,19 @@ function renderMarkdownSection({ heading, paragraphs = [], items = [], links = [
   ].filter(Boolean).join('\n\n');
 }
 
-export function renderPublicFiles(profile) {
+function isValidDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const timestamp = Date.parse(value);
+  return Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === value;
+}
+
+export function renderPublicFiles(profile, knowledge = readKnowledge()) {
   const base = profile.links.portfolio;
   const href = (path) => new URL(path, base).href;
   const sitemap = href('sitemap.xml');
+  const generatedDate = typeof knowledge.generatedAt === 'string' ? knowledge.generatedAt.slice(0, 10) : undefined;
+  const lastmod = [profile.asOf, generatedDate]
+    .filter(isValidDate).sort().at(-1) ?? new Date().toISOString().slice(0, 10);
   const llms = [
     `# ${escapeMarkdown(profile.name)}`,
     `> ${escapeMarkdown(profile.headline)}. ${escapeMarkdown(profile.location)}.`,
@@ -283,7 +294,7 @@ export function renderPublicFiles(profile) {
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
       '  <url>',
       `    <loc>${escapeHtml(base)}</loc>`,
-      ...(profile.asOf ? [`    <lastmod>${escapeHtml(profile.asOf)}</lastmod>`] : []),
+      `    <lastmod>${lastmod}</lastmod>`,
       '  </url>',
       '</urlset>',
     ].join('\n') + '\n',
