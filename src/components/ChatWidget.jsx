@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, domAnimation, LazyMotion, m, useReducedMotion } from 'framer-motion';
 import { ArrowUp, MessageCircle, X } from 'lucide-react';
 import { BorderBeam } from './ui/border-beam';
 import { askRithvik, chatGreeting, chatSuggestions } from '../utils/askRithvik';
@@ -123,16 +123,17 @@ const ChatWidget = ({ edition = null }) => {
       className="chat-widget print:hidden fixed bottom-4 right-4 z-40 flex max-w-[calc(100vw-2rem)] flex-col items-end gap-3 md:bottom-6 md:right-6"
       data-chat-widget={edition?.slug || 'default'}
     >
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key="panel"
-            initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            style={{ transformOrigin: 'bottom right' }}
-          >
+      <LazyMotion features={domAnimation}>
+        <AnimatePresence>
+          {open && (
+            <m.div
+              key="panel"
+              initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              style={{ transformOrigin: 'bottom right' }}
+            >
             <BorderBeam size="md" colorVariant="colorful">
               <div
                 ref={panelRef}
@@ -257,9 +258,10 @@ const ChatWidget = ({ edition = null }) => {
                 </form>
               </div>
             </BorderBeam>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </m.div>
+          )}
+        </AnimatePresence>
+      </LazyMotion>
 
       <BorderBeam size="sm" colorVariant="colorful">
         <button
