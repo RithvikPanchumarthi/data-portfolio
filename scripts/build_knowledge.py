@@ -68,6 +68,73 @@ def entry(entry_id: str, topic: str, keywords: list[str], answer: str, links: li
     return {"id": entry_id, "topic": topic, "keywords": keywords, "answer": answer, "links": links or []}
 
 
+def recruiter_answers(data: dict) -> list[dict]:
+    profile, site = data["profile"], data["site"]
+    base = site["editions"]["liveUrl"]
+    pipelines = data["pipelines"]
+    stages = {stage["key"]: stage for stage in pipelines["stages"]}
+    curi = next(role for role in profile["experience"] if role["company"] == "Curi")
+    martian = next(project for project in data["projects"] if project["id"] == 9)
+    stack = profile["headline"].split(" | ", 1)[1].removesuffix(", BI")
+    skills = [skill["name"] for skill in site["about"]["skills"]]
+    bi = [name for name in skills if name in {"Power BI", "Tableau"}]
+    gcp = next(name for name in skills if name.startswith("GCP "))
+    certs = [cert["name"] for cert in profile["certifications"] if cert.get("featured") and not cert.get("hidden")]
+    contact = {row["label"]: row for row in site["contact"]["rows"]}
+    name = site["header"]["name"]
+    gates = "; ".join(gate["name"] for gate in data["workbench"]["qualityGates"])
+
+    return [
+        entry(
+            "aeo-databricks-medallion", "How does Rithvik build Databricks medallion lakehouse pipelines?",
+            ["build", "databricks", "medallion", "lakehouse", "bronze", "silver", "gold", "pipelines"],
+            f"{name} works on {curi['company']}'s Databricks medallion platform. "
+            f"{pipelines['context']['summary']} Bronze: {stages['bronze']['summary']} "
+            f"Silver: {stages['silver']['summary']} Gold: {stages['gold']['summary']} "
+            "Only data that passes the Silver checks moves to Gold.",
+            link("Curi medallion pipelines", f"{base}#pipelines"),
+        ),
+        entry(
+            "aeo-insurance-modeling", "How does Rithvik model insurance and healthcare data in Silver and Gold?",
+            ["model", "modeling", "insurance", "healthcare", "medical", "silver", "gold", "claims", "policy"],
+            f"On {curi['company']}'s platform for insurance and medical data, {name} builds Silver Delta "
+            f"tables with SQL conversion notebooks. The insurance model includes {', '.join(stages['silver']['entities'])}. "
+            f"Gold is the analytics-ready layer and receives data only after Silver checks pass: {gates}.",
+            link("Silver entities and data quality gates", f"{base}#pipelines"),
+        ),
+        entry(
+            "aeo-cloud-stack", "What cloud platforms, languages and BI tools does Rithvik work with?",
+            ["cloud", "platforms", "languages", "bi", "tools", "stack", "azure", "databricks",
+             "snowflake", "gcp", "sql", "python", "power", "tableau"],
+            f"{name}'s core data engineering stack includes {stack}. His BI tools include "
+            f"{' and '.join(bi)}. The portfolio lists {gcp} among his skills.",
+            link("Portfolio profile and skills", base),
+        ),
+        entry(
+            "aeo-location-contact", "Where is Rithvik based and how can recruiters contact him about availability?",
+            ["location", "based", "minneapolis", "usa", "recruiters", "contact", "availability", "available", "hire"],
+            f"{name} is based in {contact['Location']['value']}. For recruiting inquiries or to confirm "
+            "availability, use the portfolio contact form, email or LinkedIn.",
+            link("Portfolio contact form", f"{base}#contact")
+            + link("Email", contact["Email"]["href"]) + link("LinkedIn", contact["LinkedIn"]["href"]),
+        ),
+        entry(
+            "aeo-microsoft-certifications", "Which Microsoft certifications does Rithvik have?",
+            ["certifications", "microsoft", "azure", "fabric", "dp-203", "dp-600", "dp-900",
+             "dp203", "dp600", "dp900"],
+            f"{name} lists these featured Microsoft certifications: {'; '.join(certs)}.",
+            link("Portfolio training and certifications", f"{base}#education"),
+        ),
+        entry(
+            "aeo-agentic-engineering", "What AI and multi-agent data engineering work has Rithvik done?",
+            ["ai", "agentic", "multi-agent", "agents", "martian", "dynamics"],
+            f"{name} showcases {martian['title']}, a Git-backed AI data team with a human merge gate. "
+            + " ".join(martian["highlights"][:2]),
+            link("Portfolio projects", f"{base}#projects"),
+        ),
+    ]
+
+
 def build(data: dict, github: dict) -> dict:
     profile, site = data["profile"], data["site"]
     socials = {s["label"]: s["href"] for s in site["header"]["socialLinks"]}
@@ -131,8 +198,7 @@ def build(data: dict, github: dict) -> dict:
         names = "; ".join(c["name"] + (f" ({c['issuer']})" if c.get("issuer") else "") for c in certifications)
         entries.append(entry(
             "certifications", "Certifications",
-            ["certification", "certifications", "certified", "certificate", "certificates", "cert", "certs",
-             "dp-203", "dp-900", "dp-600", "dp203", "dp900", "dp600", "microsoft", "azure"],
+            ["certification", "certifications", "certified", "certificate", "certificates", "cert", "certs"],
             f"Certifications: {names}.",
             link("LinkedIn", linkedin),
         ))
@@ -235,6 +301,7 @@ def build(data: dict, github: dict) -> dict:
         ["location", "located", "based", "live", "lives", "city", "relocate", "relocation", "remote"],
         f"Based in {site['hero']['location']}.",
     ))
+    entries.extend(recruiter_answers(data))
 
     return {
         "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

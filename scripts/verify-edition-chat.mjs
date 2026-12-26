@@ -339,11 +339,27 @@ async function main() {
       };
     });
     if (defUi.title !== 'Ask about Rithvik') failures.push(`FAIL default title: ${defUi.title}`);
-    const expectedChips = JSON.parse(readFileSync(join(ROOT, 'src/data/knowledge.json'), 'utf8')).suggestions;
+    const { suggestions: expectedChips, entries } = JSON.parse(
+      readFileSync(join(ROOT, 'src/data/knowledge.json'), 'utf8'),
+    );
     if (defUi.chips.join(',') !== expectedChips.join(',')) {
       failures.push(`FAIL default chips: ${defUi.chips.join(', ')}`);
     }
     if (!/Ask about Rithvik/.test(defAria)) failures.push(`FAIL default launcher: ${defAria}`);
+    for (const [question, id] of [
+      ['What certifications does he list?', 'certifications'],
+      ['What Microsoft certifications does Rithvik have?', 'aeo-microsoft-certifications'],
+    ]) {
+      await defPage.type('#ask-rithvik-input', question);
+      await defPage.click('[role="dialog"] button[type="submit"]');
+      const expected = entries.find((entry) => entry.id === id).answer;
+      await defPage.waitForFunction((answer) =>
+        [...document.querySelectorAll('[role="dialog"] p')].some((message) => message.textContent === answer),
+      { timeout: 5000 }, expected);
+    }
+    if (!(await defPage.$('[role="dialog"] a[href$="#education"]')) || !(await defPage.$('#education'))) {
+      failures.push('FAIL default certifications: missing link to the Education section');
+    }
     if (defBucket.console.length) failures.push(`FAIL default console: ${defBucket.console.join(' | ')}`);
     await defPage.close();
     process.stdout.write('.');

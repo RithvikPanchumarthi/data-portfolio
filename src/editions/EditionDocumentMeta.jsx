@@ -20,11 +20,13 @@ const EditionDocumentMeta = () => {
       applyDocumentMeta({
         title: editionDocumentTitle(meta),
         description: editionMetaDescription(meta),
+        noindex: true,
       });
     } else if (kind === 'directory' || kind === 'unknown') {
       applyDocumentMeta({
         title: directoryDocumentTitle(count),
         description: directoryMetaDescription(count),
+        noindex: true,
       });
     } else {
       applyDocumentMeta({

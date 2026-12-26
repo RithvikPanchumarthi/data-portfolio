@@ -1,0 +1,106 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { createFaq, createProfile, recruiterFaqIds, renderPublicFiles } from './seo-assets.mjs';
+
+const canonical = 'https://rithvikpanchumarthi.github.io/data-portfolio/';
+
+function read(path) {
+  const content = readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  assert.ok(content.trim(), `${path} is empty`);
+  assert.ok(!content.includes('\u2014'), `${path} contains an em dash`);
+  return content;
+}
+
+function parseJson(content, label) {
+  try {
+    const data = JSON.parse(content);
+    assert.ok(!JSON.stringify(data).includes('\u2014'), `${label} contains an escaped em dash`);
+    return data;
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) throw error;
+    throw new Error(`${label}: ${error.message}`);
+  }
+}
+
+const nonEmptyString = (value) => typeof value === 'string' && value.trim().length > 0;
+const nonEmptyArray = (value) => Array.isArray(value) && value.length > 0;
+
+const knowledge = parseJson(read('src/data/knowledge.json'), 'knowledge.json');
+assert.ok(nonEmptyArray(knowledge?.entries), 'knowledge.json needs entries');
+assert.equal(new Set(knowledge.entries.map(({ id }) => id)).size, knowledge.entries.length,
+  'knowledge.json contains duplicate entry IDs');
+for (const id of recruiterFaqIds) {
+  const entry = knowledge.entries.find((candidate) => candidate.id === id);
+  assert.ok(entry && nonEmptyString(entry.topic) && entry.topic.endsWith('?')
+    && nonEmptyString(entry.answer) && nonEmptyArray(entry.keywords) && nonEmptyArray(entry.links),
+  `knowledge.json needs a complete recruiter Q&A entry for ${id}`);
+}
+
+const files = renderPublicFiles(createProfile(), knowledge);
+for (const name of ['llms.txt', 'llms-full.txt', 'profile.json', 'sitemap.xml', 'robots.txt']) {
+  const source = read(`public/${name}`);
+  const built = read(`dist/${name}`);
+  assert.ok(source === files[name], `public/${name} is stale; run npm run build:seo`);
+  assert.ok(built === source, `dist/${name} differs from public/${name}; run npm run build`);
+}
+
+const profile = parseJson(files['profile.json'], 'profile.json');
+for (const field of ['name', 'headline']) {
+  assert.ok(nonEmptyString(profile?.[field]), `profile.json needs ${field}`);
+}
+for (const field of ['skills', 'projects', 'experience', 'certifications']) {
+  assert.ok(nonEmptyArray(profile?.[field]), `profile.json needs a non-empty ${field} array`);
+}
+assert.equal(profile.links?.portfolio, canonical, 'profile.json has the wrong portfolio URL');
+
+const sitemapUrl = new URL('sitemap.xml', canonical).href;
+assert.ok(files['robots.txt'].split(/\r?\n/).includes(`Sitemap: ${sitemapUrl}`),
+  `robots.txt must declare ${sitemapUrl}`);
+const sitemapLocations = JSON.parse(execFileSync('python3', ['-c', `
+import json, sys
+from xml.etree import ElementTree
+
+ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+root = ElementTree.parse(sys.stdin).getroot()
+if root.tag != ns + "urlset":
+    sys.exit("sitemap.xml must have a sitemap urlset root")
+print(json.dumps([node.text for node in root.findall(f"{ns}url/{ns}loc")]))
+`], { input: files['sitemap.xml'], encoding: 'utf8' }));
+assert.ok(sitemapLocations.includes(canonical), 'sitemap.xml is missing the canonical portfolio URL');
+assert.ok(sitemapLocations.every((location) =>
+  !new URL(location).searchParams.has('company')), 'sitemap.xml must not list company URLs');
+
+const html = read('dist/index.html');
+const canonicalTags = (html.match(/<link\b[^>]*>/gi) ?? [])
+  .filter((tag) => /\brel=["']canonical["']/i.test(tag));
+assert.equal(canonicalTags.length, 1, 'dist/index.html must have exactly one canonical tag');
+assert.equal(canonicalTags[0].match(/\bhref=["']([^"']+)["']/i)?.[1], canonical,
+  'dist/index.html has the wrong canonical URL');
+const robotsTags = (html.match(/<meta\b[^>]*>/gi) ?? [])
+  .filter((tag) => /\bname=["'](?:robots|googlebot)["']/i.test(tag));
+assert.ok(robotsTags.every((tag) =>
+  !/\b(?:noindex|none)\b/i.test(tag.match(/\bcontent=["']([^"']*)["']/i)?.[1] ?? '')),
+  'dist/index.html must not prevent indexing the default portfolio');
+
+const rootFallback = html.match(/<div\b[^>]*\bid=["']root["'][^>]*>\s*<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
+const noscriptFallback = html.match(/<noscript\b[^>]*>([\s\S]*?)<\/noscript>/i)?.[1];
+assert.ok([rootFallback, noscriptFallback].some((content) =>
+  content && /<h1\b[^>]*>\s*[^<\s]/i.test(content)),
+  'dist/index.html is missing prerendered portfolio content');
+
+const schemas = [...html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
+  .map(([, content]) => parseJson(content, 'dist/index.html JSON-LD'));
+const graph = schemas.flatMap((schema) => Array.isArray(schema?.['@graph']) ? schema['@graph'] : []);
+for (const type of ['Person', 'ProfilePage', 'ItemList', 'FAQPage']) {
+  assert.ok(graph.some((node) => node?.['@type'] === type), `JSON-LD @graph is missing ${type}`);
+}
+const faq = graph.find((node) => node?.['@type'] === 'FAQPage').mainEntity;
+assert.ok(nonEmptyArray(faq), 'JSON-LD FAQPage needs a non-empty mainEntity array');
+assert.deepEqual(faq, createFaq(knowledge.entries).map(({ question, answer }) => ({
+  '@type': 'Question',
+  name: question,
+  acceptedAnswer: { '@type': 'Answer', text: answer },
+})), 'JSON-LD FAQPage is out of sync with knowledge.json');
+
+console.log(`PASS SEO assets, canonical URL, prerendered HTML, JSON-LD and ${recruiterFaqIds.length} recruiter Q&A entries.`);
