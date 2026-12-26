@@ -5,13 +5,18 @@ const knowledgeFile = new URL('../src/data/knowledge.json', import.meta.url);
 const questions = {
   intro: 'Who is Rithvik Panchumarthi?',
   'current-role': 'What is Rithvik’s current role?',
-  location: 'Where is Rithvik based?',
-  skills: 'What tools and skills does Rithvik use?',
-  pipelines: 'What medallion architecture does Rithvik work on?',
   projects: 'What projects are in Rithvik’s portfolio?',
   education: 'What is Rithvik’s educational background?',
-  contact: 'How can I contact Rithvik?',
 };
+
+export const recruiterFaqIds = [
+  'aeo-databricks-medallion',
+  'aeo-insurance-modeling',
+  'aeo-cloud-stack',
+  'aeo-location-contact',
+  'aeo-microsoft-certifications',
+  'aeo-agentic-engineering',
+];
 
 const copy = (value) => value.replaceAll('\u2014', '–');
 const json = (value) => copy(JSON.stringify(value, null, 2));
@@ -72,9 +77,9 @@ export function createProfile({ profile, projects, pipelines, site } = portfolio
 const readKnowledge = () => JSON.parse(readFileSync(knowledgeFile, 'utf8'));
 
 export function createFaq(entries = readKnowledge().entries) {
-  return Object.entries(questions).flatMap(([id, question]) => {
+  return [...Object.keys(questions), ...recruiterFaqIds].flatMap((id) => {
     const entry = entries.find((candidate) => candidate.id === id);
-    return entry?.answer ? [{ question, answer: entry.answer }] : [];
+    return entry?.answer ? [{ question: questions[id] ?? entry.topic, answer: entry.answer }] : [];
   });
 }
 

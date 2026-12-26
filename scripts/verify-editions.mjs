@@ -7,6 +7,7 @@ import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { portfolioData } from '../src/data/portfolioData.js';
 import { stubTelemetry } from './qa-telemetry.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -22,6 +23,7 @@ const VIEWPORTS = [
 ];
 const IGNORE_ERROR = /google-analytics|googletagmanager|clarity\.ms|gtag\/js|doubleclick|chrome-extension/i;
 const REQUIRED_META = ['slug', 'name', 'hq', 'industry', 'accent', 'tagline'];
+const CANONICAL = portfolioData.site.editions.liveUrl;
 
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
@@ -171,6 +173,8 @@ async function snapshot(page) {
       .filter((img) => img.getAttribute('alt') === null && img.getAttribute('role') !== 'presentation')
       .map((img) => img.getAttribute('src') || '(no src)');
     return {
+      canonical: [...document.head.querySelectorAll('link[rel="canonical"]')].map((tag) => tag.getAttribute('href')),
+      robots: [...document.head.querySelectorAll('meta[name="robots"]')].map((tag) => tag.content),
       h1,
       overflow,
       scrollWidth: document.documentElement.scrollWidth,
@@ -219,6 +223,20 @@ function metaIssues(meta, folderSlug) {
 
 function failLine(label, issues) {
   return `FAIL ${label}: ${issues.join('; ')}`;
+}
+
+function seoIssues(snap, companyRoute) {
+  const issues = [];
+  if (snap.canonical.length !== 1 || snap.canonical[0] !== CANONICAL) {
+    issues.push(`expected canonical ${CANONICAL}, got ${snap.canonical.join('; ') || '(missing)'}`);
+  }
+  if (companyRoute && (snap.robots.length !== 1 || snap.robots[0] !== 'noindex, follow')) {
+    issues.push(`expected robots noindex, follow, got ${snap.robots.join('; ') || '(missing)'}`);
+  }
+  if (!companyRoute && snap.robots.some((value) => /\b(?:noindex|none)\b/i.test(value))) {
+    issues.push(`default portfolio should be indexable, got robots ${snap.robots.join('; ')}`);
+  }
+  return issues;
 }
 
 async function main() {
@@ -299,7 +317,7 @@ async function main() {
       await page.setViewport(viewport);
       await gotoReady(page, path);
       const snap = await snapshot(page);
-      const issues = [];
+      const issues = seoIssues(snap, new URLSearchParams(path).has('company'));
       if (bucket.console.length) issues.push(`console: ${bucket.console.join(' | ')}`);
       if (bucket.page.length) issues.push(`pageerror: ${bucket.page.join(' | ')}`);
       checks(snap, issues, page);
@@ -389,6 +407,12 @@ async function main() {
     } else {
       process.stdout.write('.');
     }
+    await dirPage.evaluate(() => document.head.querySelector('link[rel="canonical"]').remove());
+    await dirPage.click('.ed-dir button[aria-label="Default portfolio"]');
+    await dirPage.waitForSelector('.editorial-chrome');
+    const restored = seoIssues(await snapshot(dirPage), false);
+    if (restored.length) failures.push(failLine('directory to default SEO metadata', restored));
+    else process.stdout.write('.');
     await dirPage.close();
 
     console.log(`\nChecking ${editions.length} editions × ${VIEWPORTS.length} viewports...`);
@@ -412,7 +436,7 @@ async function main() {
       process.exit(1);
     }
 
-    console.log(`PASS 60/60 editions clean at 1440 and 390. Directory, MN HQ, search, landmarks, images, and meta schema OK.`);
+    console.log(`PASS 60/60 editions clean at 1440 and 390. Directory, MN HQ, search, landmarks, images, meta schema, and SEO metadata OK.`);
     await shutdown();
   } catch (err) {
     console.error(err);

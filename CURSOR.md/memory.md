@@ -18,7 +18,7 @@ Last updated: 2026-12-26
 | Views | Default `editorial`. Query `?view=workbench\|editorial` wins, then `localStorage` `portfolio_view_mode_v2`, then Editorial. Toggle labels in `site.views`. Initial hash deep links scroll once the view mounts; switching views via `ViewToggle` clears stale section hashes and scrolls to the top. Workbench content is `React.lazy`. Only the active view mounts an `<h1>`. |
 | Company editions | Optional recruiter skins via `?company=<slug>` (lazy UI) and `?company=all` (directory). Registry: `src/editions/registry.js` (`import.meta.glob` of 60 plugin folders). Unofficial showcases, typographic marks only, facts from `portfolioData`. Chrome copy in `site.editions`. Add companies with `npm run new:edition`. Directory: search + 7 category pills (`role="tablist"`) + Twin Cities / MN HQ (`MN` or `Minnesota` in HQ, `aria-pressed`). Copy Recruiter Link / Outreach Note / Share Pack (offline SVG QR + Direct Link, LinkedIn DM, Recruiter Email). Export CSV (60) downloads `rithvik-company-editions.csv`. `document.title` and meta description follow `?company=` (restore default on `/`). Print / Save PDF via `@media print` (share pack hidden). Headers show **Company Editions (N)** from `listEditions().length`. QA: `npm run verify:editions` (landmarks, images, `meta.js` schema, 0 console errors). CI: `.github/workflows/verify-editions.yml` on PR/push when editions, scripts, `App.jsx`, or `package.json` change. |
 | Pipelines | Workbench: `#workbench` 3-pane console (DAG + conceptual Silver DDL for 7 entities + 4 quality gates) with `#pipelines` alias. Editorial: `PipelineArchitecture.jsx` tabs plus Silver entity chips (`entity`, `address`, `phone`, `claim`, `policy`, `risk`, `coverage`). Same `portfolioData.pipelines`. No Fabric / AutoSys. Tokens `--bronze` / `--silver` / `--gold`. |
-| SEO / previews | `npm run build` regenerates `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, and `profile.json` in `public/`. Production HTML includes semantic fallback and Schema.org `Person`, `ProfilePage`, project `SoftwareSourceCode`, and `FAQPage` from portfolio and chat data. Canonical, Open Graph + Twitter tags, `public/og-image.png`, and Vite-managed `href="/favicon.svg"` stay unchanged. |
+| SEO / previews | `npm run build` regenerates `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, and `profile.json` in `public/`. Production HTML includes semantic fallback and Schema.org `Person`, `ProfilePage`, project `SoftwareSourceCode`, and `FAQPage` with recruiter Q&A from chat knowledge. Company editions, the directory, and unknown company routes use the main canonical URL and `noindex, follow` after React renders. The default portfolio is indexable. PR CI runs `npm run verify:seo` and `npm run verify:edition-chat`. Open Graph + Twitter tags and the Vite-managed favicon stay unchanged. |
 | Hero | Workbench: sticky `WorkbenchHeader` H1 (name + Senior Data Engineer) + medallion console. Editorial: Elias hero (`site.eliasHero`) with the Curi/Databricks headline as its H1 and the featured project alongside it on wide screens. Portrait off. |
 | Header | Workbench sticky header (H1 + ViewToggle + `site.header.nav`). Editorial has one sticky bar with the orange-and-ink wordmark, view toggle, and Company Editions link. |
 | Intro | `PoolIntro` / `lazy-float-pool` are **not** on the landing path in either view, so `#projects` / `#contact` exist on first paint. |
@@ -48,10 +48,14 @@ Last updated: 2026-12-26
 
 ## Session log (newest first)
 
+### 2026-12-26: [Devin] SEO, AEO, and agent discovery Step 2
+
+- Added six recruiter Q&As grounded in portfolio data, surfaced in chat knowledge and the prerendered FAQ.
+- Verified canonical and robots metadata for company routes and added PR checks for generated discovery assets and edition chat. Scheduled freshness remains a separate step.
+
 ### 2026-12-26: [Devin] Build SEO, AEO, and agent-discovery assets
 
 - Added `npm run build:seo`, run automatically by `npm run build`. Vite embeds portfolio fallback HTML and Schema.org JSON-LD in the production page. The generator uses `portfolioData.js` and existing chat answers without changing either source.
-- The discovery plan’s edition canonical hygiene, expanded chat answers, CI verification, and scheduled freshness are separate steps.
 
 ### 2026-12-26: [Devin] Move the Editorial wordmark into the sticky header
 

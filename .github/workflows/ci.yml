@@ -28,5 +28,24 @@ jobs:
       - name: Verify base-path favicon
         run: grep -F '/data-portfolio/favicon.svg' dist/index.html
 
+      - name: Verify SEO assets
+        run: |
+          npm run verify:seo
+          git diff --exit-code -- public/llms.txt public/llms-full.txt public/profile.json public/sitemap.xml public/robots.txt
+
+      - name: Ensure Chrome is available
+        run: |
+          if chrome="$(command -v google-chrome-stable || command -v google-chrome)"; then
+            echo "CHROME_PATH=$chrome" >> "$GITHUB_ENV"
+          else
+            npx --yes playwright@1.49.1 install --with-deps chromium
+            chrome="$(find "$HOME/.cache/ms-playwright" -type f -name chrome -print -quit)"
+            test -x "$chrome"
+            echo "CHROME_PATH=$chrome" >> "$GITHUB_ENV"
+          fi
+
+      - name: Verify edition chat
+        run: npm run verify:edition-chat
+
       - name: Build chat knowledge
         run: npm run build:knowledge

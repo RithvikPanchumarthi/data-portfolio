@@ -56,11 +56,26 @@ export const editionMetaDescription = (meta) =>
 export const directoryMetaDescription = (count) =>
   interpolate(copy().directoryMetaDescription, { count: String(count) });
 
-export const applyDocumentMeta = ({ title, description }) => {
+export const applyDocumentMeta = ({ title, description, noindex = false }) => {
   if (typeof document === 'undefined') return;
   document.title = title;
   const tag = document.querySelector('meta[name="description"]');
   if (tag) tag.setAttribute('content', description);
+
+  const canonical = document.head.querySelector('link[rel="canonical"]') ?? document.createElement('link');
+  canonical.rel = 'canonical';
+  canonical.href = copy().liveUrl;
+  if (!canonical.parentNode) document.head.append(canonical);
+
+  const robots = document.head.querySelector('meta[name="robots"]');
+  if (!noindex) {
+    robots?.remove();
+    return;
+  }
+  const robotsTag = robots ?? document.createElement('meta');
+  robotsTag.name = 'robots';
+  robotsTag.content = 'noindex, follow';
+  if (!robots) document.head.append(robotsTag);
 };
 
 export const csvEscape = (value) => {
