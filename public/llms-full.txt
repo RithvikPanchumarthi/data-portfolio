@@ -1,0 +1,279 @@
+# Rithvik Panchumarthi
+
+Senior Data Engineer | SQL, Azure, Databricks, Snowflake, Python, GCP, BI
+
+[Live portfolio](https://rithvikpanchumarthi.github.io/data-portfolio/)
+
+## About
+
+I'm a Senior Data Engineer with expertise in designing scalable data solutions and transforming complex datasets into actionable business insights. With hands-on experience across the full data lifecycle, I specialize in building robust ETL/ELT pipelines, optimizing cloud architectures, and creating analytics-ready datasets that drive strategic decision-making. My technical foundation spans cloud platforms including Azure, Snowflake, and GCP, combined with strong analytical skills in SQL, Python, and visualization tools.
+
+Minneapolis, MN, USA (Open to Relocation)
+
+- Data & Analytics Engineering: End-to-end data solutions from pipeline engineering to analytical insights.
+- Cloud Architecture Expertise: Azure certified with hands-on experience in Snowflake, GCP, and multi-cloud solutions.
+
+## Current role
+
+### Senior Data Engineer at Curi
+
+Oct 2025 – Present · Greater Minneapolis-St. Paul Area
+
+- Ran SQL-based ETL validation across Databricks and AWS pipelines (Spark, Airflow, Delta Lake) for Investment Management, Medical, and Insurance domains.
+- Mapped source columns to target schemas and checked foreign keys, primary-key uniqueness, NOT NULL, orphan records, duplicates, and row counts across bronze, silver, silver\_stage, and gold.
+- Engineered 10+ SQL conversion notebooks with DDL and INSERT pipelines that populate silver-layer Delta tables (entity, address, phone, claim, policy, risk, coverage).
+- Used anti-joins and ROW\_NUMBER() partitioning to enforce one-primary-per-entity rules on high-volume insurance data.
+- Maintained GitHub CI/CD workflows and pull-request reviews for Databricks notebooks and schema migrations.
+
+## Experience
+
+### Senior Data Engineer at Curi
+
+Oct 2025 – Present · Greater Minneapolis-St. Paul Area
+
+- Ran SQL-based ETL validation across Databricks and AWS pipelines (Spark, Airflow, Delta Lake) for Investment Management, Medical, and Insurance domains.
+- Mapped source columns to target schemas and checked foreign keys, primary-key uniqueness, NOT NULL, orphan records, duplicates, and row counts across bronze, silver, silver\_stage, and gold.
+- Engineered 10+ SQL conversion notebooks with DDL and INSERT pipelines that populate silver-layer Delta tables (entity, address, phone, claim, policy, risk, coverage).
+- Used anti-joins and ROW\_NUMBER() partitioning to enforce one-primary-per-entity rules on high-volume insurance data.
+- Maintained GitHub CI/CD workflows and pull-request reviews for Databricks notebooks and schema migrations.
+
+### Data Consultant at On-Demand Group
+
+Oct 2025 – Jun 2026
+
+- Represented On-Demand Group as a data consultant on modern data platforms for Curi.
+- Developed SQL and Databricks expertise and implemented CI/CD deployments to streamline project workflows.
+
+### Software Engineer at Cloud IT Tec Inc
+
+Sep 2025 – Oct 2025
+
+### Data Engineer at Midtown Consulting Group
+
+Jan 2025 – Jun 2025
+
+- Validated ingestion, curation, and provisioning workflows with Azure Data Factory, Azure Data Lake Storage, and Azure Synapse Analytics (client: University of Central Florida).
+- Applied SQL and Spark transformations and Azure DevOps CI/CD for automated pipeline releases.
+- Supported Power BI reporting from SQL managed instances and Synapse serverless SQL pools.
+
+### Data Analyst at Midtown Consulting Group
+
+Nov 2023 – Dec 2024 · Orlando, Florida, United States
+
+- Built Power BI dashboards and Azure Analysis Services models for leadership KPI tracking.
+- Added data validation rules and Azure Purview governance to catch data discrepancies.
+- Automated SQL and Power BI reporting for student-feedback turnaround (University of Central Florida).
+
+### Graduate Research Assistant at St. Cloud State University
+
+Jan 2022 – Dec 2022 · St Cloud, Minnesota, United States
+
+- Built SQL Server stored procedures and Python data workflows for course-evaluation reporting.
+- Built Tableau dashboards for faculty course-evaluation reporting.
+
+### Data Analyst at Aarleo technologies
+
+Mar 2019 – Jul 2021
+
+- Built Spark-based ETL/ELT pipelines and Python validation routines for production and inventory analytics.
+- Redesigned SQL Server schemas and tuned Snowflake and Redshift queries.
+- Orchestrated AWS workflows with Glue, S3, Redshift, Airflow, Lambda, and Step Functions.
+- Published Power BI and Tableau dashboards for operational and campaign reporting.
+
+## Medallion architecture
+
+Senior Data Engineer, Curi
+
+Analytical platform on Databricks / AWS for investment management, medical and insurance datasets, built with Apache Spark and orchestrated with Airflow.
+
+- Orchestration: Apache Airflow
+- Compute: Apache Spark on Databricks / AWS
+- CI/CD: Git + GitHub schema migrations, PR reviews in Agile sprints
+
+### Sources
+
+Investment management, medical and insurance datasets.
+
+Technologies: AWS, Databricks
+
+- Source systems feeding the Databricks / AWS analytical platform.
+
+### Bronze
+
+Data landed as ingested.
+
+Technologies: Apache Spark, Delta Lake
+
+- The raw layer that silver tables are rebuilt from, processed with Apache Spark.
+
+### Silver
+
+Cleaned, conformed entity tables.
+
+Entities: entity, address, phone, claim, policy, risk, coverage
+
+Technologies: Spark SQL, Delta Lake
+
+- 10+ SQL conversion notebooks with DDL and INSERT pipelines populate silver Delta tables: entity, address, phone, claim, policy, risk and coverage.
+- Anti-joins and ROW\_NUMBER() partitioning prevent fan-out and duplicates in high-volume insurance transformations.
+
+### Quality gate
+
+Checks before anything moves to gold.
+
+Technologies: Data Quality, SQL
+
+- Primary-key uniqueness, NOT NULL, and duplicate-detection checks.
+- Foreign-key orphan checks and row-count reconciliation keep migrations into gold-layer pipelines reliable.
+
+### Gold
+
+Analytics-ready layer.
+
+Technologies: Delta Lake, Analytics
+
+- Gold-layer pipelines fed only by data that passed the silver checks.
+
+## Projects
+
+### Martian Dynamics: Multi-Agent Data Team
+
+Git-backed 8-agent AI data team (Master/Orchestrator, Architect, Engineer, QA, Analyst, BI Developer, Data Scientist, and ML Engineer). Agents work from JSON task envelopes on stacked PRs under bot/&lt;slug&gt;/&lt;workflow&gt; branches, with automated lane\_check, QA validation reports that include failed\_layer, and a human-in-the-loop merge gate (a human merges PRs). Bronze and Silver run on PostgreSQL 17 / Supabase; Gold is a DuckDB / MotherDuck star schema that powers BI marts, a KPI semantic layer, and demand forecasting and churn models. Current domain is FSB / Jade Kitchen, with companion storefront FSB-User (19 merged PRs) and Data-Software (177 PRs, 164 merged). On 653 demo orders over 90 days, 46/46 product and QA checks passed (a demo window, not production traction).
+
+Technologies: PostgreSQL 17, Supabase, DuckDB, MotherDuck, Medallion Architecture, Star Schema, Multi-Agent Orchestration, Git, Forecasting
+
+- Orchestrator coordinates Architect, Engineer, QA, Analyst, BI Developer, Data Scientist, and ML Engineer from JSON task envelopes on stacked PRs.
+- Bronze and Silver on PostgreSQL 17 / Supabase; Gold is a DuckDB / MotherDuck star schema for BI marts, a KPI semantic layer, and forecasting models.
+- FSB / Jade Kitchen domain, with companion FSB-User (19 merged PRs) and Data-Software (177 PRs, 164 merged).
+- 46/46 product and QA checks passed on 653 demo orders over 90 days (demo window, not production traction).
+
+### Snowflake Cloud Data Warehouse & Governance
+
+Tasty Bytes warehouse on Snowflake: raw, harmonized, and analytics schemas loaded from S3 stages, with RBAC, dynamic masking, and financial governance SQL in the public Snowflake repo.
+
+Technologies: Snowflake, Data Warehousing, RBAC, Data Masking, Resource Monitors, Cost Governance, SQL, Cloud Architecture
+
+- Loaded POS and customer files from S3 stages into raw tables, then joined orders, menu, location, and loyalty into harmonized and analytics views.
+- Designed RBAC roles (admin, data engineer, data scientist, BI, dev) with current and future object grants.
+- Applied dynamic data masking with tag-based PII classification.
+- Implemented resource monitors, auto-suspend/resume, statement timeouts, and on-demand warehouse scaling (Financial\_Governance.sql).
+- [Source code](https://github.com/RithvikPanchumarthi/Snowflake)
+
+### Marketing Campaign Analytics Platform
+
+Tableau Public dashboards plus ETL on an Airbnb dataset, published from the Tableau repo (KPI workbook and geographic views).
+
+Technologies: Tableau, ETL Pipelines, Data Cleaning, Business Intelligence, Campaign Analytics, Visualization
+
+- Cleaned and transformed an Airbnb dataset for dashboard use.
+- Published Tableau dashboards on Tableau Public (KPI metrics workbook and geographic analysis with filters).
+- [Demo](https://public.tableau.com/app/profile/rithvik.sai.panchumarthi)
+
+### Advanced SQL Data Processing
+
+SQL Server cleaning and transformation on the Nashville Housing dataset in WorkwithSQL/SQL2.ipynb.
+
+Technologies: SQL Server, Data Profiling, ETL, Data Validation, Performance Optimization
+
+- Profiled and cleaned Nashville Housing records in SQL Server (SQL2.ipynb).
+- Wrote transformation and validation queries for analytical workloads.
+- Published the notebook in the public WorkwithSQL repository.
+- [Source code](https://github.com/RithvikPanchumarthi/WorkwithSQL/blob/main/SQL2.ipynb)
+
+### WorkVibe: Talent Matching SaaS
+
+DataExpert.io Vibe Coding Challenge: a Next.js 15 SaaS that scores job fit with a weighted Vibe Match instead of keyword search.
+
+Technologies: Next.js, TypeScript, Supabase, PostgreSQL, Prisma, Stripe, Tailwind CSS
+
+- 5-10-5 skill hierarchy (high confidence, moderate, aware) weighted at 100%, 60%, and 20%.
+- Supabase auth with GitHub OAuth; Stripe webhooks for premium accounts.
+- Premium listings sorted with PostgreSQL indexing; structured-output skill extraction from PDF resumes.
+- [Source code](https://github.com/RithvikPanchumarthi/Vibing-with-ZACH-LI)
+- [Demo](https://vibing-with-zach-li-guvx.vercel.app/)
+
+### Sales Performance Analytics Dashboard
+
+Power BI dashboards and Excel models from the Visualization\_with\_PowerBI repo (survey dashboard, store-expense views, DAX and Power Query workbooks).
+
+Technologies: Power BI, Excel, DAX, Data Modeling, KPI Dashboards, Financial Analysis, Visualization
+
+- Built Power BI reports with DAX, Power Query, relationships, drill-down, bins, and conditional formatting.
+- Modeled Excel source workbooks used by those .pbix files.
+- Published a data-professionals survey dashboard alongside store-expense and scenario workbooks.
+- [Source code](https://github.com/RithvikPanchumarthi/Visualization_with_PowerBI)
+
+### COVID-19 Data Intelligence System
+
+SQL analysis of COVID-19 deaths and vaccinations in WorkwithSQL/SQL.ipynb, using the repo's CovidDeaths.csv and CovidVaccinations.csv files.
+
+Technologies: SQL, Data Analysis, Statistical Analysis
+
+- Queried COVID-19 death and vaccination tables in SQL.ipynb.
+- Joined and filtered regional spread and vaccination trends for reporting.
+- Kept the public notebook and CSV sources in the WorkwithSQL repository.
+- [Source code](https://github.com/RithvikPanchumarthi/WorkwithSQL/blob/main/SQL.ipynb)
+
+### Python Data Engineering Suite
+
+Python notebooks in the public python repo: analytics, pandas/NumPy, sqlite3, Spark, and an Amazon product-price scraper.
+
+Technologies: Python, Pandas, NumPy, Matplotlib, Seaborn, Web Scraping, API Integration
+
+- Scraped an Amazon product page with BeautifulSoup and requests, writing title, price, and date to CSV.
+- Practiced pandas, NumPy, sqlite3, and Spark in dedicated Jupyter notebooks.
+- Included file-sorting and CSV-ingest notebooks in the same repository.
+- [Source code](https://github.com/RithvikPanchumarthi/python)
+
+### Enterprise Excel Analytics Solutions
+
+Excel workbooks in WorkwithExcel covering pivot tables, formulas, XLOOKUP, conditional formatting, charts, macros, data cleaning, and dashboards.
+
+Technologies: Microsoft Excel, Financial Modeling, Business Intelligence, Automated Reporting
+
+- Built worksheets with pivot tables, formulas, XLOOKUP, and conditional formatting.
+- Created charts, macros, and dashboard files in themed folders.
+- Documented the cleaning-to-dashboard approach in the repository README.
+- [Source code](https://github.com/RithvikPanchumarthi/WorkwithExcel)
+
+## Skills
+
+- Azure (Data Factory, Synapse, Databricks)
+- Snowflake
+- GCP (BigQuery, Cloud Storage)
+- AWS S3
+- ETL/ELT Pipelines
+- Apache Spark
+- Data Modeling
+- Apache Airflow
+- dbt
+- SQL (Advanced)
+- Python
+- Statistical Analysis
+- Data Validation
+- Power BI
+- Tableau
+- Excel (Advanced)
+- Jupyter Notebooks
+
+## Certifications
+
+- Microsoft Azure DP-203 · Microsoft
+- Microsoft Azure DP-900 · Microsoft
+- Microsoft DP-600 · Microsoft
+- DataOps with Apache Iceberg using Spark, Nessie, and Dremio
+- Data Analytics and Visualization Virtual Experience
+- Microsoft Excel Skills Virtual Experience Program
+
+## Education
+
+- Master's degree, Computer and Information Systems Security/Information Assurance, St. Cloud State University (Aug 2021 – May 2023)
+- Bachelor of Technology (BTech), Computer Science, Jawaharlal Nehru Technological University (2016 – 2020)
+
+## Contact
+
+- [Email](mailto:rithvikpanchumarthi@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/rithvikpanchumarthi/)
+- [GitHub](https://github.com/RithvikPanchumarthi)
+- [Training & Certifications](https://linktr.ee/rithvikpanchumarthi)
+- [Tableau Public](https://public.tableau.com/app/profile/rithvik.sai.panchumarthi)
