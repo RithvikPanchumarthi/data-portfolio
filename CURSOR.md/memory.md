@@ -3,7 +3,7 @@
 
 Durable context for Cursor agents. **Read this at session start. Update it after meaningful work.** Prefer facts written here over chat memory or guesses.
 
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 
 ## Ground truth (do not invent)
 
@@ -15,7 +15,7 @@ Last updated: 2026-12-25
 | Vite base | `/data-portfolio/` |
 | Local URL | Vite default http://localhost:5173/data-portfolio/. On the owner's machine this clone uses **5174** because a sibling clone holds 5173. Cloud sessions use 5173. The Claude desktop preview (`.claude/launch.json`) is pinned to **5180** (`--strictPort`). |
 | Theme | Cream-light editorial (warm cream page, charcoal type, pale yellow accent). Bebas Neue + Inter + IBM Plex Mono (SQL) + Figtree (Elias). Tokens in `src/index.css`. Elias hero keeps `--color-ea-*` orange/ink. No `ThemeToggle`. Dual **view** toggle (Workbench \| Editorial) is not dark mode. |
-| Views | Default `workbench`. Query `?view=workbench\|editorial` wins, then `localStorage` `portfolio_view_mode`, then workbench. Toggle labels in `site.views`. Initial hash deep links scroll on mount; switching views via `ViewToggle` clears stale section hashes and scrolls to the top. Editorial is `React.lazy`. Only the active view mounts an `<h1>`. |
+| Views | Default `editorial`. Query `?view=workbench\|editorial` wins, then `localStorage` `portfolio_view_mode_v2`, then Editorial. Toggle labels in `site.views`. Initial hash deep links scroll once the view mounts; switching views via `ViewToggle` clears stale section hashes and scrolls to the top. Workbench content is `React.lazy`. Only the active view mounts an `<h1>`. |
 | Company editions | Optional recruiter skins via `?company=<slug>` (lazy UI) and `?company=all` (directory). Registry: `src/editions/registry.js` (`import.meta.glob` of 60 plugin folders). Unofficial showcases, typographic marks only, facts from `portfolioData`. Chrome copy in `site.editions`. Add companies with `npm run new:edition`. Directory: search + 7 category pills (`role="tablist"`) + Twin Cities / MN HQ (`MN` or `Minnesota` in HQ, `aria-pressed`). Copy Recruiter Link / Outreach Note / Share Pack (offline SVG QR + Direct Link, LinkedIn DM, Recruiter Email). Export CSV (60) downloads `rithvik-company-editions.csv`. `document.title` and meta description follow `?company=` (restore default on `/`). Print / Save PDF via `@media print` (share pack hidden). Headers show **Company Editions (N)** from `listEditions().length`. QA: `npm run verify:editions` (landmarks, images, `meta.js` schema, 0 console errors). CI: `.github/workflows/verify-editions.yml` on PR/push when editions, scripts, `App.jsx`, or `package.json` change. |
 | Pipelines | Workbench: `#workbench` 3-pane console (DAG + conceptual Silver DDL for 7 entities + 4 quality gates) with `#pipelines` alias. Editorial: `PipelineArchitecture.jsx` tabs plus Silver entity chips (`entity`, `address`, `phone`, `claim`, `policy`, `risk`, `coverage`). Same `portfolioData.pipelines`. No Fabric / AutoSys. Tokens `--bronze` / `--silver` / `--gold`. |
 | SEO / previews | `index.html`: title “Rithvik Panchumarthi \| Senior Data Engineer”, JSON-LD `Person`, canonical, Open Graph + Twitter tags, `public/og-image.png`, `public/favicon.svg` as `href="/favicon.svg"`. |
@@ -23,7 +23,7 @@ Last updated: 2026-12-25
 | Header | Workbench sticky header (H1 + ViewToggle + `site.header.nav`). Editorial sticky chrome (name + ViewToggle) above the Elias navbar. |
 | Intro | `PoolIntro` / `lazy-float-pool` are **not** on the landing path in either view, so `#projects` / `#contact` exist on first paint. |
 | Chat widget | `ChatWidget.jsx` lazy-loaded from `App.jsx`: `aria-modal="true"` + focus trap. Answers via `askRithvik.js` / `knowledge.json`. Copy in `site.chat`. On `?company=<slug>` editions the launcher is **Ask about Rithvik × [Company]** (accent ring, print-hidden) with 3 meta-derived chips; fit answers cite edition highlights plus verified Curi / Databricks / Martian / cert facts and never claim employment at the named company. Default `/` chat is unchanged. |
-| Motion | `framer-motion` 11 is in the lazy Chat and Editorial chunks, not the Workbench main bundle. Grain overlay in `GrainOverlay.jsx`. Reveal is CSS. |
+| Motion | The default Editorial hero and Chat use `framer-motion`. Grain overlay in `GrainOverlay.jsx`. Reveal is CSS. |
 | Project data | Array order = display order. Featured (capped at four): **9, 7, 4, 2** (Martian Dynamics, Snowflake, Tableau campaign analytics, Advanced SQL). Martian Dynamics (9) is the Frontier I 8-agent platform (FSB / Jade Kitchen demo domain; no public repo URL). Snowflake (7) and Martian Dynamics (9) have `architecture` diagrams. |
 | Contact | Formspree `https://formspree.io/f/xgvlranb` in `portfolioData.site.contact.formspreeUrl`; analytics GA `G-HSZSSRQ2ST`, Clarity `s37la0ur19` in `index.html`. Form errors appear only after interaction (CSS `:user-invalid`, messages in `site.contact.fields.*.error`, `--destructive` token); `useUserInvalidAria` in `Contact.jsx` syncs `aria-invalid` / `aria-describedby` and announces via one polite live region. Submit sends a `_gotcha` honeypot field (Formspree spam filter). |
 | Deploy | GitHub Pages via GitHub Actions (`build_type: workflow`) on push to `main` + weekly + manual dispatch. No `gh-pages` script or dependency. `netlify.toml` removed (2026-11-19); no Netlify site deploys this repo. |
@@ -41,12 +41,17 @@ Last updated: 2026-12-25
 - Content is `src/data/portfolioData.js` (`portfolioData`, `hasExperience`). Split files `profile.js`, `projects.js`, `pipelines.js`, `learning.js`, and `aiStats.js` are gone. `github.json` and `logos.js` remain.
 - Deploy is GitHub Actions only. `netlify.toml` and the `gh-pages` script/devDependency are gone. `deploy.yml` is unchanged.
 - PRs #3–#31 merged and deployed (2026-11-18: #11 rule reconcile, #12 DP-600 + Martian Dynamics; 2026-12-01: #18 Elias hero, #19 pool intro; 2026-12-03: #20 chat widget, deploy incl. the “Build chat knowledge” step succeeded; #22 Projects UI polish, deploy succeeded and the live bundle has the new labels; #24 Contact polish, deploy succeeded and the live bundle has the new form copy; #26 Pipelines tabs, deploy succeeded and the live bundle has the new tablist label; 2026-12-23: #30 unified Workbench | Editorial toggle, merge commit `827c4be`, live at https://rithvikpanchumarthi.github.io/data-portfolio/; 2026-12-23: #31 no-em-dash copy + verified project `highlights`). PRs #28 and #29 were closed unmerged (superseded by #30).
-- Dual view is live on `main`. Default Workbench; Editorial lazy.
+- Dual view defaults to Editorial, with Workbench content loaded on demand.
 - Company Editions: 60 plugin folders, recruiter toolkit, Share Pack, CSV export, CI `verify-editions.yml`, edition-aware chat. Live on `cursor/final-editions-rc-2d2e` (PR #51). `portfolioData.js` keeps PR #31 highlights and no-em-dash Frontier I copy plus `site.editions` / `site.chat.edition`. Do not merge editions PRs unless the owner asks.
 - The remote `claude` and `claude-cloud-session` branches are gone (2026-11-18: only `main` on origin), so `claude/*` branch names work again.
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2026-12-26: [Devin] Editorial landing and hero
+
+- Editorial is the default for new and returning visitors without a saved v2 preference. Workbench remains selectable and honors its explicit URL.
+- After the ink splash the hero navbar shows the full wordmark on the left. The ink dot, link ring, and book disc track the pointer directly relative to the hero, with its bounds refreshed on pointer entry, scroll, and resize.
 
 ### 2026-12-25: [Devin] Fix Workbench and Editorial view toggle jumping to Projects
 

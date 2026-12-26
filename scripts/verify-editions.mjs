@@ -152,6 +152,8 @@ async function snapshot(page) {
       'main, [role="main"], [role="banner"], header, nav, [role="navigation"], [role="contentinfo"], footer, aside, [role="complementary"]',
     );
     const main = document.querySelector('main, [role="main"]');
+    const heroNav = document.querySelector('.ea-nav');
+    const heroWordmark = heroNav?.querySelector('.ea-nav-logo');
     const imgs = [...document.querySelectorAll('img')];
     const brokenImgs = imgs
       .filter((img) => {
@@ -171,6 +173,10 @@ async function snapshot(page) {
       innerWidth: window.innerWidth,
       banner,
       cards,
+      hasEditorialWordmark: Boolean(heroWordmark),
+      wordmarkAtStart: heroWordmark
+        ? Math.abs(heroWordmark.getBoundingClientRect().left - heroNav.getBoundingClientRect().left) <= 1
+        : false,
       title: document.querySelector('h1')?.textContent?.trim() || '',
       hasLandmark: Boolean(landmark),
       hasMain: Boolean(main),
@@ -289,9 +295,12 @@ async function main() {
     console.log(`Registry: ${editions.length} editions`);
     console.log('Checking default portfolio and unknown-slug fallback...');
 
-    for (const vp of [{ name: 'desktop', width: 1440, height: 900 }]) {
+    for (const vp of VIEWPORTS) {
       await runPage(`default ${vp.name}`, '', vp, (snap, issues) => {
         if (snap.h1 < 1) issues.push('missing h1');
+        if (!snap.hasEditorialWordmark) issues.push('missing default Editorial view');
+        else if (!snap.wordmarkAtStart) issues.push('Editorial wordmark is not left-aligned');
+        if (snap.overflow) issues.push(`overflow ${snap.scrollWidth}>${snap.innerWidth}`);
         if (!snap.hasMain && !snap.hasLandmark) issues.push('missing main/landmark');
         if (snap.brokenImgs.length) issues.push(`broken img: ${snap.brokenImgs.join(', ')}`);
         if (snap.missingAlt.length) issues.push(`img missing alt: ${snap.missingAlt.join(', ')}`);

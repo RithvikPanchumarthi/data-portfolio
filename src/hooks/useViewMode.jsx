@@ -1,8 +1,8 @@
 import React, { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState } from 'react';
 
-export const VIEW_STORAGE_KEY = 'portfolio_view_mode';
+export const VIEW_STORAGE_KEY = 'portfolio_view_mode_v2';
 export const VIEW_QUERY_PARAM = 'view';
-export const DEFAULT_VIEW = 'workbench';
+export const DEFAULT_VIEW = 'editorial';
 export const VIEW_MODES = ['workbench', 'editorial'];
 
 const ViewModeContext = createContext(null);

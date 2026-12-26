@@ -1,7 +1,7 @@
 import React, { Suspense, lazy, useLayoutEffect } from 'react';
 import GrainOverlay from './components/GrainOverlay';
 import WorkbenchHeader from './components/WorkbenchHeader';
-import WorkbenchView from './views/WorkbenchView';
+import EditorialView from './views/EditorialView';
 import { ViewModeProvider, useViewMode } from './hooks/useViewMode';
 import { CompanyEditionProvider, useCompanyEdition } from './hooks/useCompanyEdition.jsx';
 import { loadEditionLazy } from './editions/registry.js';
@@ -10,17 +10,17 @@ import EditionDocumentMeta from './editions/EditionDocumentMeta.jsx';
 import { portfolioData } from './data/portfolioData.js';
 
 const ChatWidget = lazy(() => import('./components/ChatWidget'));
-const EditorialView = lazy(() => import('./views/EditorialView'));
+const WorkbenchView = lazy(() => import('./views/WorkbenchView'));
 const EditionsDirectory = lazy(() => import('./editions/EditionsDirectory'));
 
 const a11y = portfolioData.site.a11y;
 const views = portfolioData.site.views;
 const editionsCopy = portfolioData.site.editions;
 
-const EditorialFallback = () => (
-  <main id="main-content" className="min-h-screen px-4 py-24 text-sm tracking-widest uppercase text-muted-foreground">
-    {views.loadingEditorial}
-  </main>
+const WorkbenchFallback = () => (
+  <p className="min-h-screen px-4 py-24 text-sm tracking-widest uppercase text-muted-foreground">
+    {views.loadingWorkbench}
+  </p>
 );
 
 const EditionFallback = () => (
@@ -43,10 +43,13 @@ const jumpToHash = () => {
   return () => window.clearTimeout(timer);
 };
 
+function InitialHashJump() {
+  useLayoutEffect(() => jumpToHash(), []);
+  return null;
+}
+
 function DefaultPortfolio() {
   const { mode } = useViewMode();
-
-  useLayoutEffect(() => jumpToHash(), []);
 
   return (
     <div id="top" className="min-h-screen bg-background text-foreground isolate">
@@ -55,13 +58,17 @@ function DefaultPortfolio() {
         <>
           <WorkbenchHeader />
           <main id="main-content">
-            <WorkbenchView />
+            <Suspense fallback={<WorkbenchFallback />}>
+              <WorkbenchView />
+              <InitialHashJump />
+            </Suspense>
           </main>
         </>
       ) : (
-        <Suspense fallback={<EditorialFallback />}>
+        <>
           <EditorialView />
-        </Suspense>
+          <InitialHashJump />
+        </>
       )}
     </div>
   );

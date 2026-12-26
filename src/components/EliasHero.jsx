@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Elias from './ui/elias-author-hero';
 import { portfolioData } from '../data/portfolioData.js';
 
@@ -33,24 +33,27 @@ const books = hero.books
 const socialLinks = site.header.socialLinks.map(({ label, href }) => ({ label, href }));
 
 // Hash deep links skip the ink splash so overflow:hidden never blocks first-paint scroll.
-const skipSplashForDeepLink =
-  typeof window !== 'undefined' && Boolean(window.location.hash);
+const EliasHero = () => {
+  const [skipSplashForDeepLink] = useState(
+    () => typeof window !== 'undefined' && Boolean(window.location.hash),
+  );
 
-const EliasHero = () => (
-  <Elias
-    brand={hero.brand}
-    name={hero.name}
-    nameScale={hero.nameScale}
-    navLinks={hero.navLinks}
-    navCta={{ label: hero.navCtaLabel, href: site.hero.resume.href }}
-    navStatus={hero.navStatus}
-    intro={{ ...hero.intro, description: site.header.quote }}
-    {...(hero.portrait ? { portrait: hero.portrait } : {})}
-    books={books}
-    bookCard={hero.bookCard}
-    socialLinks={socialLinks}
-    {...(skipSplashForDeepLink ? { reducedMotion: true } : {})}
-  />
-);
+  return (
+    <Elias
+      brand={hero.brand}
+      name={hero.name}
+      nameScale={hero.nameScale}
+      navLinks={hero.navLinks}
+      navCta={{ label: hero.navCtaLabel, href: site.hero.resume.href }}
+      navStatus={hero.navStatus}
+      intro={{ ...hero.intro, description: site.header.quote }}
+      {...(hero.portrait ? { portrait: hero.portrait } : {})}
+      books={books}
+      bookCard={hero.bookCard}
+      socialLinks={socialLinks}
+      {...(skipSplashForDeepLink ? { reducedMotion: true } : {})}
+    />
+  );
+};
 
 export default EliasHero;

@@ -833,7 +833,7 @@ export const portfolioData = {
       "groupLabel": "Portfolio view",
       "workbench": "Workbench",
       "editorial": "Editorial",
-      "loadingEditorial": "Loading editorial view"
+      "loadingWorkbench": "Loading workbench view"
     },
     "editions": {
       "navLabel": "Company Editions",
@@ -885,7 +885,7 @@ export const portfolioData = {
       "outreachNote": "Hi, I put together an unofficial custom showcase of my data engineering work for {company}: {url}\n\nI am {role} at {employer} in {location} ({certs}). The page restyles verified portfolio facts only. It is a design homage, not an affiliation or employment claim.\n\nHappy to walk through the Curi Databricks medallion work, Snowflake, or Martian Dynamics if useful.\nRithvik Panchumarthi"
     },
     "eliasHero": {
-      "brand": { "name": "Rithvik", "href": "#top" },
+      "brand": { "name": "Rithvik Panchumarthi", "href": "#top" },
       "name": { "first": "Rithvik", "last": "Panchumarthi" },
       "nameScale": { "first": 0.68, "last": 0.5 },
       "navLinks": {
