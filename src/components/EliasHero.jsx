@@ -32,9 +32,8 @@ const books = hero.books
 
 const socialLinks = [...site.header.socialLinks, site.hero.resume];
 
-// Hash deep links skip the ink splash so overflow:hidden never blocks first-paint scroll.
 const EliasHero = () => {
-  const [skipSplashForDeepLink] = useState(
+  const [isDeepLink] = useState(
     () => typeof window !== 'undefined' && Boolean(window.location.hash),
   );
 
@@ -42,12 +41,13 @@ const EliasHero = () => {
     <Elias
       name={hero.name}
       nameScale={hero.nameScale}
+      showSplash={false}
       intro={{ ...hero.intro, description: site.header.quote }}
       {...(hero.portrait ? { portrait: hero.portrait } : {})}
       books={books}
       bookCard={hero.bookCard}
       socialLinks={socialLinks}
-      {...(skipSplashForDeepLink ? { reducedMotion: true } : {})}
+      {...(isDeepLink ? { reducedMotion: true } : {})}
     />
   );
 };

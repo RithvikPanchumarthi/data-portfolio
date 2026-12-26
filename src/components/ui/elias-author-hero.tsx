@@ -125,6 +125,7 @@ export interface EliasProps {
   motion?: Overrides< EliasMotion >
   /** Overrides for the opening splash timings. Default: the original design values */
   splash?: Partial< EliasSplash >
+  showSplash?: boolean
   /** Forces reduced motion on or off; by default the visitor's prefers-reduced-motion setting is used */
   reducedMotion?: boolean
   /** Extra classes for the outer wrapper */
@@ -170,6 +171,7 @@ interface EliasContextValue {
   SOCIAL_LINKS: EliasSocialLink[]
   MOTION: EliasMotion
   SPLASH: EliasSplash
+  SHOW_SPLASH: boolean
   REDUCED: boolean | undefined
 }
 
@@ -510,7 +512,7 @@ const WRITTEN = {
 
 const AuthorIntro = () => {
   // Hooks
-  const { INTRO, MOTION } = useElias()
+  const { INTRO, MOTION, SHOW_SPLASH } = useElias()
   const reduceMotion = useReduce()
   const started = useIntroStarted()
 
@@ -542,8 +544,8 @@ const AuthorIntro = () => {
           <m.span
             key={line}
             className='block'
-            initial={WRITTEN.hidden}
-            animate={started ? WRITTEN.shown : undefined}
+            initial={SHOW_SPLASH ? WRITTEN.hidden : false}
+            animate={SHOW_SPLASH && started ? WRITTEN.shown : undefined}
             transition={reveal(reduceMotion, start + 0.1 + index * 0.09, 1)}
           >
             {index > 0 && ' '}{line}
@@ -561,8 +563,8 @@ const AuthorIntro = () => {
 
       <m.p
         className='ea-intro-description text-ea-muted font-light'
-        initial={{ opacity: 0, transform: 'translateY(10px)' }}
-        animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
+        initial={SHOW_SPLASH ? { opacity: 0, transform: 'translateY(10px)' } : false}
+        animate={SHOW_SPLASH && started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
         transition={reveal(reduceMotion, start + 0.55, 0.9)}
       >
         {INTRO.description}
@@ -1135,7 +1137,7 @@ const FeaturedBook = () => {
 
 const HeroSection = () => {
   // Context
-  const { BOOKS, IMAGES, LETTER: letter, MOTION, NAME, REDUCED } = useElias()
+  const { BOOKS, IMAGES, LETTER: letter, MOTION, NAME, REDUCED, SHOW_SPLASH } = useElias()
 
   // States
   const [opened, setOpened] = useState(false)
@@ -1149,8 +1151,8 @@ const HeroSection = () => {
   const mediaReduced = useMediaQuery(MEDIA.reducedMotion)
   const prefersReduced = REDUCED ?? mediaReduced
 
-  // The entrance waits for the splash to open, or plays at once when the visitor asks for reduced motion
-  const started = opened || prefersReduced
+  const showSplash = SHOW_SPLASH && !prefersReduced
+  const started = !showSplash || opened
 
   // Tracks whether any of the hero is on screen while the tab is visible
   useEffect(() => {
@@ -1184,7 +1186,7 @@ const HeroSection = () => {
       aria-label={`${NAME.first} ${NAME.last}`}
       className='ea-hero bg-ea-page text-ea-ink font-ea-sans relative'
     >
-      {!prefersReduced && (
+      {showSplash && (
         <>
           <AuthorInkOutline />
           <InkSplash onOpen={handleSplashOpen} />
@@ -1977,6 +1979,7 @@ const Elias = ({
   socialLinks = [],
   motion,
   splash,
+  showSplash = true,
   reducedMotion,
   className
 }: EliasProps) => {
@@ -1998,6 +2001,7 @@ const Elias = ({
       letter: { ...DEFAULT_MOTION.letter, ...motion?.letter }
     },
     SPLASH: { ...DEFAULT_SPLASH, ...splash },
+    SHOW_SPLASH: showSplash,
     REDUCED: reducedMotion
   }
 

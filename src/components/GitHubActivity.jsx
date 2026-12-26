@@ -130,6 +130,7 @@ const GitHubActivity = ({ drawer = false }) => {
   return (
     <section id="github" className="section-padding-tight">
       <div className="container-max">
+        {drawer && <h2 className="sr-only">{copy.title}</h2>}
         {drawer ? (
           <details
             className="github-drawer border border-border bg-card"

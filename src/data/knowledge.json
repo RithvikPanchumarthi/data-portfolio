@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T03:49:05Z",
+  "generatedAt": "2026-12-26T21:42:33Z",
   "greeting": "Hi! Ask me about Rithvik: his current role, projects, skills, certifications or how to reach him.",
   "suggestions": [
     "Current role",
@@ -442,10 +442,6 @@
         {
           "label": "Code",
           "href": "https://github.com/RithvikPanchumarthi/Vibing-with-ZACH-LI"
-        },
-        {
-          "label": "Live demo",
-          "href": "https://vibing-with-zach-li-guvx.vercel.app/"
         }
       ]
     },

@@ -104,9 +104,9 @@ WHERE passed_silver_checks = TRUE;`,
       <div className="dbx-workspace">
         <aside className="dbx-side">
           <Mark />
-          <h2>Workspace</h2>
+          <p className="dbx-side-label">Workspace</p>
           <p className="dbx-ws-name">curi.lakehouse / medallion</p>
-          <h2>Notebooks</h2>
+          <p className="dbx-side-label">Notebooks</p>
           <ul
             className="dbx-files"
             role="tablist"
