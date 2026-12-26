@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T21:42:33Z",
+  "generatedAt": "2026-12-26T23:12:33Z",
   "greeting": "Hi! Ask me about Rithvik: his current role, projects, skills, certifications or how to reach him.",
   "suggestions": [
     "Current role",
@@ -243,15 +243,7 @@
         "certificate",
         "certificates",
         "cert",
-        "certs",
-        "dp-203",
-        "dp-900",
-        "dp-600",
-        "dp203",
-        "dp900",
-        "dp600",
-        "microsoft",
-        "azure"
+        "certs"
       ],
       "answer": "Certifications: Microsoft Azure DP-203 (Microsoft); Microsoft Azure DP-900 (Microsoft); Microsoft DP-600 (Microsoft); DataOps with Apache Iceberg using Spark, Nessie, and Dremio; Data Analytics and Visualization Virtual Experience; Microsoft Excel Skills Virtual Experience Program; Google Analytics Beginner; 30-Minute Resume Refresh.",
       "links": [
@@ -706,6 +698,148 @@
       ],
       "answer": "Based in Minneapolis, MN, USA (Open to Relocation).",
       "links": []
+    },
+    {
+      "id": "aeo-databricks-medallion",
+      "topic": "How does Rithvik build Databricks medallion lakehouse pipelines?",
+      "keywords": [
+        "build",
+        "databricks",
+        "medallion",
+        "lakehouse",
+        "bronze",
+        "silver",
+        "gold",
+        "pipelines"
+      ],
+      "answer": "Rithvik Panchumarthi works on Curi's Databricks medallion platform. Analytical platform on Databricks / AWS for investment management, medical and insurance datasets, built with Apache Spark and orchestrated with Airflow. Bronze: Data landed as ingested. Silver: Cleaned, conformed entity tables. Gold: Analytics-ready layer. Only data that passes the Silver checks moves to Gold.",
+      "links": [
+        {
+          "label": "Curi medallion pipelines",
+          "href": "https://rithvikpanchumarthi.github.io/data-portfolio/#pipelines"
+        }
+      ]
+    },
+    {
+      "id": "aeo-insurance-modeling",
+      "topic": "How does Rithvik model insurance and healthcare data in Silver and Gold?",
+      "keywords": [
+        "model",
+        "modeling",
+        "insurance",
+        "healthcare",
+        "medical",
+        "silver",
+        "gold",
+        "claims",
+        "policy"
+      ],
+      "answer": "On Curi's platform for insurance and medical data, Rithvik Panchumarthi builds Silver Delta tables with SQL conversion notebooks. The insurance model includes entity, address, phone, claim, policy, risk, coverage. Gold is the analytics-ready layer and receives data only after Silver checks pass: Primary-key uniqueness; NOT NULL constraints; Foreign-key orphan checks; Row-count reconciliation; Duplicate detection.",
+      "links": [
+        {
+          "label": "Silver entities and data quality gates",
+          "href": "https://rithvikpanchumarthi.github.io/data-portfolio/#pipelines"
+        }
+      ]
+    },
+    {
+      "id": "aeo-cloud-stack",
+      "topic": "What cloud platforms, languages and BI tools does Rithvik work with?",
+      "keywords": [
+        "cloud",
+        "platforms",
+        "languages",
+        "bi",
+        "tools",
+        "stack",
+        "azure",
+        "databricks",
+        "snowflake",
+        "gcp",
+        "sql",
+        "python",
+        "power",
+        "tableau"
+      ],
+      "answer": "Rithvik Panchumarthi's core data engineering stack includes SQL, Azure, Databricks, Snowflake, Python, GCP. His BI tools include Power BI and Tableau. The portfolio lists GCP (BigQuery, Cloud Storage) among his skills.",
+      "links": [
+        {
+          "label": "Portfolio profile and skills",
+          "href": "https://rithvikpanchumarthi.github.io/data-portfolio/"
+        }
+      ]
+    },
+    {
+      "id": "aeo-location-contact",
+      "topic": "Where is Rithvik based and how can recruiters contact him about availability?",
+      "keywords": [
+        "location",
+        "based",
+        "minneapolis",
+        "usa",
+        "recruiters",
+        "contact",
+        "availability",
+        "available",
+        "hire"
+      ],
+      "answer": "Rithvik Panchumarthi is based in Minneapolis, MN, USA. For recruiting inquiries or to confirm availability, use the portfolio contact form, email or LinkedIn.",
+      "links": [
+        {
+          "label": "Portfolio contact form",
+          "href": "https://rithvikpanchumarthi.github.io/data-portfolio/#contact"
+        },
+        {
+          "label": "Email",
+          "href": "mailto:rithvikpanchumarthi@gmail.com"
+        },
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/rithvikpanchumarthi/"
+        }
+      ]
+    },
+    {
+      "id": "aeo-microsoft-certifications",
+      "topic": "Which Microsoft certifications does Rithvik have?",
+      "keywords": [
+        "certifications",
+        "microsoft",
+        "azure",
+        "fabric",
+        "dp-203",
+        "dp-600",
+        "dp-900",
+        "dp203",
+        "dp600",
+        "dp900"
+      ],
+      "answer": "Rithvik Panchumarthi lists these featured Microsoft certifications: Microsoft Azure DP-203; Microsoft Azure DP-900; Microsoft DP-600.",
+      "links": [
+        {
+          "label": "Portfolio training and certifications",
+          "href": "https://rithvikpanchumarthi.github.io/data-portfolio/#education"
+        }
+      ]
+    },
+    {
+      "id": "aeo-agentic-engineering",
+      "topic": "What AI and multi-agent data engineering work has Rithvik done?",
+      "keywords": [
+        "ai",
+        "agentic",
+        "multi-agent",
+        "agents",
+        "martian",
+        "dynamics"
+      ],
+      "answer": "Rithvik Panchumarthi showcases Martian Dynamics: Multi-Agent Data Team, a Git-backed AI data team with a human merge gate. Orchestrator coordinates Architect, Engineer, QA, Analyst, BI Developer, Data Scientist, and ML Engineer from JSON task envelopes on stacked PRs. Bronze and Silver on PostgreSQL 17 / Supabase; Gold is a DuckDB / MotherDuck star schema for BI marts, a KPI semantic layer, and forecasting models.",
+      "links": [
+        {
+          "label": "Portfolio projects",
+          "href": "https://rithvikpanchumarthi.github.io/data-portfolio/#projects"
+        }
+      ]
     }
   ]
 }
