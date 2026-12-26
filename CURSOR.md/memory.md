@@ -48,6 +48,10 @@ Last updated: 2026-12-26
 
 ## Session log (newest first)
 
+### 2026-12-26: [Devin] Christmas Santa hat cursor
+
+- Added a site-wide Santa hat cursor and a gold-sparkle variant for interactive controls, replacing the Editorial hero's ink cursor. Text fields retain their I-beam.
+
 ### 2026-12-26: [Devin] Split hero and motion chunks to reduce main bundle size
 
 - Lazy-loaded `EliasHero` inside `EditorialView.jsx` with a `100svh` `#f6f4f0` Suspense fallback so `elias-author-hero` and `framer-motion` stay out of the main entry chunk and are skipped on Workbench and edition routes.

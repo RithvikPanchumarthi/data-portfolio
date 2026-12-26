@@ -100,8 +100,6 @@ export interface EliasMotion {
   bookCycle: number
   /** The ink spotlight: radius in px and the delay before it opens, in seconds */
   spotlight: { radius: number; readyAfter: number }
-  /** The custom cursor sizes in px and the label shown over the book */
-  cursor: { dot: number; ring: number; disc: number; readLabel: string }
 }
 
 export interface EliasSplash {
@@ -171,8 +169,7 @@ const DEFAULT_MOTION: EliasMotion = {
   bookTilt: 14,
   bookOpen: 34,
   bookCycle: 3,
-  spotlight: { radius: 145, readyAfter: 2.1 },
-  cursor: { dot: 10, ring: 44, disc: 72, readLabel: 'Click' }
+  spotlight: { radius: 145, readyAfter: 2.1 }
 }
 
 const DEFAULT_SPLASH: EliasSplash = {
@@ -513,124 +510,6 @@ const MaskedWord = ({ text, delay, from, reverse = false }: MaskedWordProps) => 
         )
       })}
     </span>
-  )
-}
-
-type CursorMode = 'dot' | 'link' | 'read'
-
-const modeFor = (target: EventTarget | null): CursorMode => {
-  if (!(target instanceof Element)) return 'dot'
-  if (target.closest('.ea-book-frame')) return 'read'
-  if (target.closest('a, button')) return 'link'
-
-  return 'dot'
-}
-
-/**
- * The hero's cursor: an orange ink dot rimmed in the page colour, so it shows on orange, ink and cream alike.
- * Over a link it opens into a thin orange ring; over the book it becomes a solid disc that reads "Click".
- */
-const InkCursor = () => {
-  // States
-  const [mode, setMode] = useState< CursorMode >('dot')
-
-  // Refs
-  const rootRef = useRef< HTMLDivElement >(null)
-  const modeRef = useRef< CursorMode >('dot')
-
-  // Hooks
-  const x = useMotionValue(-100)
-  const y = useMotionValue(-100)
-  const visible = useMotionValue(0)
-
-  // Vars
-  const { MOTION } = useElias()
-  const { dot, ring, disc, readLabel } = MOTION.cursor
-
-  useEffect(() => {
-    const hero = rootRef.current?.parentElement
-
-    if (!hero) return
-
-    let bounds: DOMRect | undefined
-    let lastPointer: PointerEvent | undefined
-
-    const positionCursor = (event: PointerEvent) => {
-      bounds ??= hero.getBoundingClientRect()
-      x.set(event.clientX - bounds.left)
-      y.set(event.clientY - bounds.top)
-    }
-
-    const refreshBounds = () => {
-      bounds = undefined
-      if (lastPointer) positionCursor(lastPointer)
-    }
-
-    const handleMove = (event: PointerEvent) => {
-      const next = modeFor(event.target)
-
-      lastPointer = event
-      positionCursor(event)
-      visible.set(1)
-
-      if (next !== modeRef.current) {
-        modeRef.current = next
-        setMode(next)
-      }
-    }
-
-    const handleEnter = (event: PointerEvent) => {
-      bounds = undefined
-      handleMove(event)
-    }
-
-    const handleLeave = () => {
-      lastPointer = undefined
-      visible.set(0)
-    }
-
-    hero.addEventListener('pointerenter', handleEnter)
-    hero.addEventListener('pointermove', handleMove, { passive: true })
-    hero.addEventListener('pointerleave', handleLeave)
-    window.addEventListener('resize', refreshBounds)
-    window.addEventListener('scroll', refreshBounds, { capture: true, passive: true })
-
-    return () => {
-      hero.removeEventListener('pointerenter', handleEnter)
-      hero.removeEventListener('pointermove', handleMove)
-      hero.removeEventListener('pointerleave', handleLeave)
-      window.removeEventListener('resize', refreshBounds)
-      window.removeEventListener('scroll', refreshBounds, true)
-    }
-  }, [x, y, visible])
-
-  return (
-    <div ref={rootRef} aria-hidden className='pointer-events-none absolute inset-0 z-[60]'>
-      <m.div className='absolute top-0 left-0' style={{ x, y, opacity: visible }}>
-        <m.div
-          className='border-ea-accent absolute rounded-full border-[1.5px]'
-          style={{ width: ring, height: ring, left: -ring / 2, top: -ring / 2 }}
-          initial={{ transform: 'scale(0.2)', opacity: 0 }}
-          animate={mode === 'link' ? { transform: 'scale(1)', opacity: 1 } : { transform: 'scale(0.2)', opacity: 0 }}
-          transition={{ duration: 0.35, ease: EASE }}
-        />
-        <m.div
-          className='bg-ea-accent text-ea-page absolute grid place-items-center rounded-full text-[11px] font-medium tracking-[0.18em] uppercase'
-          style={{ width: disc, height: disc, left: -disc / 2, top: -disc / 2 }}
-          initial={{ transform: 'scale(0)', opacity: 0 }}
-          animate={mode === 'read' ? { transform: 'scale(1)', opacity: 1 } : { transform: 'scale(0)', opacity: 0 }}
-          transition={{ duration: 0.4, ease: EASE }}
-        >
-          {readLabel}
-        </m.div>
-        <m.div
-          className='bg-ea-accent ring-ea-page absolute rounded-full ring-2'
-          style={{ width: dot, height: dot, left: -dot / 2, top: -dot / 2 }}
-          animate={{ transform: mode === 'dot' ? 'scale(1)' : mode === 'link' ? 'scale(0.5)' : 'scale(0)' }}
-          transition={{ duration: 0.3, ease: EASE }}
-        />
-      </m.div>
-    </div>
   )
 }
 
@@ -1597,9 +1476,6 @@ const HeroSection = () => {
   // The entrance waits for the splash to open, or plays at once when the visitor asks for reduced motion
   const started = opened || prefersReduced
 
-  // The custom cursor replaces the system one only with a mouse, and never under reduced motion
-  const cursorActive = finePointer && !prefersReduced
-
   // CSS variables the layer masks read; Motion writes them without re-rendering, though its types omit them
   const spotStyle = { '--ea-spot-x': spotXVar, '--ea-spot-y': spotYVar, '--ea-spot-r': spotRadiusVar } as MotionStyle
 
@@ -1679,14 +1555,12 @@ const HeroSection = () => {
       aria-label={`${NAME.first} ${NAME.last}`}
       className={cn(
         'ea-hero bg-ea-page text-ea-ink font-ea-sans relative',
-        cursorActive && 'ea-has-cursor',
         !IMAGES.portrait && 'ea-no-portrait'
       )}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
       <AuthorInkFilters />
-      {cursorActive && <InkCursor />}
       {!prefersReduced && <InkSplash onOpen={handleSplashOpen} />}
 
       <IntroContext.Provider value={started}>
@@ -2960,12 +2834,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 }
 
-/* The custom cursor stands in for the system one everywhere in the hero, links and the splash included */
-.ea-has-cursor,
-.ea-has-cursor * {
-  cursor: none;
-}
-
 /**
  * The code-built hardcover, sized from its frame (cqh) so it keeps its proportion at every width. It is a box:
  * back, page edges, orange spine, the first page, and a cover hinged on its left edge so it can swing open.
@@ -3234,8 +3102,7 @@ const Elias = ({
       delays: { ...DEFAULT_MOTION.delays, ...motion?.delays },
       depth: { ...DEFAULT_MOTION.depth, ...motion?.depth },
       letter: { ...DEFAULT_MOTION.letter, ...motion?.letter },
-      spotlight: { ...DEFAULT_MOTION.spotlight, ...motion?.spotlight },
-      cursor: { ...DEFAULT_MOTION.cursor, ...motion?.cursor }
+      spotlight: { ...DEFAULT_MOTION.spotlight, ...motion?.spotlight }
     },
     SPLASH: { ...DEFAULT_SPLASH, ...splash },
     REDUCED: reducedMotion
