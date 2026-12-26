@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { seoAssets } from './scripts/seo-assets.mjs'
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), seoAssets()],
   base: '/data-portfolio/',
   build: {
     outDir: 'dist',
