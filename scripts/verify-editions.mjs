@@ -154,6 +154,7 @@ async function snapshot(page) {
     const main = document.querySelector('main, [role="main"]');
     const heroNav = document.querySelector('.ea-nav');
     const heroWordmark = heroNav?.querySelector('.ea-nav-logo');
+    const cursorFor = (element) => element ? getComputedStyle(element).cursor : '';
     const imgs = [...document.querySelectorAll('img')];
     const brokenImgs = imgs
       .filter((img) => {
@@ -177,6 +178,9 @@ async function snapshot(page) {
       wordmarkAtStart: heroWordmark
         ? Math.abs(heroWordmark.getBoundingClientRect().left - heroNav.getBoundingClientRect().left) <= 1
         : false,
+      heroCursor: cursorFor(document.querySelector('.ea-hero h1')),
+      heroLinkCursor: cursorFor(heroWordmark),
+      textCursor: cursorFor(document.querySelector('textarea')),
       title: document.querySelector('h1')?.textContent?.trim() || '',
       hasLandmark: Boolean(landmark),
       hasMain: Boolean(main),
@@ -300,6 +304,9 @@ async function main() {
         if (snap.h1 < 1) issues.push('missing h1');
         if (!snap.hasEditorialWordmark) issues.push('missing default Editorial view');
         else if (!snap.wordmarkAtStart) issues.push('Editorial wordmark is not left-aligned');
+        if (!snap.heroCursor.includes(`${BASE}santa-hat-cursor.svg`)) issues.push('missing Editorial Santa hat cursor');
+        if (!snap.heroLinkCursor.includes(`${BASE}santa-hat-pointer.svg`)) issues.push('missing Editorial Santa hat link cursor');
+        if (snap.textCursor !== 'text') issues.push('missing text cursor on textarea');
         if (snap.overflow) issues.push(`overflow ${snap.scrollWidth}>${snap.innerWidth}`);
         if (!snap.hasMain && !snap.hasLandmark) issues.push('missing main/landmark');
         if (snap.brokenImgs.length) issues.push(`broken img: ${snap.brokenImgs.join(', ')}`);

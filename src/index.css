@@ -69,6 +69,18 @@
   }
 }
 
+html {
+  cursor: url('/santa-hat-cursor.svg') 5 5, auto;
+}
+
+:is(a[href], button, summary, select, [role='button'], [role='link'], [role='tab']):not(:disabled, [aria-disabled='true']) {
+  cursor: url('/santa-hat-pointer.svg') 5 5, pointer;
+}
+
+:is(textarea, input:not([type]), input[type='text'], input[type='email'], input[type='search'], input[type='tel'], input[type='url'], input[type='password']):not(:disabled) {
+  cursor: text;
+}
+
 .grain-overlay {
   position: fixed;
   top: 0;
