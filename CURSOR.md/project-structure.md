@@ -20,7 +20,7 @@ data-portfolio/
 │   │   ├── WorkbenchHeader.jsx # Sticky name / role / nav bar + toggle (Workbench H1)
 │   │   ├── Workbench.jsx    # 3-pane medallion console (#workbench, #pipelines alias)
 │   │   ├── MartianWalkthrough.jsx # Star-schema / multi-agent walkthrough (#martian)
-│   │   ├── EliasHero.jsx    # Editorial author hero (lazy view only)
+│   │   ├── EliasHero.jsx    # Editorial author hero (default view)
 │   │   ├── PipelineArchitecture.jsx # Editorial medallion tabs + Silver entity chips
 │   │   ├── About.jsx        # Editorial about + skills list (no project plates)
 │   │   ├── Experience.jsx   # LinkedIn data; hidden until portfolioData.profile is filled
@@ -40,8 +40,8 @@ data-portfolio/
 │   │   ├── README.md        # scaffolder + recruiter sharing
 │   │   └── <slug>/          # meta.js + index.jsx per company
 │   ├── views/
-│   │   ├── WorkbenchView.jsx # Eager default view
-│   │   └── EditorialView.jsx # Lazy cream-editorial view
+│   │   ├── WorkbenchView.jsx # Lazy medallion console view
+│   │   └── EditorialView.jsx # Eager default cream-editorial view
 │   ├── hooks/
 │   │   ├── useViewMode.jsx  # ?view= query, localStorage, replaceState
 │   │   └── useCompanyEdition.jsx # ?company= slug, directory, unknown

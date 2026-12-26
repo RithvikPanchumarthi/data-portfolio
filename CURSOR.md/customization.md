@@ -34,7 +34,7 @@ Rules:
 
 ## Views
 
-`portfolioData.site.views` holds Workbench / Editorial toggle labels. Initial mode: `?view=` query, then `localStorage` (`portfolio_view_mode`), then `workbench`. Do not hardcode those labels in components.
+`portfolioData.site.views` holds Workbench / Editorial toggle labels. Initial mode: `?view=` query, then `localStorage` (`portfolio_view_mode_v2`), then `editorial`. Do not hardcode those labels in components.
 
 ## Pipelines / workbench
 

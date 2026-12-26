@@ -37,7 +37,7 @@ Init Progress:
 ## Current site (verify in memory.md — do not assume the old dark restyle)
 
 - Cream-light editorial (warm cream, charcoal type, pale yellow accent). Not dark-only.
-- Dual view: default Workbench (sticky header H1 + medallion console). Editorial is lazy (Elias hero). `?view=workbench|editorial`.
+- Dual view: default Editorial (Elias hero). Workbench is lazy (sticky header H1 + medallion console). `?view=workbench|editorial`.
 - Workbench nav: Workbench, Martian, Experience, Projects, Contact + Resume. **No AI Builder nav** — Cursor stats sit after Projects (Editorial) or as a compact strip (Workbench).
 - About is text-first (no project screenshot plates). Project images stay in Projects.
 - This workspace often serves at http://localhost:5174/data-portfolio/ (5173 is the sibling `data-portfolio` clone). Always include the `/data-portfolio/` base.
