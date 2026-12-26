@@ -19,7 +19,7 @@ Last updated: 2026-12-26
 | Company editions | Optional recruiter skins via `?company=<slug>` (lazy UI) and `?company=all` (directory). Registry: `src/editions/registry.js` (`import.meta.glob` of 60 plugin folders). Unofficial showcases, typographic marks only, facts from `portfolioData`. Chrome copy in `site.editions`. Add companies with `npm run new:edition`. Directory: search + 7 category pills (`role="tablist"`) + Twin Cities / MN HQ (`MN` or `Minnesota` in HQ, `aria-pressed`). Copy Recruiter Link / Outreach Note / Share Pack (offline SVG QR + Direct Link, LinkedIn DM, Recruiter Email). Export CSV (60) downloads `rithvik-company-editions.csv`. `document.title` and meta description follow `?company=` (restore default on `/`). Print / Save PDF via `@media print` (share pack hidden). Headers show **Company Editions (N)** from `listEditions().length`. QA: `npm run verify:editions` (landmarks, images, `meta.js` schema, 0 console errors). CI: `.github/workflows/verify-editions.yml` on PR/push when editions, scripts, `App.jsx`, or `package.json` change. |
 | Pipelines | Workbench: `#workbench` 3-pane console (DAG + conceptual Silver DDL for 7 entities + 4 quality gates) with `#pipelines` alias. Editorial: `PipelineArchitecture.jsx` tabs plus Silver entity chips (`entity`, `address`, `phone`, `claim`, `policy`, `risk`, `coverage`). Same `portfolioData.pipelines`. No Fabric / AutoSys. Tokens `--bronze` / `--silver` / `--gold`. |
 | SEO / previews | `index.html`: title “Rithvik Panchumarthi \| Senior Data Engineer”, JSON-LD `Person`, canonical, Open Graph + Twitter tags, `public/og-image.png`, `public/favicon.svg` as `href="/favicon.svg"`. |
-| Hero | Workbench: sticky `WorkbenchHeader` H1 (name + Senior Data Engineer) + medallion console. Editorial: Elias author hero (`site.eliasHero`) with Curi/Databricks intro; sticky chrome holds the view toggle. Portrait off. |
+| Hero | Workbench: sticky `WorkbenchHeader` H1 (name + Senior Data Engineer) + medallion console. Editorial: Elias hero (`site.eliasHero`) with the Curi/Databricks headline as its H1 and the featured project alongside it on wide screens. Portrait off. |
 | Header | Workbench sticky header (H1 + ViewToggle + `site.header.nav`). Editorial sticky chrome (name + ViewToggle) above the Elias navbar. |
 | Intro | `PoolIntro` / `lazy-float-pool` are **not** on the landing path in either view, so `#projects` / `#contact` exist on first paint. |
 | Chat widget | `ChatWidget.jsx` lazy-loaded from `App.jsx`: `aria-modal="true"` + focus trap. Answers via `askRithvik.js` / `knowledge.json`. Copy in `site.chat`. On `?company=<slug>` editions the launcher is **Ask about Rithvik × [Company]** (accent ring, print-hidden) with 3 meta-derived chips; fit answers cite edition highlights plus verified Curi / Databricks / Martian / cert facts and never claim employment at the named company. Default `/` chat is unchanged. |
@@ -47,6 +47,10 @@ Last updated: 2026-12-26
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2026-12-26: [Devin] Simplify Editorial header and hero
+
+- The Editorial navbar shows the first name in orange and the last name in ink. Removed the oversized landing name and pointer spotlight. The intro and featured project now share a responsive grid.
 
 ### 2026-12-26: [Devin] Christmas Santa hat cursor
 

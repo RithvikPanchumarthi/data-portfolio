@@ -1,6 +1,6 @@
 /**
- * Elias: an editorial author hero. A giant outlined name, a cut-out portrait, a hardcover book carousel, a letter
- * to tomorrow that writes itself, an ink splash intro and an ink-spotlight cursor.
+ * Elias: an editorial author hero with an optional portrait, a hardcover book carousel, a letter
+ * to tomorrow that writes itself, and an ink splash intro.
  *
  * Vendored from the Elias template. Local changes (keep them when pulling upstream updates):
  * - no `'use client'` (Vite / Rollup warn on module-level Next.js directives)
@@ -8,8 +8,7 @@
  * - root wrapper is a <div>, not <main> (the app already renders <main>)
  * - Tailwind v3: h-19 became h-[76px]
  * - portrait <img> uses lowercase fetchpriority (React 18 warns on fetchPriority)
- * - nameScale prop (--ea-first-scale / --ea-last-scale) so longer names than ELIAS / MONROE fit
- * - without a portrait, the mobile paper block is hidden (.ea-no-portrait)
+ * - nameScale prop so longer names than ELIAS / MONROE fit the ink splash
  * - :focus-visible rings on nav links, logo, and CTA; five-item nav (About / Experience / Pipelines / Projects / Contact)
  *
  * Content lives in props (see EliasProps). The site wiring is src/components/EliasHero.jsx.
@@ -17,7 +16,7 @@
  */
 
 import { createContext, Fragment, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
-import type { CSSProperties, PointerEvent as ReactPointerEvent, SVGProps } from 'react'
+import type { PointerEvent as ReactPointerEvent, SVGProps } from 'react'
 import { animate, AnimatePresence, domAnimation, LazyMotion, m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
 import type { MotionStyle, Transition } from 'framer-motion'
 import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
@@ -85,11 +84,7 @@ export interface EliasSocialLink {
 
 export interface EliasMotion {
   /** When each part starts revealing, in seconds after the splash opens */
-  delays: { nav: number; first: number; last: number; portrait: number; book: number; pad: number; intro: number; socials: number }
-  /** Gap between one letter of the name rising and the next, in seconds */
-  letterStagger: number
-  /** How far each layer drifts as the cursor crosses the hero, in px */
-  depth: { portrait: number; first: number; last: number }
+  delays: { nav: number; portrait: number; book: number; pad: number; intro: number; socials: number }
   /** The self-writing letter, in seconds */
   letter: { perCharacter: number; pauseAfterPunctuation: number; beforeSeal: number; press: number; sealHold: number }
   /** How far the book turns toward the cursor, in degrees */
@@ -98,8 +93,6 @@ export interface EliasMotion {
   bookOpen: number
   /** How long each book rests before the next slides in, in seconds */
   bookCycle: number
-  /** The ink spotlight: radius in px and the delay before it opens, in seconds */
-  spotlight: { radius: number; readyAfter: number }
 }
 
 export interface EliasSplash {
@@ -122,17 +115,17 @@ export interface EliasSplash {
 type Overrides< T > = { [K in keyof T]?: T[K] extends object ? Partial< T[K] > : T[K] }
 
 export interface EliasProps {
-  /** Wordmark in the navbar and where it links. Default: empty */
-  brand?: { name: string; href: string }
+  /** Where the navbar wordmark links. Default: '#' */
+  brand?: { href: string }
   /** Navbar links: the first group sits left of the wordmark, the second to its right. Default: none */
   navLinks?: { left: EliasNavItem[]; right: EliasNavItem[] }
   /** The navbar's call-to-action button. Default: not shown */
   navCta?: { label: string; href: string }
   /** The status note at the navbar's left edge (label and detail). Default: empty */
   navStatus?: { label: string; detail: string }
-  /** The two giant name lines: the first in the accent colour, the second in ink. Default: empty */
+  /** Author's name for the wordmark, splash and book byline. Default: empty */
   name?: { first: string; last: string }
-  /** Scales each name line, for names longer than the design's ELIAS / MONROE. Default: 1 and 1 */
+  /** Scales each name line in the splash. Default: 1 and 1 */
   nameScale?: { first?: number; last?: number }
   /** Roles, the hand-broken headline lines and the description under them. Default: empty */
   intro?: { roles: string[]; headline: string[]; description: string }
@@ -162,14 +155,11 @@ export interface EliasProps {
 const EASE = [0.16, 1, 0.3, 1] as const
 
 const DEFAULT_MOTION: EliasMotion = {
-  delays: { nav: 0, first: 0.1, last: 0.25, portrait: 0.4, book: 0.6, pad: 0.7, intro: 0.8, socials: 1.15 },
-  letterStagger: 0.055,
-  depth: { portrait: 14, first: 6, last: 9 },
+  delays: { nav: 0, portrait: 0.4, book: 0.6, pad: 0.7, intro: 0.8, socials: 1.15 },
   letter: { perCharacter: 0.075, pauseAfterPunctuation: 0.36, beforeSeal: 1.4, press: 0.8, sealHold: 4.8 },
   bookTilt: 14,
   bookOpen: 34,
-  bookCycle: 3,
-  spotlight: { radius: 145, readyAfter: 2.1 }
+  bookCycle: 3
 }
 
 const DEFAULT_SPLASH: EliasSplash = {
@@ -182,15 +172,13 @@ const DEFAULT_SPLASH: EliasSplash = {
   fontTimeout: 1.2
 }
 
-// When the cursor effects run: a mouse or trackpad, and the wide composition where the layers line up exactly
 const MEDIA = {
   finePointer: '(hover: hover) and (pointer: fine)',
-  composition: '(min-width: 1024px) and (min-aspect-ratio: 5/4)',
   reducedMotion: '(prefers-reduced-motion: reduce)'
 }
 
 interface EliasContextValue {
-  BRAND: { name: string; href: string }
+  BRAND: { href: string }
   NAV_LINKS: { left: EliasNavItem[]; right: EliasNavItem[] }
   NAV_CTA: { label: string; href: string } | undefined
   NAV_STATUS: { label: string; detail: string }
@@ -270,26 +258,9 @@ const reveal = (reduceMotion: boolean | null, delay: number, duration = 1): Tran
   return reduceMotion ? { duration: 0 } : { delay, duration, ease: EASE }
 }
 
-/**
- * The ink filters, applied in CSS by id. ea-ink-duotone maps the portrait's brightness from ink through a warm
- * dark grey (so the coat keeps its texture) and the accent orange to the page colour. ea-ink-outline keeps
- * only a 2px band inside each letter's silhouette.
- */
-const AuthorInkFilters = (props: SVGProps< SVGSVGElement >) => {
+const AuthorInkOutline = () => {
   return (
-    <svg width='0' height='0' aria-hidden focusable='false' className='absolute' {...props}>
-      <filter id='ea-ink-duotone' colorInterpolationFilters='sRGB'>
-        <feColorMatrix
-          type='matrix'
-          values='0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0'
-        />
-        <feComponentTransfer>
-          <feFuncR type='table' tableValues='0.090 0.25 1 0.965' />
-          <feFuncG type='table' tableValues='0.078 0.215 0.282 0.957' />
-          <feFuncB type='table' tableValues='0.071 0.195 0.161 0.941' />
-        </feComponentTransfer>
-      </filter>
-
+    <svg width='0' height='0' aria-hidden focusable='false' className='absolute'>
       {/* Built from the silhouette, not a stroke, so overlapping shapes inside a letter never draw extra lines */}
       <filter id='ea-ink-outline'>
         <feMorphology in='SourceAlpha' operator='erode' radius='2' result='inside' />
@@ -418,98 +389,6 @@ const InkButton = ({ label, icon = 'right', href, disabled = false, onClick, cla
     <button type='button' className={classes} disabled={disabled} onClick={onClick}>
       {content}
     </button>
-  )
-}
-
-type MaskedWordProps = {
-  text: string
-  delay: number
-
-  // Which edge of its mask each letter enters from
-  from: 'below' | 'above'
-
-  // Last letter first when reversed, so a line can be set from the right
-  reverse?: boolean
-}
-
-/**
- * Splitting a word into letters drops the font's kerning between them, so each pair's kerning is measured once
- * the font has loaded and given back as a margin; the settled word then matches the unsplit one exactly
- */
-const measureKerning = (element: HTMLElement, text: string) => {
-  const context = document.createElement('canvas').getContext('2d')
-
-  if (!context) return []
-
-  const style = getComputedStyle(element)
-
-  // Measured as drawn: an uppercased name kerns its capitals, not the lowercase letters in the config
-  const shown = style.textTransform === 'uppercase' ? text.toUpperCase() : text
-
-  context.font = `${style.fontWeight} 100px ${style.fontFamily}`
-
-  const width = (value: string) => context.measureText(value).width
-
-  return [...shown].map((letter, index) => {
-    const next = shown[index + 1]
-
-    return next ? (width(letter + next) - width(letter) - width(next)) / 100 : 0
-  })
-}
-
-const MaskedWord = ({ text, delay, from, reverse = false }: MaskedWordProps) => {
-  // Context
-  const { MOTION } = useElias()
-
-  // States
-  const [kerning, setKerning] = useState< number[] >([])
-
-  // Refs
-  const wordRef = useRef< HTMLSpanElement >(null)
-
-  // Hooks
-  const reduceMotion = useReduce()
-  const started = useIntroStarted()
-
-  // Vars
-  const letters = [...text]
-  const offset = from === 'below' ? '105%' : '-105%'
-
-  useEffect(() => {
-    let active = true
-
-    document.fonts.ready.then(() => {
-      if (active && wordRef.current) setKerning(measureKerning(wordRef.current, text))
-    })
-
-    return () => {
-      active = false
-    }
-  }, [text])
-
-  return (
-    <span ref={wordRef} aria-hidden className='inline-block whitespace-nowrap'>
-      {letters.map((letter, index) => {
-        const order = reverse ? letters.length - 1 - index : index
-
-        return (
-          <span
-            key={`${letter}-${index}`}
-            className='ea-letter-mask inline-block'
-            style={kerning[index] ? { marginRight: `${kerning[index]}em` } : undefined}
-          >
-            <m.span
-              className='inline-block'
-              initial={{ transform: `translateY(${offset})` }}
-              animate={started ? { transform: 'translateY(0%)' } : undefined}
-              transition={reveal(reduceMotion, delay + order * MOTION.letterStagger, 1.05)}
-            >
-              {letter}
-            </m.span>
-          </span>
-        )
-      })}
-    </span>
   )
 }
 
@@ -720,7 +599,7 @@ const NavLink = ({ label, href, active = false, step }: NavLinkProps) => {
 
 const HeroNavbar = () => {
   // Hooks
-  const { BRAND, MOTION, NAV_CTA, NAV_LINKS, NAV_STATUS } = useElias()
+  const { BRAND, MOTION, NAME, NAV_CTA, NAV_LINKS, NAV_STATUS } = useElias()
   const reduceMotion = useReduce()
   const started = useIntroStarted()
 
@@ -732,7 +611,7 @@ const HeroNavbar = () => {
       <nav aria-label='Main' className='ea-nav'>
         <a
           href={BRAND.href}
-          className='ea-nav-logo font-ea-display text-ea-accent overflow-y-clip leading-none font-black tracking-[-0.045em] uppercase'
+          className='ea-nav-logo font-ea-display text-ea-ink overflow-y-clip leading-none font-black tracking-[-0.045em] uppercase'
         >
           <m.span
             className='block'
@@ -740,7 +619,7 @@ const HeroNavbar = () => {
             animate={started ? { transform: 'translateY(0%)' } : undefined}
             transition={reveal(reduceMotion, MOTION.delays.nav, 0.9)}
           >
-            {BRAND.name}
+            <span className='text-ea-accent'>{NAME.first}</span>{' '}{NAME.last}
           </m.span>
         </a>
 
@@ -818,7 +697,7 @@ const AuthorIntro = () => {
         ))}
       </m.p>
 
-      <p className='ea-intro-headline text-ea-ink font-medium'>
+      <h1 className='ea-intro-headline text-ea-ink font-medium'>
         {INTRO.headline.map((line, index) => (
           <m.span
             key={line}
@@ -827,10 +706,10 @@ const AuthorIntro = () => {
             animate={started ? WRITTEN.shown : undefined}
             transition={reveal(reduceMotion, start + 0.1 + index * 0.09, 1)}
           >
-            {line}
+            {index > 0 && ' '}{line}
           </m.span>
         ))}
-      </p>
+      </h1>
 
       {/* The rule is drawn left to right with a pen-stroke ease once the heading has landed */}
       <m.hr
@@ -864,7 +743,7 @@ const SocialLinks = () => {
   return (
     <ul
       aria-label='Social links'
-      className='ea-socials text-ea-ink flex items-center gap-2.5 text-[14px] lg:gap-2 lg:text-[13px]'
+      className='mt-3 text-ea-ink flex flex-wrap items-center gap-2.5 text-[14px]'
     >
       {SOCIAL_LINKS.map((link, index) => (
         <Fragment key={link.label}>
@@ -1373,7 +1252,7 @@ const FeaturedBook = () => {
           </m.span>
         </m.span>
         <m.span
-          className='ea-book-topics text-ea-muted text-[13px] whitespace-nowrap'
+          className='ea-book-topics text-ea-muted text-[13px]'
           initial={{ opacity: 0 }}
           animate={started ? { opacity: 1 } : undefined}
           transition={reveal(reduceMotion, delays.book + 0.6, 0.8)}
@@ -1415,77 +1294,24 @@ const FeaturedBook = () => {
   )
 }
 
-// Slow and heavy, so the layers ease after the cursor instead of tracking it
-const DEPTH_SPRING = { stiffness: 50, damping: 18, mass: 0.9 }
-
-// Quick but soft, so the spotlight glides with the cursor rather than snapping to it
-const SPOT_SPRING = { stiffness: 380, damping: 36, mass: 0.6 }
-
-/**
- * Painted back to front: the giant name, the book and the letter to tomorrow, then the portrait. With a mouse, the portrait and
- * the name drift apart for depth, and an ink spotlight follows the cursor: inside it the name and portrait are
- * swapped for outlined type and an ink-and-orange duotone, like a light passed over a printer's proof.
- */
 const HeroSection = () => {
   // Context
   const { BOOKS, IMAGES, LETTER: letter, MOTION, NAME, REDUCED } = useElias()
 
   // States
   const [opened, setOpened] = useState(false)
-  const [spotReady, setSpotReady] = useState(false)
   const [onScreen, setOnScreen] = useState(true)
 
   // Refs
   const sectionRef = useRef< HTMLElement >(null)
-  const canvasRef = useRef< HTMLDivElement >(null)
-  const spotOpenRef = useRef(false)
 
   // Hooks
   const reduceMotion = useReduce()
-  const finePointer = useMediaQuery(MEDIA.finePointer)
-  const composition = useMediaQuery(MEDIA.composition)
   const mediaReduced = useMediaQuery(MEDIA.reducedMotion)
   const prefersReduced = REDUCED ?? mediaReduced
-  const pointerX = useMotionValue(0)
-  const pointerY = useMotionValue(0)
-  const depthX = useSpring(pointerX, DEPTH_SPRING)
-  const depthY = useSpring(pointerY, DEPTH_SPRING)
-  const firstX = useTransform(depthX, value => value * -MOTION.depth.first)
-  const firstY = useTransform(depthY, value => value * -MOTION.depth.first * 0.4)
-  const lastX = useTransform(depthX, value => value * -MOTION.depth.last)
-  const lastY = useTransform(depthY, value => value * -MOTION.depth.last * 0.3)
-
-  // The portrait moves sideways only, so its cut-off bottom edge never lifts off the hero's bottom edge
-  const portraitX = useTransform(depthX, value => value * MOTION.depth.portrait)
-
-  // The spotlight's centre and radius, in px within the composition, handed to the CSS masks as variables
-  const spotX = useMotionValue(0)
-  const spotY = useMotionValue(0)
-  const spotRadius = useMotionValue(0)
-  const spotCentreX = useSpring(spotX, SPOT_SPRING)
-  const spotCentreY = useSpring(spotY, SPOT_SPRING)
-  const spotXVar = useMotionTemplate`${spotCentreX}px`
-  const spotYVar = useMotionTemplate`${spotCentreY}px`
-  const spotRadiusVar = useMotionTemplate`${spotRadius}px`
-
-  // Vars
-  const { delays, spotlight } = MOTION
-  const depthActive = finePointer && !reduceMotion
-  const spotActive = depthActive && composition && spotReady
 
   // The entrance waits for the splash to open, or plays at once when the visitor asks for reduced motion
   const started = opened || prefersReduced
-
-  // CSS variables the layer masks read; Motion writes them without re-rendering, though its types omit them
-  const spotStyle = { '--ea-spot-x': spotXVar, '--ea-spot-y': spotYVar, '--ea-spot-r': spotRadiusVar } as MotionStyle
-
-  useEffect(() => {
-    if (!started) return
-
-    const timer = window.setTimeout(() => setSpotReady(true), spotlight.readyAfter * 1000)
-
-    return () => window.clearTimeout(timer)
-  }, [started, spotlight.readyAfter])
 
   // Tracks whether any of the hero is on screen while the tab is visible
   useEffect(() => {
@@ -1513,133 +1339,46 @@ const HeroSection = () => {
 
   const handleSplashOpen = useCallback(() => setOpened(true), [])
 
-  const handlePointerMove = (event: ReactPointerEvent< HTMLElement >) => {
-    if (!depthActive) return
-
-    pointerX.set((event.clientX / window.innerWidth) * 2 - 1)
-    pointerY.set((event.clientY / window.innerHeight) * 2 - 1)
-
-    if (!spotActive || !canvasRef.current) return
-
-    const rect = canvasRef.current.getBoundingClientRect()
-    const x = event.clientX - rect.left
-    const y = event.clientY - rect.top
-
-    if (!spotOpenRef.current) {
-      spotOpenRef.current = true
-
-      // Fully closed, it is placed under the cursor first so it opens there instead of gliding over
-      if (spotRadius.get() < 1) {
-        spotCentreX.jump(x)
-        spotCentreY.jump(y)
-      }
-
-      animate(spotRadius, spotlight.radius, { duration: 0.6, ease: EASE })
-    }
-
-    spotX.set(x)
-    spotY.set(y)
-  }
-
-  const handlePointerLeave = () => {
-    pointerX.set(0)
-    pointerY.set(0)
-    spotOpenRef.current = false
-    animate(spotRadius, 0, { duration: 0.45, ease: EASE })
-  }
-
   return (
     <section
       ref={sectionRef}
       id='top'
       aria-label={`${NAME.first} ${NAME.last}`}
-      className={cn(
-        'ea-hero bg-ea-page text-ea-ink font-ea-sans relative',
-        !IMAGES.portrait && 'ea-no-portrait'
-      )}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
+      className='ea-hero bg-ea-page text-ea-ink font-ea-sans relative'
     >
-      <AuthorInkFilters />
-      {!prefersReduced && <InkSplash onOpen={handleSplashOpen} />}
+      {!prefersReduced && (
+        <>
+          <AuthorInkOutline />
+          <InkSplash onOpen={handleSplashOpen} />
+        </>
+      )}
 
       <IntroContext.Provider value={started}>
         <HeroNavbar />
 
-        <div className='ea-wrap ea-stage'>
-          <m.div ref={canvasRef} className='ea-canvas' style={spotStyle}>
-            <div className='ea-figure'>
-              <div className='ea-layer ea-layer-name ea-layer-base'>
-                <h1 className='ea-name font-ea-display font-black uppercase'>
-                  <span className='sr-only'>{`${NAME.first} ${NAME.last}`}</span>
-
-                  {/* The first name is set letter by letter from below; the last name drops in from above, right to left */}
-                  <m.span className='ea-name-first text-ea-accent' style={{ x: firstX, y: firstY }}>
-                    <MaskedWord text={NAME.first} delay={delays.first} from='below' />
-                  </m.span>
-                  <m.span className='ea-name-last text-ea-ink' style={{ x: lastX, y: lastY }}>
-                    <MaskedWord text={NAME.last} delay={delays.last} from='above' reverse />
-                  </m.span>
-                </h1>
-              </div>
-
-              {spotActive && (
-                <div aria-hidden className='ea-layer ea-layer-name ea-layer-ink'>
-                  <div className='ea-name font-ea-display font-black uppercase'>
-                    <m.span className='ea-name-first ea-ink-first' style={{ x: firstX, y: firstY }}>
-                      {NAME.first}
-                    </m.span>
-                    <m.span className='ea-name-last ea-ink-last' style={{ x: lastX, y: lastY }}>
-                      {NAME.last}
-                    </m.span>
-                  </div>
-                </div>
-              )}
-
-              <div className='ea-layer ea-layer-portrait ea-layer-base'>
-                {/**
-                 * Revealed from its bottom edge upward while settling from a slight scale anchored there. It stays fully
-                 * opaque throughout, so the name never shows through it while it arrives
-                 */}
-                {IMAGES.portrait && (
-                  <m.img
-                    src={IMAGES.portrait.src}
-                    alt={IMAGES.portrait.alt}
-                    width={IMAGES.portrait.width}
-                    height={IMAGES.portrait.height}
-                    {...{ fetchpriority: 'high' }}
-                    decoding='async'
-                    className='ea-portrait origin-bottom'
-                    style={{ x: portraitX }}
-                    initial={{ clipPath: 'inset(100% 0% 0% 0%)', scale: 1.06 }}
-                    animate={started ? { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 } : undefined}
-                    transition={reveal(reduceMotion, delays.portrait, 1.3)}
-                  />
-                )}
-              </div>
-
-              {spotActive && IMAGES.portrait && (
-                <div aria-hidden className='ea-layer ea-layer-portrait ea-layer-ink'>
-                  <m.img
-                    src={IMAGES.portrait.src}
-                    alt=''
-                    width={IMAGES.portrait.width}
-                    height={IMAGES.portrait.height}
-                    decoding='async'
-                    className='ea-portrait ea-ink-portrait'
-                    style={{ x: portraitX }}
-                  />
-                </div>
-              )}
-            </div>
-
+        <div className='ea-wrap ea-canvas'>
+          <div className='ea-hero-copy'>
             <AuthorIntro />
-            <OnScreenContext.Provider value={onScreen}>
-              {letter.messages.length > 0 && <TomorrowLetter />}
-              {BOOKS.length > 0 && <FeaturedBook />}
-            </OnScreenContext.Provider>
             <SocialLinks />
-          </m.div>
+          </div>
+          <OnScreenContext.Provider value={onScreen}>
+            {BOOKS.length > 0 && <FeaturedBook />}
+            {letter.messages.length > 0 && <TomorrowLetter />}
+          </OnScreenContext.Provider>
+          {IMAGES.portrait && (
+            <m.img
+              src={IMAGES.portrait.src}
+              alt={IMAGES.portrait.alt}
+              width={IMAGES.portrait.width}
+              height={IMAGES.portrait.height}
+              {...{ fetchpriority: 'high' }}
+              decoding='async'
+              className='ea-portrait origin-bottom'
+              initial={{ clipPath: 'inset(100% 0% 0% 0%)', scale: 1.06 }}
+              animate={started ? { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 } : undefined}
+              transition={reveal(reduceMotion, MOTION.delays.portrait, 1.3)}
+            />
+          )}
         </div>
       </IntroContext.Provider>
     </section>
@@ -1718,7 +1457,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   --ea-nav-h: 84px;
   --ea-w: min(100cqw - 2 * var(--ea-gutter), 1440px);
   container-type: inline-size;
-  min-height: 100svh;
   overflow: clip;
 }
 
@@ -2018,123 +1756,28 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   transform: scale(14);
 }
 
-/**
- * Phones and tablets: the name and portrait form one framed figure, the portrait standing on a sheet of paper;
- * the introduction, the writing pad, the book and the social links follow it
- */
-.ea-stage {
-  padding-block: 12px 40px;
-}
-
 .ea-canvas {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas:
-    'figure'
-    'intro'
-    'pad'
-    'book'
-    'socials';
-  row-gap: 40px;
+  align-items: start;
+  gap: clamp(24px, 5vw, 72px);
+  padding-block: clamp(24px, 4vw, 56px) clamp(40px, 6vw, 80px);
 }
 
-.ea-figure {
-  grid-area: figure;
-  position: relative;
-  container-type: inline-size;
-}
-
-/* The name and portrait layers only matter on the wide composition; on smaller screens they leave no box */
-.ea-layer {
-  display: contents;
-}
-
-/* The ink spotlight's twins: the name as outlined type, the portrait through the ink duotone filter */
-.ea-ink-first,
-.ea-ink-last {
-  color: var(--color-ea-accent);
-  filter: url(#ea-ink-outline);
-}
-
-.ea-ink-last {
-  color: var(--color-ea-ink);
-}
-
-.ea-ink-portrait {
-  filter: url(#ea-ink-duotone);
-}
-
-.ea-name {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  line-height: 0.8;
-}
-
-/* Set on each line, not the heading, so the em resolves against the giant size rather than 16px */
-.ea-name-first,
-.ea-name-last {
-  letter-spacing: 0.02em;
-}
-
-/**
- * Each letter of the name is revealed inside a mask that hugs the capitals (overshoot included) rather than the
- * line box, so a letter in motion only ever shows within its own line and never crosses the other one
- */
-.ea-name {
-  --ea-mask-top: 0.015em;
-  --ea-mask-bottom: 0.015em;
-}
-
-.ea-letter-mask {
-  clip-path: inset(var(--ea-mask-top) -0.25em var(--ea-mask-bottom) -0.25em);
-}
-
-/**
- * Inter's capitals start 0.039em inside their box and the last line's box ends 0.05em past its last stroke (its
- * trailing letter-spacing included), so the margins put the ink itself on the container edges. Both sizes are
- * multiplied by the nameScale prop (--ea-first-scale / --ea-last-scale) so longer names still fit
- */
-
-.ea-name-first {
-  font-size: calc(27.4cqw * var(--ea-first-scale, 1));
-  margin-left: -0.039em;
-}
-
-.ea-name-last {
-  align-self: flex-end;
-  font-size: calc(22.3cqw * var(--ea-last-scale, 1));
-  margin-right: -0.05em;
-}
-
-/* The paper the portrait stands on, where the composition's desk sits on a wide screen */
-.ea-figure::after {
-  content: '';
-  display: block;
-  width: 64cqw;
-  height: 60cqw;
-  margin: 3cqw 0 0 auto;
-  border-radius: 10px 10px 0 0;
-  background: var(--color-ea-paper);
-}
-
-/* No portrait yet: no empty sheet of paper under the name */
-.ea-no-portrait .ea-figure::after {
-  display: none;
+.ea-hero-copy {
+  min-width: 0;
 }
 
 .ea-portrait {
-  position: absolute;
-  z-index: 1;
-  top: 9cqw;
-  left: -3cqw;
-  height: calc(100% - 9cqw);
-  width: auto;
-  max-width: none;
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
 }
 
-.ea-intro {
-  grid-area: intro;
+@media (min-width: 840px) {
+  .ea-canvas:has(.ea-book) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(44%, 520px));
+    align-items: center;
+  }
 }
 
 .ea-intro-roles {
@@ -2147,7 +1790,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 .ea-intro-headline {
-  font-size: 24px;
+  font-size: clamp(24px, 2.8vw, 40px);
   line-height: 1.14;
   letter-spacing: -0.01em;
   margin-bottom: 22px;
@@ -2160,13 +1803,13 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 .ea-intro-description {
-  max-width: 260px;
-  font-size: 15px;
+  max-width: 42ch;
+  font-size: clamp(15px, 1.5vw, 18px);
   line-height: 1.55;
 }
 
 .ea-book {
-  grid-area: book;
+  min-width: 0;
 }
 
 .ea-book-frame {
@@ -2181,32 +1824,11 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   margin-top: 12px;
 }
 
-.ea-socials {
-  grid-area: socials;
-}
-
-@media (min-width: 640px) {
-  .ea-canvas {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      'figure figure'
-      'intro book'
-      'pad pad'
-      'socials socials';
-    column-gap: 32px;
-  }
-
-  .ea-figure::after {
-    height: 48cqw;
-  }
-}
-
 /**
  * The letter to tomorrow. The area holds one view at a time: the letter sheet, the sealed envelope, the sent note,
  * the waiting envelope, or the opened letter. The sheet is the paper, tipped slightly as if just set down.
  */
 .ea-pad {
-  grid-area: pad;
   position: relative;
 }
 
@@ -2499,282 +2121,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   letter-spacing: 0.04em;
 }
 
-/**
- * Landscape screens from 1024px: the design's composition, measured on a 1280px grid in units of --ea-u, so
- * it scales with the container (1.0625px at 1440, never more). The canvas fills the hero below the navbar.
- */
-@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
-  .ea-hero {
-    display: grid;
-    grid-template-rows: auto 1fr;
-  }
-
-  /**
-   * Never shorter than the name, the introduction and the social links need at their smallest scale, so nothing
-   * can collide; only a very short window scrolls
-   */
-  .ea-stage {
-    position: relative;
-    min-height: calc(var(--ea-w) * 621 / 1600 + 40px);
-    padding: 0;
-  }
-
-  /**
-   * --ea-slack is the height beyond the composition's minimum. A small share opens above the name and the rest
-   * lengthens the portrait and the writing pad, which both run to the bottom edge. The portrait stops at
-   * 738 units (784px at 1440, never under 640px); past that the name moves down so the head stays over the first name.
-   *
-   * --ea-u follows the width, but on a wide, short window it follows the height instead (the name, introduction
-   * and social links need 621 units plus 40px), so the design still fits one screen while staying anchored to
-   * both edges; it never drops below 80% of the width's unit
-   */
-  .ea-canvas {
-    --ea-u: max(min(100cqw / 1280, (100cqh - 40px) / 621), 100cqw / 1600);
-    --ea-slack: max(0px, 100cqh - 685 * var(--ea-u));
-    --ea-head: calc(55 * var(--ea-u));
-    --ea-portrait-max: max(738 * var(--ea-u), 640px);
-
-    /* The portrait keeps its place against the last name (which is set from the right edge), never nearer than 221px */
-    --ea-portrait-left: max(100cqw - 1070 * var(--ea-u), 221px);
-    --ea-top: max(10 * var(--ea-u) + var(--ea-slack) * 0.15, 100cqh - var(--ea-portrait-max) - var(--ea-head));
-    --ea-portrait-h: min(100cqh - var(--ea-top) - var(--ea-head), var(--ea-portrait-max));
-    /**
-     * The name's two lines: the last line's cap top stays where the design puts it (242 units down, clear of the
-     * book card), and a scaled-down first line drops so it still sits 22 units above it. Then the last line's
-     * baseline. At a scale of 1 this is the original 220 / 164 unit setting
-     */
-    --ea-first-top: calc(var(--ea-top) + 220 * (1 - var(--ea-first-scale, 1)) * var(--ea-u));
-    --ea-last-top: calc(var(--ea-top) + 242 * var(--ea-u));
-    --ea-last-base: calc(var(--ea-last-top) + 164 * var(--ea-last-scale, 1) * var(--ea-u));
-    position: absolute;
-    inset: 0;
-    display: block;
-    container-type: size;
-  }
-
-  .ea-figure {
-    display: contents;
-  }
-
-  /**
-   * Each layer covers the composition exactly, so the twins inside it land on the same pixels as the originals.
-   * The originals are masked to everything outside the spotlight and the twins to the inside. The twins reach
-   * 1px past the originals' soft edge, so no seam of page shows between them; at a radius of 0 the originals
-   * show whole and the twins not at all.
-   */
-  .ea-layer {
-    position: absolute;
-    inset: 0;
-    display: block;
-    pointer-events: none;
-  }
-
-  .ea-layer-name {
-    z-index: 0;
-  }
-
-  .ea-layer-portrait {
-    z-index: 2;
-  }
-
-  .ea-layer-base {
-    --ea-spot: radial-gradient(
-      circle var(--ea-spot-r, 0px) at var(--ea-spot-x, 0px) var(--ea-spot-y, 0px),
-      transparent calc(var(--ea-spot-r, 0px) - 1px),
-      #000 calc(var(--ea-spot-r, 0px) + 1px)
-    );
-    mask-image: var(--ea-spot);
-    -webkit-mask-image: var(--ea-spot);
-  }
-
-  .ea-layer-ink {
-    --ea-spot: radial-gradient(
-      circle var(--ea-spot-r, 0px) at var(--ea-spot-x, 0px) var(--ea-spot-y, 0px),
-      #000 calc(var(--ea-spot-r, 0px) + 1px),
-      transparent calc(var(--ea-spot-r, 0px) + 2px)
-    );
-    mask-image: var(--ea-spot);
-    -webkit-mask-image: var(--ea-spot);
-  }
-
-  /* At a line height of 1 the capitals sit 0.124em below the box top and end 0.124em above its bottom */
-  .ea-name {
-    --ea-mask-top: 0.115em;
-    --ea-mask-bottom: 0.115em;
-    position: static;
-    display: block;
-    line-height: 1;
-  }
-
-  /**
-   * Placed by their cap tops (0.136em is the gap Inter leaves above a capital at a line height of 1): at a
-   * scale of 1 the first line is 220px tall and the last 164px, with the ink on the container edges
-   */
-  .ea-name-first,
-  .ea-name-last {
-    position: absolute;
-    white-space: nowrap;
-  }
-
-  .ea-name-first {
-    top: calc(var(--ea-first-top) - 0.136em);
-    left: -0.039em;
-    margin: 0;
-    font-size: calc(302 * var(--ea-u) * var(--ea-first-scale, 1));
-  }
-
-  .ea-name-last {
-    top: calc(var(--ea-last-top) - 0.136em);
-    right: -0.05em;
-    margin: 0;
-    font-size: calc(225 * var(--ea-u) * var(--ea-last-scale, 1));
-  }
-
-  .ea-figure::after {
-    display: none;
-  }
-
-  /* Fills the space under the last name, sharing the book's right edge; the letter inside runs off the bottom edge */
-  .ea-pad {
-    position: absolute;
-    z-index: 1;
-    top: calc(var(--ea-last-base) + 16 * var(--ea-u));
-    left: calc(620 * var(--ea-u));
-    width: calc(100% - 620 * var(--ea-u));
-    height: calc(100% - var(--ea-last-base) - 16 * var(--ea-u));
-  }
-
-  /**
-   * The letter starts clear of the portrait's coat, which reaches the full width of the cut-out (1072 of its
-   * 1336px height) and drifts up to 14px with the cursor; the inset is measured from the portrait's real size
-   */
-  .ea-pad-inner {
-    min-height: 0;
-    padding: calc(14 * var(--ea-u)) calc(18 * var(--ea-u)) 0
-      max(
-        120 * var(--ea-u),
-        var(--ea-portrait-left) + var(--ea-portrait-h) * 1072 / 1336 - 620 * var(--ea-u) + 14px + 24 * var(--ea-u)
-      );
-  }
-
-  .ea-letter-sheet {
-    padding: calc(24 * var(--ea-u)) calc(26 * var(--ea-u)) calc(18 * var(--ea-u));
-    border-radius: 4px 4px 0 0;
-  }
-
-  .ea-letter-eyebrow,
-  .ea-letter-meta {
-    font-size: max(10px, 11 * var(--ea-u));
-  }
-
-  .ea-letter-stamp {
-    top: calc(16 * var(--ea-u));
-    right: calc(18 * var(--ea-u));
-    width: max(64px, 78 * var(--ea-u));
-    height: max(64px, 78 * var(--ea-u));
-    font-size: max(9px, 10.5 * var(--ea-u));
-  }
-
-  .ea-letter-greeting {
-    margin-top: calc(22 * var(--ea-u));
-    font-size: max(14px, 18 * var(--ea-u));
-  }
-
-  .ea-letter-field {
-    min-height: 0;
-    font-size: max(14px, 18 * var(--ea-u));
-  }
-
-  .ea-envelope {
-    width: min(100%, 330 * var(--ea-u));
-  }
-
-  /**
-   * Stands on the bottom edge with the top of its head 55px under the top of the first name. Its left edge stays put as
-   * it grows, never nearer than 221px, so the coat clears the social links and leaves the last name readable
-   */
-  .ea-portrait {
-    z-index: 2;
-    top: calc(100% - var(--ea-portrait-h));
-    left: var(--ea-portrait-left);
-    height: var(--ea-portrait-h);
-  }
-
-  .ea-intro {
-    position: absolute;
-    z-index: 3;
-    top: calc(var(--ea-last-top) + 44 * var(--ea-u));
-    left: 0;
-    width: calc(250 * var(--ea-u));
-  }
-
-  /* Spacing grows down the stack: label to heading, then heading to rule and rule to description */
-  .ea-intro-roles {
-    gap: 0.4em 0.55em;
-    font-size: max(10px, 11 * var(--ea-u));
-    letter-spacing: 0.15em;
-    margin-bottom: calc(18 * var(--ea-u));
-  }
-
-  .ea-intro-headline {
-    font-size: max(19px, 26 * var(--ea-u));
-    line-height: 1.12;
-    margin-bottom: calc(26 * var(--ea-u));
-  }
-
-  .ea-intro-rule {
-    width: calc(52 * var(--ea-u));
-    margin-bottom: calc(26 * var(--ea-u));
-  }
-
-  .ea-intro-description {
-    max-width: calc(240 * var(--ea-u));
-    font-size: max(14px, 15.5 * var(--ea-u));
-    line-height: 1.6;
-    text-wrap: pretty;
-  }
-
-  /* Its image spans the first name's upper 200px and its caption ends just above the last name */
-  .ea-book {
-    position: absolute;
-    z-index: 1;
-    top: var(--ea-top);
-    right: 0;
-    width: calc(344 * var(--ea-u));
-  }
-
-  .ea-book-frame {
-    border-radius: calc(12 * var(--ea-u));
-  }
-
-  .ea-book-frame {
-    height: calc(200 * var(--ea-u));
-    aspect-ratio: auto;
-  }
-
-  .ea-book-caption {
-    gap: calc(10 * var(--ea-u));
-    margin-top: calc(8 * var(--ea-u));
-  }
-
-  .ea-book-label {
-    font-size: max(12px, 14 * var(--ea-u));
-  }
-
-  .ea-book-topics {
-    font-size: max(11px, 12.5 * var(--ea-u));
-  }
-
-  .ea-socials {
-    position: absolute;
-    z-index: 3;
-    font-size: max(13px, 13 * var(--ea-u));
-
-    /* Near the bottom edge, or just under the introduction when the screen is too short for that */
-    top: max(var(--ea-last-top) + 44 * var(--ea-u) + max(305 * var(--ea-u), 280px), 100% - 78 * var(--ea-u) - 40px);
-    left: 0;
-  }
-}
 
 /**
  * Hover feedback, only where the device can hover: a hairline drawn in from the left and wiped out to the
@@ -2784,12 +2130,8 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   position: relative;
 }
 
-/**
- * The book's arrow is the CONTACT disc at a smaller size, shrinking with the composition on a smaller desktop
- * so the caption always clears the top of the last name (--ea-u exists only there; elsewhere it stays 28px)
- */
 .ea-book-arrow .ea-cta-mark {
-  --ea-cta-mark: clamp(22px, 28 * var(--ea-u, 1px), 28px);
+  --ea-cta-mark: 28px;
 }
 
 @media (hover: hover) {
@@ -3064,7 +2406,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 `
 
 const Elias = ({
-  brand = { name: '', href: '#' },
+  brand = { href: '#' },
   navLinks = { left: [], right: [] },
   navCta,
   navStatus = { label: '', detail: '' },
@@ -3100,25 +2442,17 @@ const Elias = ({
       ...DEFAULT_MOTION,
       ...motion,
       delays: { ...DEFAULT_MOTION.delays, ...motion?.delays },
-      depth: { ...DEFAULT_MOTION.depth, ...motion?.depth },
-      letter: { ...DEFAULT_MOTION.letter, ...motion?.letter },
-      spotlight: { ...DEFAULT_MOTION.spotlight, ...motion?.spotlight }
+      letter: { ...DEFAULT_MOTION.letter, ...motion?.letter }
     },
     SPLASH: { ...DEFAULT_SPLASH, ...splash },
     REDUCED: reducedMotion
   }
 
-  const rootStyle = {
-    ...FILL,
-    '--ea-first-scale': scale.first,
-    '--ea-last-scale': scale.last
-  } as CSSProperties
-
   return (
     <EliasContext.Provider value={value}>
       <LazyMotion features={domAnimation}>
         <style>{BLOCK_CSS}</style>
-        <div data-slot='elias' className={cn('bg-ea-page', className)} style={rootStyle}>
+        <div data-slot='elias' className={cn('bg-ea-page', className)} style={FILL}>
           <HeroSection />
         </div>
       </LazyMotion>

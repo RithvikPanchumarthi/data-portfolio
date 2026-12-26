@@ -14,7 +14,7 @@ import { portfolioData } from '../data/portfolioData.js';
 const EliasHero = lazy(() => import('../components/EliasHero'));
 
 const HeroFallback = () => (
-  <div className="min-h-[100svh] bg-[#f6f4f0]" aria-hidden="true" />
+  <div className="min-h-[min(100svh,38rem)] bg-[#f6f4f0]" aria-hidden="true" />
 );
 
 const copy = portfolioData.site.header;

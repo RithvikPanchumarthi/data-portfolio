@@ -154,6 +154,8 @@ async function snapshot(page) {
     const main = document.querySelector('main, [role="main"]');
     const heroNav = document.querySelector('.ea-nav');
     const heroWordmark = heroNav?.querySelector('.ea-nav-logo');
+    const wordmarkText = heroWordmark?.firstElementChild;
+    const wordmarkFirstName = wordmarkText?.firstElementChild;
     const cursorFor = (element) => element ? getComputedStyle(element).cursor : '';
     const imgs = [...document.querySelectorAll('img')];
     const brokenImgs = imgs
@@ -175,6 +177,10 @@ async function snapshot(page) {
       banner,
       cards,
       hasEditorialWordmark: Boolean(heroWordmark),
+      wordmarkFirstName: wordmarkFirstName?.textContent,
+      wordmarkText: wordmarkText?.textContent,
+      wordmarkFirstColor: wordmarkFirstName && getComputedStyle(wordmarkFirstName).color,
+      wordmarkLastColor: wordmarkText && getComputedStyle(wordmarkText).color,
       wordmarkAtStart: heroWordmark
         ? Math.abs(heroWordmark.getBoundingClientRect().left - heroNav.getBoundingClientRect().left) <= 1
         : false,
@@ -304,6 +310,13 @@ async function main() {
         if (snap.h1 < 1) issues.push('missing h1');
         if (!snap.hasEditorialWordmark) issues.push('missing default Editorial view');
         else if (!snap.wordmarkAtStart) issues.push('Editorial wordmark is not left-aligned');
+        if (snap.wordmarkFirstName !== 'Rithvik' || snap.wordmarkText !== 'Rithvik Panchumarthi') {
+          issues.push('unexpected Editorial wordmark');
+        }
+        if (snap.wordmarkFirstColor !== 'rgb(255, 72, 41)' || snap.wordmarkLastColor !== 'rgb(23, 20, 18)') {
+          issues.push('Editorial wordmark does not use orange for the first name and ink for the last name');
+        }
+        if (!snap.title.startsWith('Databricks medallion platforms,')) issues.push('missing Editorial headline as h1');
         if (!snap.heroCursor.includes(`${BASE}santa-hat-cursor.svg`)) issues.push('missing Editorial Santa hat cursor');
         if (!snap.heroLinkCursor.includes(`${BASE}santa-hat-pointer.svg`)) issues.push('missing Editorial Santa hat link cursor');
         if (snap.textCursor !== 'text') issues.push('missing text cursor on textarea');
