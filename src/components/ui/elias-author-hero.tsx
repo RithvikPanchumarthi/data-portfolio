@@ -9,7 +9,6 @@
  * - Tailwind v3: h-19 became h-[76px]
  * - portrait <img> uses lowercase fetchpriority (React 18 warns on fetchPriority)
  * - nameScale prop so longer names than ELIAS / MONROE fit the ink splash
- * - :focus-visible rings on nav links, logo, and CTA; five-item nav (About / Experience / Pipelines / Projects / Contact)
  *
  * Content lives in props (see EliasProps). The site wiring is src/components/EliasHero.jsx.
  * Fonts: Inter (900), Figtree (300-600) and IBM Plex Mono (400), loaded in index.html.
@@ -19,21 +18,12 @@ import { createContext, Fragment, useCallback, useContext, useEffect, useId, use
 import type { PointerEvent as ReactPointerEvent, SVGProps } from 'react'
 import { animate, AnimatePresence, domAnimation, LazyMotion, m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
 import type { MotionStyle, Transition } from 'framer-motion'
-import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
+import { ArrowUpRightIcon } from 'lucide-react'
 
 // Joins the truthy class names; the block's classes are passed through untouched
 const cn = (...classes: Array< string | false | null | undefined >) => classes.filter(Boolean).join(' ')
 
 /* ------------------------------ Props ------------------------------ */
-
-export interface EliasNavItem {
-  /** Visible label of the link */
-  label: string
-  /** Link target */
-  href: string
-  /** Marks the current page (renders aria-current="page" and the accent colour) */
-  active?: boolean
-}
 
 export interface EliasBook {
   /** Small label under the book, e.g. "The Latest Book" */
@@ -84,7 +74,7 @@ export interface EliasSocialLink {
 
 export interface EliasMotion {
   /** When each part starts revealing, in seconds after the splash opens */
-  delays: { nav: number; portrait: number; book: number; pad: number; intro: number; socials: number }
+  delays: { portrait: number; book: number; pad: number; intro: number; socials: number }
   /** The self-writing letter, in seconds */
   letter: { perCharacter: number; pauseAfterPunctuation: number; beforeSeal: number; press: number; sealHold: number }
   /** How far the book turns toward the cursor, in degrees */
@@ -115,15 +105,7 @@ export interface EliasSplash {
 type Overrides< T > = { [K in keyof T]?: T[K] extends object ? Partial< T[K] > : T[K] }
 
 export interface EliasProps {
-  /** Where the navbar wordmark links. Default: '#' */
-  brand?: { href: string }
-  /** Navbar links: the first group sits left of the wordmark, the second to its right. Default: none */
-  navLinks?: { left: EliasNavItem[]; right: EliasNavItem[] }
-  /** The navbar's call-to-action button. Default: not shown */
-  navCta?: { label: string; href: string }
-  /** The status note at the navbar's left edge (label and detail). Default: empty */
-  navStatus?: { label: string; detail: string }
-  /** Author's name for the wordmark, splash and book byline. Default: empty */
+  /** Author's name for the splash and book byline. Default: empty */
   name?: { first: string; last: string }
   /** Scales each name line in the splash. Default: 1 and 1 */
   nameScale?: { first?: number; last?: number }
@@ -155,7 +137,7 @@ export interface EliasProps {
 const EASE = [0.16, 1, 0.3, 1] as const
 
 const DEFAULT_MOTION: EliasMotion = {
-  delays: { nav: 0, portrait: 0.4, book: 0.6, pad: 0.7, intro: 0.8, socials: 1.15 },
+  delays: { portrait: 0.4, book: 0.6, pad: 0.7, intro: 0.8, socials: 1.15 },
   letter: { perCharacter: 0.075, pauseAfterPunctuation: 0.36, beforeSeal: 1.4, press: 0.8, sealHold: 4.8 },
   bookTilt: 14,
   bookOpen: 34,
@@ -178,10 +160,6 @@ const MEDIA = {
 }
 
 interface EliasContextValue {
-  BRAND: { href: string }
-  NAV_LINKS: { left: EliasNavItem[]; right: EliasNavItem[] }
-  NAV_CTA: { label: string; href: string } | undefined
-  NAV_STATUS: { label: string; detail: string }
   NAME: { first: string; last: string }
   NAME_SCALE: { first: number; last: number }
   INTRO: { roles: string[]; headline: string[]; description: string }
@@ -346,49 +324,6 @@ const AuthorCoverSunrise = (props: SVGProps< SVGSVGElement >) => {
       <rect x='24' y='112' width='52' height='2.4' rx='1.2' fill='#eab295' />
       <rect x='34' y='120' width='32' height='2.4' rx='1.2' fill='#eab295' />
     </svg>
-  )
-}
-
-type InkButtonProps = {
-  label: string
-  icon?: 'right' | 'up-right'
-  href?: string
-  disabled?: boolean
-  onClick?: () => void
-  className?: string
-}
-
-/**
- * The hero's one button style: an outlined pill with an orange disc. On hover ink floods the pill outward from the
- * disc, the label turns to the page colour, and the arrow leaves its disc as a fresh one slides in.
- */
-const InkButton = ({ label, icon = 'right', href, disabled = false, onClick, className }: InkButtonProps) => {
-  // Vars
-  const Arrow = icon === 'up-right' ? ArrowUpRightIcon : ArrowRightIcon
-  const classes = cn('ea-cta', icon === 'up-right' && 'ea-cta-diagonal', className)
-
-  const content = (
-    <>
-      <span className='ea-cta-label'>{label}</span>
-      <span aria-hidden className='ea-cta-mark'>
-        <Arrow className='ea-cta-arrow ea-cta-arrow-out' strokeWidth={2} />
-        <Arrow className='ea-cta-arrow ea-cta-arrow-in' strokeWidth={2} />
-      </span>
-    </>
-  )
-
-  if (href) {
-    return (
-      <a href={href} className={classes}>
-        {content}
-      </a>
-    )
-  }
-
-  return (
-    <button type='button' className={classes} disabled={disabled} onClick={onClick}>
-      {content}
-    </button>
   )
 }
 
@@ -561,101 +496,6 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
         </svg>
       </div>
     </m.div>
-  )
-}
-
-type NavLinkProps = { label: string; href: string; active?: boolean; step: number }
-
-// The wordmark arrives first; each link follows by its distance from it, so the bar opens outward from the centre
-const NavLink = ({ label, href, active = false, step }: NavLinkProps) => {
-  // Hooks
-  const { MOTION } = useElias()
-  const reduceMotion = useReduce()
-  const started = useIntroStarted()
-
-  return (
-    <m.li
-      initial={{ opacity: 0, transform: 'translateY(8px)' }}
-      animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
-      transition={reveal(reduceMotion, MOTION.delays.nav + 0.15 + step * 0.08, 0.8)}
-    >
-      <a
-        href={href}
-        aria-current={active ? 'page' : undefined}
-        className={cn(
-          'ea-nav-link inline-flex min-h-10 items-center gap-2 font-medium uppercase',
-          active ? 'text-ea-accent' : 'text-ea-ink'
-        )}
-      >
-        {/* The label rolls up on hover to reveal a fresh copy of itself from below */}
-        <span className='ea-roll'>
-          <span>{label}</span>
-          <span aria-hidden>{label}</span>
-        </span>
-      </a>
-    </m.li>
-  )
-}
-
-const HeroNavbar = () => {
-  // Hooks
-  const { BRAND, MOTION, NAME, NAV_CTA, NAV_LINKS, NAV_STATUS } = useElias()
-  const reduceMotion = useReduce()
-  const started = useIntroStarted()
-
-  // Vars
-  const { left, right } = NAV_LINKS
-
-  return (
-    <header className='ea-wrap'>
-      <nav aria-label='Main' className='ea-nav'>
-        <a
-          href={BRAND.href}
-          className='ea-nav-logo font-ea-display text-ea-ink overflow-y-clip leading-none font-black tracking-[-0.045em] uppercase'
-        >
-          <m.span
-            className='block'
-            initial={{ transform: 'translateY(105%)' }}
-            animate={started ? { transform: 'translateY(0%)' } : undefined}
-            transition={reveal(reduceMotion, MOTION.delays.nav, 0.9)}
-          >
-            <span className='text-ea-accent'>{NAME.first}</span>{' '}{NAME.last}
-          </m.span>
-        </a>
-
-        <m.p
-          className='ea-nav-status'
-          initial={{ opacity: 0 }}
-          animate={started ? { opacity: 1 } : undefined}
-          transition={reveal(reduceMotion, MOTION.delays.nav + 0.5, 0.8)}
-        >
-          <span aria-hidden className='ea-nav-status-dot' />
-          {NAV_STATUS.label}
-          <span aria-hidden className='text-ea-accent'>
-            ·
-          </span>
-          <span className='text-ea-ink'>{NAV_STATUS.detail}</span>
-        </m.p>
-
-        <ul className='ea-nav-links'>
-          {left.map((link, index) => (
-            <NavLink key={link.label} {...link} step={left.length - 1 - index} />
-          ))}
-          {right.map((link, index) => (
-            <NavLink key={link.label} {...link} step={index} />
-          ))}
-        </ul>
-
-        <m.div
-          className='ea-nav-cta'
-          initial={{ opacity: 0, transform: 'translateY(8px)' }}
-          animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
-          transition={reveal(reduceMotion, MOTION.delays.nav + 0.15 + right.length * 0.08, 0.8)}
-        >
-          {NAV_CTA && <InkButton label={NAV_CTA.label} href={NAV_CTA.href} icon='up-right' />}
-        </m.div>
-      </nav>
-    </header>
   )
 }
 
@@ -1283,8 +1123,7 @@ const FeaturedBook = () => {
           animate={started ? { transform: 'scale(1) rotate(0deg)' } : undefined}
           transition={reveal(reduceMotion, delays.book + 0.7, 0.7)}
         >
-          {/* The same tilted arrow disc as the CONTACT button, swapping its arrow when the book is hovered */}
-          <span className='ea-cta-mark ea-cta-diagonal'>
+          <span className='ea-cta-mark'>
             <ArrowUpRightIcon aria-hidden className='ea-cta-arrow ea-cta-arrow-out' strokeWidth={2} />
             <ArrowUpRightIcon aria-hidden className='ea-cta-arrow ea-cta-arrow-in' strokeWidth={2} />
           </span>
@@ -1342,7 +1181,6 @@ const HeroSection = () => {
   return (
     <section
       ref={sectionRef}
-      id='top'
       aria-label={`${NAME.first} ${NAME.last}`}
       className='ea-hero bg-ea-page text-ea-ink font-ea-sans relative'
     >
@@ -1354,8 +1192,6 @@ const HeroSection = () => {
       )}
 
       <IntroContext.Provider value={started}>
-        <HeroNavbar />
-
         <div className='ea-wrap ea-canvas'>
           <div className='ea-hero-copy'>
             <AuthorIntro />
@@ -1394,8 +1230,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 [data-slot='elias'],
 .ea-hero {
   --color-ea-page: #f6f4f0;
-  --color-ea-accent: #ff4829;
-  --color-ea-ink: #171412;
   --color-ea-muted: #77716e;
   --color-ea-paper: #efe9df;
 
@@ -1448,13 +1282,10 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 /**
- * The navbar and the composition share one centred container with a 16, 24 then 40px gutter; the hero is the
- * size container they measure it from. On the wide composition the container fills the screen's width up to
- * 1440px (--ea-w) and the design scales with it; past that nothing grows and the extra space goes to the sides.
+ * The composition uses 16, 24 or 40px gutters and grows up to 1440px.
  */
 .ea-hero {
   --ea-gutter: 16px;
-  --ea-nav-h: 84px;
   --ea-w: min(100cqw - 2 * var(--ea-gutter), 1440px);
   container-type: inline-size;
   overflow: clip;
@@ -1475,215 +1306,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 .ea-wrap {
   width: var(--ea-w);
   margin-inline: auto;
-}
-
-.ea-nav {
-  container-type: inline-size;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: 'logo cta' 'links links';
-  align-items: center;
-  gap: 6px 12px;
-  padding-block: 14px 6px;
-}
-
-.ea-nav-logo {
-  grid-area: logo;
-  justify-self: start;
-  font-size: clamp(18px, 5cqw, 26px);
-}
-
-.ea-nav-cta {
-  grid-area: cta;
-  justify-self: end;
-}
-
-.ea-nav-links {
-  grid-area: links;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 clamp(10px, 2.5cqw, 20px);
-  white-space: nowrap;
-}
-
-/**
- * Below 1024px (phones and tablets) the contact button is its arrow disc alone; its label stays for screen
- * readers. On a desktop it shows the label beside the disc.
- */
-@media (max-width: 1023px) {
-  .ea-nav-cta .ea-cta {
-    gap: 0;
-    padding: 4px;
-  }
-
-  .ea-nav-cta .ea-cta-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
-
-.ea-nav-status {
-  display: none;
-}
-
-/* Rolling labels: the visible copy slides up and out as its twin slides up into place */
-.ea-roll {
-  position: relative;
-  display: inline-block;
-  overflow: hidden;
-  line-height: 1.25;
-}
-
-.ea-roll > span {
-  display: block;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.ea-roll > span + span {
-  position: absolute;
-  inset: 0;
-  transform: translateY(100%);
-}
-
-@media (hover: hover) {
-  .ea-nav-link:hover .ea-roll > span:first-child {
-    transform: translateY(-100%);
-  }
-
-  .ea-nav-link:hover .ea-roll > span + span {
-    transform: translateY(0);
-  }
-}
-
-/* Menu type: medium capitals with open tracking; the current page is marked with a small orange dot */
-.ea-nav-link {
-  font-size: clamp(12px, 3.4vw, 13px);
-  letter-spacing: 0.06em;
-}
-
-.ea-nav-link:focus-visible,
-.ea-nav-logo:focus-visible {
-  outline: 2px solid var(--color-ea-ink);
-  outline-offset: 3px;
-}
-
-.ea-nav-link[aria-current='page']::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-@media (min-width: 768px) {
-  .ea-nav {
-    --ea-nav-u: calc(100cqw / 1280);
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: 'logo links cta';
-    column-gap: clamp(16px, 2.6cqw, 36px);
-    height: var(--ea-nav-h);
-    padding-block: 0;
-  }
-
-  .ea-nav-links {
-    justify-content: flex-end;
-    column-gap: clamp(12px, 2.4cqw, 36px);
-  }
-
-  .ea-nav-link {
-    font-size: clamp(13px, 14 * var(--ea-nav-u), 15px);
-  }
-
-  .ea-nav-logo {
-    font-size: clamp(22px, 29 * var(--ea-nav-u), 32px);
-  }
-}
-
-@media (min-width: 1600px) {
-  .ea-nav {
-    grid-template-columns: auto auto minmax(0, 1fr) auto;
-    grid-template-areas: 'logo status links cta';
-  }
-
-  .ea-nav-status {
-    grid-area: status;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--color-ea-muted);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  /* A live dot: a soft ring breathes out from it, slowly, so it reads as present without pulling focus */
-  .ea-nav-status-dot {
-    position: relative;
-    width: 7px;
-    height: 7px;
-    margin-right: 2px;
-    border-radius: 50%;
-    background: var(--color-ea-accent);
-  }
-
-  .ea-nav-status-dot::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: var(--color-ea-accent);
-    animation: ea-breathe 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-  }
-}
-
-/**
- * The ink button (CONTACT and the letter's actions): an outlined pill with an orange arrow disc at its end. On
- * hover or keyboard focus a circle of ink grows out of the disc until it fills the pill, the label turns to
- * the page colour, and the arrow leaves its disc as a fresh one arrives from the other side.
- */
-.ea-cta {
-  --ea-cta-mark: 34px;
-  position: relative;
-  isolation: isolate;
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  height: 44px;
-  padding-inline: 20px 5px;
-  overflow: hidden;
-  border: 1px solid rgb(23 20 18 / 0.4);
-  border-radius: 999px;
-  color: var(--color-ea-ink);
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transition:
-    color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* The ink starts as a dot at the disc's centre; scaled up 14 times it covers any of these pills */
-.ea-cta::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  top: 50%;
-  right: calc(5px + var(--ea-cta-mark) / 2);
-  width: var(--ea-cta-mark);
-  height: var(--ea-cta-mark);
-  margin: calc(var(--ea-cta-mark) / -2) calc(var(--ea-cta-mark) / -2) 0 0;
-  border-radius: 50%;
-  background: var(--color-ea-ink);
-  transform: scale(0);
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ea-cta-mark {
@@ -1707,53 +1329,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 .ea-cta-arrow-in {
-  transform: translateX(-160%);
-}
-
-.ea-cta-diagonal .ea-cta-arrow-in {
   transform: translate(-160%, 160%);
-}
-
-.ea-cta:disabled {
-  opacity: 0.4;
-}
-
-@media (hover: hover) {
-  .ea-cta:not(:disabled):hover {
-    border-color: var(--color-ea-ink);
-    color: var(--color-ea-page);
-  }
-
-  .ea-cta:not(:disabled):hover::before {
-    transform: scale(14);
-  }
-
-  .ea-cta:not(:disabled):hover .ea-cta-mark {
-    transform: scale(1.06);
-  }
-
-  .ea-cta:not(:disabled):hover .ea-cta-arrow-out {
-    transform: translateX(160%);
-  }
-
-  .ea-cta-diagonal:not(:disabled):hover .ea-cta-arrow-out {
-    transform: translate(160%, -160%);
-  }
-
-  .ea-cta:not(:disabled):hover .ea-cta-arrow-in {
-    transform: translate(0, 0);
-  }
-}
-
-.ea-cta:focus-visible {
-  border-color: var(--color-ea-ink);
-  color: var(--color-ea-page);
-  outline: 2px solid var(--color-ea-accent);
-  outline-offset: 3px;
-}
-
-.ea-cta:focus-visible::before {
-  transform: scale(14);
 }
 
 .ea-canvas {
@@ -2123,8 +1699,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 
 /**
- * Hover feedback, only where the device can hover: a hairline drawn in from the left and wiped out to the
- * right, the contact button filling with ink from below, and the book's arrow swapping for a fresh one
+ * On hover, a hairline underlines text links and the book's arrow swaps in a fresh one.
  */
 .ea-link {
   position: relative;
@@ -2384,21 +1959,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   position: relative;
 }
 
-@keyframes ea-breathe {
-  0% {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-
-  70%,
-  100% {
-    opacity: 0;
-    transform: scale(3);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .ea-nav-status-dot::after,
   .ea-letter-caret {
     animation: none;
   }
@@ -2406,10 +1967,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 `
 
 const Elias = ({
-  brand = { href: '#' },
-  navLinks = { left: [], right: [] },
-  navCta,
-  navStatus = { label: '', detail: '' },
   name = { first: '', last: '' },
   nameScale,
   intro = { roles: [], headline: [], description: '' },
@@ -2426,10 +1983,6 @@ const Elias = ({
   const scale = { first: nameScale?.first ?? 1, last: nameScale?.last ?? 1 }
 
   const value: EliasContextValue = {
-    BRAND: brand,
-    NAV_LINKS: navLinks,
-    NAV_CTA: navCta,
-    NAV_STATUS: navStatus,
     NAME: name,
     NAME_SCALE: scale,
     INTRO: intro,

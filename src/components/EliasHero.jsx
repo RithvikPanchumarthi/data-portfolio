@@ -30,7 +30,7 @@ const books = hero.books
   })
   .filter(Boolean);
 
-const socialLinks = site.header.socialLinks.map(({ label, href }) => ({ label, href }));
+const socialLinks = [...site.header.socialLinks, site.hero.resume];
 
 // Hash deep links skip the ink splash so overflow:hidden never blocks first-paint scroll.
 const EliasHero = () => {
@@ -40,12 +40,8 @@ const EliasHero = () => {
 
   return (
     <Elias
-      brand={hero.brand}
       name={hero.name}
       nameScale={hero.nameScale}
-      navLinks={hero.navLinks}
-      navCta={{ label: hero.navCtaLabel, href: site.hero.resume.href }}
-      navStatus={hero.navStatus}
       intro={{ ...hero.intro, description: site.header.quote }}
       {...(hero.portrait ? { portrait: hero.portrait } : {})}
       books={books}

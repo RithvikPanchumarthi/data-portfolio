@@ -17,14 +17,14 @@ const HeroFallback = () => (
   <div className="min-h-[min(100svh,38rem)] bg-[#f6f4f0]" aria-hidden="true" />
 );
 
-const copy = portfolioData.site.header;
+const { first, last } = portfolioData.site.eliasHero.name;
 
 const EditorialView = () => (
   <>
     <header className="editorial-chrome">
       <div className="editorial-chrome-inner">
         <a href="#top" className="editorial-chrome-brand">
-          {copy.name}
+          <span>{first}</span>{' '}{last}
         </a>
         <div className="flex flex-wrap items-center gap-2">
           <ViewToggle />
