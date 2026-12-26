@@ -39,7 +39,7 @@ Edit both when relevant:
 - **Two views, one data module.** Toggle labels live in `portfolioData.site.views`. Workbench copy is `site.workbench` / `workbench` / `pipelines`; Editorial hero copy is `site.eliasHero`. Only the active view mounts an `<h1>`.
 - Building with AI stats (`BuilderStats` / `portfolioData.aiStats`) are a compact strip in Workbench and a full section after Projects in Editorial.
 - About: text + skills from `portfolioData.site.about` only. **No project screenshot plates** — Tableau / COVID / Power BI images stay in `Projects.jsx`. The unverified 30% / 25% pull quote stays removed.
-- Workbench nav is `site.header.nav`. Editorial nav is `site.eliasHero.navLinks`. No AI Builder nav item.
+- Workbench nav is `site.header.nav`. Editorial has a single sticky bar; its wordmark uses `site.eliasHero.name`.
 
 ### Company editions
 

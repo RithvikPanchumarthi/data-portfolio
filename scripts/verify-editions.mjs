@@ -152,9 +152,10 @@ async function snapshot(page) {
       'main, [role="main"], [role="banner"], header, nav, [role="navigation"], [role="contentinfo"], footer, aside, [role="complementary"]',
     );
     const main = document.querySelector('main, [role="main"]');
-    const heroNav = document.querySelector('.ea-nav');
-    const heroWordmark = heroNav?.querySelector('.ea-nav-logo');
-    const wordmarkText = heroWordmark?.firstElementChild;
+    const editorialHeader = document.querySelector('.editorial-chrome');
+    const headerInner = editorialHeader?.querySelector('.editorial-chrome-inner');
+    const headerWordmark = headerInner?.querySelector('.editorial-chrome-brand');
+    const wordmarkText = headerWordmark;
     const wordmarkFirstName = wordmarkText?.firstElementChild;
     const cursorFor = (element) => element ? getComputedStyle(element).cursor : '';
     const imgs = [...document.querySelectorAll('img')];
@@ -176,16 +177,21 @@ async function snapshot(page) {
       innerWidth: window.innerWidth,
       banner,
       cards,
-      hasEditorialWordmark: Boolean(heroWordmark),
+      hasEditorialWordmark: Boolean(headerWordmark),
+      stickyEditorialHeader: editorialHeader && getComputedStyle(editorialHeader).position === 'sticky',
+      hasHeroNav: Boolean(document.querySelector('.ea-hero nav')),
+      wordmarkWeight: headerWordmark && getComputedStyle(headerWordmark).fontWeight,
+      wordmarkTargetsTop: headerWordmark?.hash === '#top' && document.querySelectorAll('#top').length === 1,
       wordmarkFirstName: wordmarkFirstName?.textContent,
       wordmarkText: wordmarkText?.textContent,
       wordmarkFirstColor: wordmarkFirstName && getComputedStyle(wordmarkFirstName).color,
       wordmarkLastColor: wordmarkText && getComputedStyle(wordmarkText).color,
-      wordmarkAtStart: heroWordmark
-        ? Math.abs(heroWordmark.getBoundingClientRect().left - heroNav.getBoundingClientRect().left) <= 1
+      wordmarkAtStart: headerWordmark
+        ? Math.abs(headerWordmark.getBoundingClientRect().left - headerInner.getBoundingClientRect().left
+          - parseFloat(getComputedStyle(headerInner).paddingLeft)) <= 1
         : false,
       heroCursor: cursorFor(document.querySelector('.ea-hero h1')),
-      heroLinkCursor: cursorFor(heroWordmark),
+      heroLinkCursor: cursorFor(headerWordmark),
       textCursor: cursorFor(document.querySelector('textarea')),
       title: document.querySelector('h1')?.textContent?.trim() || '',
       hasLandmark: Boolean(landmark),
@@ -310,6 +316,9 @@ async function main() {
         if (snap.h1 < 1) issues.push('missing h1');
         if (!snap.hasEditorialWordmark) issues.push('missing default Editorial view');
         else if (!snap.wordmarkAtStart) issues.push('Editorial wordmark is not left-aligned');
+        if (!snap.stickyEditorialHeader || snap.hasHeroNav) issues.push('expected one sticky Editorial header');
+        if (!snap.wordmarkTargetsTop) issues.push('Editorial wordmark does not link to the page top');
+        if (snap.wordmarkWeight !== '900') issues.push('Editorial wordmark is not set in the bold display weight');
         if (snap.wordmarkFirstName !== 'Rithvik' || snap.wordmarkText !== 'Rithvik Panchumarthi') {
           issues.push('unexpected Editorial wordmark');
         }

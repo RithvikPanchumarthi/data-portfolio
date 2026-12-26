@@ -22,6 +22,9 @@
     --accent: 45 72% 48%;
     --accent-foreground: 30 10% 12%;
 
+    --color-ea-accent: #ff4829;
+    --color-ea-ink: #171412;
+
     --border: 36 20% 85%;
     --input: 36 20% 80%;
     --ring: 45 72% 48%;
@@ -285,6 +288,7 @@ html {
 
 .editorial-chrome-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
@@ -295,16 +299,26 @@ html {
 }
 
 .editorial-chrome-brand {
-  font-size: 0.8rem;
-  letter-spacing: 0.16em;
+  font-size: clamp(18px, 4.5vw, 26px);
+  line-height: 1;
+  letter-spacing: -0.045em;
   text-transform: uppercase;
-  color: hsl(var(--foreground));
-  font-weight: 600;
+  color: var(--color-ea-ink);
+  font-weight: 900;
+}
+
+.editorial-chrome-brand > span {
+  color: var(--color-ea-accent);
+}
+
+@media (min-width: 768px) {
+  .editorial-chrome-brand {
+    font-size: clamp(22px, calc((100vw - 80px) * 29 / 1280), 32px);
+  }
 }
 
 @media (max-width: 639px) {
   .editorial-chrome-inner {
-    flex-wrap: wrap;
     gap: 0.4rem 1rem;
   }
 
