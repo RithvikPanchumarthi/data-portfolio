@@ -23,7 +23,7 @@ const BuilderStats = ({ compact = false }) => (
   <div className={compact ? 'px-4 md:px-6 lg:px-8 py-10 md:py-12' : 'px-4 sm:px-6 md:px-12 lg:px-16 pb-24 md:pb-32 lg:pb-40'}>
     <div className="container-max">
       <Reveal className={compact ? 'mb-6' : 'mb-12 lg:mb-16'}>
-        <span className="text-sm text-muted-foreground tracking-widest uppercase">{copy.label}</span>
+        <h2 className="inline text-sm text-muted-foreground tracking-widest uppercase">{copy.label}</h2>
         <div className="w-6 h-px bg-accent mt-2" />
         <p className={`mt-4 text-sm lg:text-base text-muted-foreground max-w-3xl leading-relaxed ${compact ? '' : 'mt-6 text-base lg:text-lg'}`}>
           {copy.intro}

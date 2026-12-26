@@ -45,6 +45,7 @@ const ProjectImage = ({ project }) => {
                 alt=""
                 width={logoSize}
                 height={logoSize}
+                loading="lazy"
                 decoding="async"
                 className={single ? 'h-16 w-16 md:h-24 md:w-24' : 'h-8 w-8 md:h-12 md:w-12'}
               />
@@ -71,7 +72,7 @@ const ProjectImage = ({ project }) => {
     <div className="img-plate">
       <img
         src={project.image}
-        alt={project.title}
+        alt={project.imageAlt || `${project.title} preview`}
         width={project.imageSize?.width}
         height={project.imageSize?.height}
         loading="lazy"

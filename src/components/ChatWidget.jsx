@@ -144,9 +144,9 @@ const ChatWidget = ({ edition = null }) => {
               >
                 <div className="flex items-center justify-between px-4 pb-2 pt-3">
                   <div>
-                    <p id="ask-rithvik-title" className="text-[13px] font-medium leading-4 text-[#e6e7ea]">
+                    <h2 id="ask-rithvik-title" className="text-[13px] font-medium leading-4 text-[#e6e7ea]">
                       {title}
-                    </p>
+                    </h2>
                     <p className="text-[11px] leading-4 text-[#6b6e75]">{subtitle}</p>
                   </div>
                   <button

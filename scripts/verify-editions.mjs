@@ -145,6 +145,12 @@ async function gotoReady(page, pathAndQuery) {
 async function snapshot(page) {
   return page.evaluate(() => {
     const h1 = document.querySelectorAll('h1').length;
+    const headings = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')].filter(
+      (heading) => heading.getClientRects().length && !heading.closest('[aria-hidden="true"], [inert]'),
+    );
+    const skippedHeadings = headings.filter((heading, i) =>
+      Number(heading.tagName[1]) > (i ? Number(headings[i - 1].tagName[1]) : 0) + 1,
+    ).map((heading) => heading.textContent.trim());
     const overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
     const banner = /Custom Recruiter Edition/i.test(document.body?.innerText || '');
     const cards = document.querySelectorAll('.ed-dir-card').length;
@@ -172,6 +178,7 @@ async function snapshot(page) {
       .map((img) => img.getAttribute('src') || '(no src)');
     return {
       h1,
+      skippedHeadings,
       overflow,
       scrollWidth: document.documentElement.scrollWidth,
       innerWidth: window.innerWidth,
@@ -180,6 +187,7 @@ async function snapshot(page) {
       hasEditorialWordmark: Boolean(headerWordmark),
       stickyEditorialHeader: editorialHeader && getComputedStyle(editorialHeader).position === 'sticky',
       hasHeroNav: Boolean(document.querySelector('.ea-hero nav')),
+      hasHeroSplash: Boolean(document.querySelector('.ea-splash')),
       wordmarkWeight: headerWordmark && getComputedStyle(headerWordmark).fontWeight,
       wordmarkTargetsTop: headerWordmark?.hash === '#top' && document.querySelectorAll('#top').length === 1,
       wordmarkFirstName: wordmarkFirstName?.textContent,
@@ -292,31 +300,35 @@ async function main() {
     });
 
     const runPage = async (label, path, viewport, checks) => {
-      const page = await browser.newPage();
+      const context = await browser.createBrowserContext();
+      const page = await context.newPage();
       const bucket = { console: [], page: [] };
       attachPage(page, bucket);
       await stubTelemetry(page);
       await page.setViewport(viewport);
       await gotoReady(page, path);
+      if (path === '?view=workbench') await page.waitForSelector('#workbench');
       const snap = await snapshot(page);
       const issues = [];
       if (bucket.console.length) issues.push(`console: ${bucket.console.join(' | ')}`);
       if (bucket.page.length) issues.push(`pageerror: ${bucket.page.join(' | ')}`);
       checks(snap, issues, page);
-      await page.close();
+      await context.close();
       if (issues.length) failures.push(failLine(label, issues));
       else process.stdout.write('.');
     };
 
     console.log(`Registry: ${editions.length} editions`);
-    console.log('Checking default portfolio and unknown-slug fallback...');
+    console.log('Checking Editorial, Workbench, and unknown-slug fallback...');
 
     for (const vp of VIEWPORTS) {
       await runPage(`default ${vp.name}`, '', vp, (snap, issues) => {
-        if (snap.h1 < 1) issues.push('missing h1');
+        if (snap.h1 !== 1) issues.push(`h1 count ${snap.h1}`);
+        if (snap.skippedHeadings.length) issues.push(`skipped heading levels: ${snap.skippedHeadings.join(', ')}`);
         if (!snap.hasEditorialWordmark) issues.push('missing default Editorial view');
         else if (!snap.wordmarkAtStart) issues.push('Editorial wordmark is not left-aligned');
         if (!snap.stickyEditorialHeader || snap.hasHeroNav) issues.push('expected one sticky Editorial header');
+        if (snap.hasHeroSplash) issues.push('splash obscures the Editorial headline on entry');
         if (!snap.wordmarkTargetsTop) issues.push('Editorial wordmark does not link to the page top');
         if (snap.wordmarkWeight !== '900') issues.push('Editorial wordmark is not set in the bold display weight');
         if (snap.wordmarkFirstName !== 'Rithvik' || snap.wordmarkText !== 'Rithvik Panchumarthi') {
@@ -333,6 +345,10 @@ async function main() {
         if (!snap.hasMain && !snap.hasLandmark) issues.push('missing main/landmark');
         if (snap.brokenImgs.length) issues.push(`broken img: ${snap.brokenImgs.join(', ')}`);
         if (snap.missingAlt.length) issues.push(`img missing alt: ${snap.missingAlt.join(', ')}`);
+      });
+      await runPage(`workbench ${vp.name}`, '?view=workbench', vp, (snap, issues) => {
+        if (snap.h1 !== 1) issues.push(`h1 count ${snap.h1}`);
+        if (snap.skippedHeadings.length) issues.push(`skipped heading levels: ${snap.skippedHeadings.join(', ')}`);
       });
       await runPage(`unknown ${vp.name}`, '?company=nonexistent-test', vp, (snap, issues) => {
         if (snap.h1 !== 1) issues.push(`h1 count ${snap.h1}`);
@@ -396,6 +412,7 @@ async function main() {
       for (const vp of VIEWPORTS) {
         await runPage(`${edition.slug} ${vp.name}`, `?company=${edition.slug}`, vp, (snap, issues) => {
           if (snap.h1 !== 1) issues.push(`h1 count ${snap.h1}`);
+          if (snap.skippedHeadings.length) issues.push(`skipped heading levels: ${snap.skippedHeadings.join(', ')}`);
           if (snap.overflow) issues.push(`overflow ${snap.scrollWidth}>${snap.innerWidth}`);
           if (!snap.banner) issues.push('missing Custom Recruiter Edition banner');
           if (!snap.hasMain && !snap.hasLandmark) issues.push('missing main/landmark');
