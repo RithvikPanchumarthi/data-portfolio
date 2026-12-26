@@ -7,7 +7,8 @@ const hero = site.eliasHero;
 
 // The first sentence of a description, cut at a word boundary so it fits the open book's page.
 const excerpt = (text, max = 140) => {
-  const sentence = text.split(/(?<=\.)\s/)[0];
+  const sentenceEnd = text.search(/\.\s/);
+  const sentence = sentenceEnd === -1 ? text : text.slice(0, sentenceEnd + 1);
   if (sentence.length <= max) return sentence;
   return `${sentence.slice(0, sentence.lastIndexOf(' ', max))}…`;
 };
