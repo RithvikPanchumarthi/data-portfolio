@@ -318,6 +318,7 @@ async function main() {
     attachPage(defPage, defBucket);
     await stubTelemetry(defPage);
     await defPage.setViewport(VIEWPORTS[0]);
+    await defPage.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
     await defPage.goto(PAGE, { waitUntil: 'load', timeout: 60000 });
     await defPage.waitForSelector('[data-chat-widget="default"]', { timeout: 20000 });
     const defAria = await defPage.$eval(

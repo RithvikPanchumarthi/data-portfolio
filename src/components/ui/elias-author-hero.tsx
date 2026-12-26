@@ -518,9 +518,6 @@ const MaskedWord = ({ text, delay, from, reverse = false }: MaskedWordProps) => 
 
 type CursorMode = 'dot' | 'link' | 'read'
 
-// The ring trails the dot a little, so the pair reads as ink and the light it throws
-const TRAIL_SPRING = { stiffness: 420, damping: 34, mass: 0.5 }
-
 const modeFor = (target: EventTarget | null): CursorMode => {
   if (!(target instanceof Element)) return 'dot'
   if (target.closest('.ea-book-frame')) return 'read'
@@ -545,8 +542,6 @@ const InkCursor = () => {
   const x = useMotionValue(-100)
   const y = useMotionValue(-100)
   const visible = useMotionValue(0)
-  const trailX = useSpring(x, TRAIL_SPRING)
-  const trailY = useSpring(y, TRAIL_SPRING)
 
   // Vars
   const { MOTION } = useElias()
@@ -557,13 +552,11 @@ const InkCursor = () => {
 
     if (!hero) return
 
-    // Positioned within the hero, which is the cursor's containing block
     const handleMove = (event: PointerEvent) => {
-      const rect = hero.getBoundingClientRect()
       const next = modeFor(event.target)
 
-      x.set(event.clientX - rect.left)
-      y.set(event.clientY - rect.top)
+      x.set(event.clientX)
+      y.set(event.clientY)
       visible.set(1)
 
       if (next !== modeRef.current) {
@@ -574,19 +567,20 @@ const InkCursor = () => {
 
     const handleLeave = () => visible.set(0)
 
+    hero.addEventListener('pointerenter', handleMove)
     hero.addEventListener('pointermove', handleMove, { passive: true })
     hero.addEventListener('pointerleave', handleLeave)
 
     return () => {
+      hero.removeEventListener('pointerenter', handleMove)
       hero.removeEventListener('pointermove', handleMove)
       hero.removeEventListener('pointerleave', handleLeave)
     }
   }, [x, y, visible])
 
   return (
-    <div ref={rootRef} aria-hidden className='pointer-events-none absolute inset-0 z-[60] overflow-hidden'>
-      {/* The ring and the disc share the trailing position; only one is ever open */}
-      <m.div className='absolute top-0 left-0' style={{ x: trailX, y: trailY, opacity: visible }}>
+    <div ref={rootRef} aria-hidden className='pointer-events-none fixed inset-0 z-[60]'>
+      <m.div className='absolute top-0 left-0' style={{ x, y, opacity: visible }}>
         <m.div
           className='border-ea-accent absolute rounded-full border-[1.5px]'
           style={{ width: ring, height: ring, left: -ring / 2, top: -ring / 2 }}
@@ -603,9 +597,6 @@ const InkCursor = () => {
         >
           {readLabel}
         </m.div>
-      </m.div>
-
-      <m.div className='absolute top-0 left-0' style={{ x, y, opacity: visible }}>
         <m.div
           className='bg-ea-accent ring-ea-page absolute rounded-full ring-2'
           style={{ width: dot, height: dot, left: -dot / 2, top: -dot / 2 }}
@@ -862,13 +853,10 @@ const HeroNavbar = () => {
           <span className='text-ea-ink'>{NAV_STATUS.detail}</span>
         </m.p>
 
-        <ul className='ea-nav-left'>
+        <ul className='ea-nav-links'>
           {left.map((link, index) => (
             <NavLink key={link.label} {...link} step={left.length - 1 - index} />
           ))}
-        </ul>
-
-        <ul className='ea-nav-right'>
           {right.map((link, index) => (
             <NavLink key={link.label} {...link} step={index} />
           ))}
@@ -1851,42 +1839,33 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   margin-inline: auto;
 }
 
-/**
- * Navbar below 1024px: the logo centred on the first row with the contact button at its right end, and the
- * links wrapping across the second row (the two link lists dissolve into the grid). From 640px it becomes
- * a single row around the wordmark.
- */
 .ea-nav {
   container-type: inline-size;
   display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: space-between;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'logo cta' 'links links';
   align-items: center;
-  row-gap: 6px;
+  gap: 6px 12px;
   padding-block: 14px 6px;
 }
 
 .ea-nav-logo {
-  grid-row: 1;
-  grid-column: 1 / -1;
-  justify-self: center;
+  grid-area: logo;
+  justify-self: start;
+  font-size: clamp(18px, 5cqw, 26px);
 }
 
 .ea-nav-cta {
-  grid-row: 1;
-  grid-column: 1 / -1;
+  grid-area: cta;
   justify-self: end;
 }
 
-.ea-nav-left,
-.ea-nav-right {
-  display: contents;
+.ea-nav-links {
+  grid-area: links;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(10px, 2.5cqw, 20px);
   white-space: nowrap;
-}
-
-.ea-nav-left > li,
-.ea-nav-right > li {
-  grid-row: 2;
 }
 
 /**
@@ -1909,7 +1888,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 }
 
-/* The note at the navbar's left edge: shown from 1024px, where it balances the contact button */
 .ea-nav-status {
   display: none;
 }
@@ -1963,51 +1941,19 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   background: currentColor;
 }
 
-.ea-nav-logo {
-  font-size: 28px;
-}
-
-/**
- * From 640px the navbar is one row: the wordmark in the exact centre and the four links mirroring each other
- * around it with one equal gap (--ea-nav-gap); the contact button ends on the right edge. Type and spacing
- * follow the screen only within set limits, tighter on a tablet so everything fits on the row.
- */
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .ea-nav {
     --ea-nav-u: calc(100cqw / 1280);
-    --ea-nav-gap: clamp(16px, 2.6vw, 28px);
-    grid-template-columns: 1fr auto 1fr;
-    grid-template-areas: 'left logo right';
-    justify-content: normal;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'logo links cta';
+    column-gap: clamp(16px, 2.6cqw, 36px);
     height: var(--ea-nav-h);
     padding-block: 0;
   }
 
-  .ea-nav-logo {
-    grid-area: logo;
-  }
-
-  .ea-nav-left,
-  .ea-nav-right {
-    display: flex;
-  }
-
-  .ea-nav-left {
-    grid-area: left;
-    justify-self: end;
-    gap: var(--ea-nav-gap);
-    margin-right: var(--ea-nav-gap);
-  }
-
-  .ea-nav-right {
-    grid-area: right;
-    justify-self: start;
-    gap: var(--ea-nav-gap);
-    margin-left: var(--ea-nav-gap);
-  }
-
-  .ea-nav-cta {
-    grid-area: right;
+  .ea-nav-links {
+    justify-content: flex-end;
+    column-gap: clamp(12px, 2.4cqw, 36px);
   }
 
   .ea-nav-link {
@@ -2015,27 +1961,18 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 
   .ea-nav-logo {
-    font-size: clamp(26px, 29 * var(--ea-nav-u), 32px);
+    font-size: clamp(22px, 29 * var(--ea-nav-u), 32px);
   }
 }
 
-@media (min-width: 1024px) {
-  .ea-nav {
-    --ea-nav-gap: clamp(20px, 40 * var(--ea-nav-u), 48px);
-  }
-}
-
-@media (min-width: 1440px) {
-  .ea-nav {
-    --ea-nav-gap: clamp(28px, 52 * var(--ea-nav-u), 64px);
-  }
-}
-
-/* Status shares the left grid with three nav links; wait until they have room. */
 @media (min-width: 1600px) {
+  .ea-nav {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: 'logo status links cta';
+  }
+
   .ea-nav-status {
-    grid-area: left;
-    justify-self: start;
+    grid-area: status;
     display: inline-flex;
     align-items: center;
     gap: 8px;
