@@ -20,6 +20,6 @@
 
 ## GitHub activity
 
-- Public repositories: 20
+- Public repositories: 16
 - Followers: 9
 - Snapshot date: 2026-12-26

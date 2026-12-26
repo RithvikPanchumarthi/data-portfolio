@@ -51,7 +51,7 @@ export function createProfile({ profile, projects, pipelines, site } = portfolio
     ...(github?.user && {
       github: {
         syncedAt: github.syncedAt,
-        publicRepos: github.user.publicRepos,
+        publicRepos: Array.isArray(github.repos) ? github.repos.filter((repo) => !repo.fork).length : github.user.publicRepos,
         followers: github.user.followers,
       },
     }),

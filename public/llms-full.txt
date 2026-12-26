@@ -258,7 +258,7 @@ Technologies: Microsoft Excel, Financial Modeling, Business Intelligence, Automa
 
 ## GitHub activity
 
-- Public repositories: 20
+- Public repositories: 16
 - Followers: 9
 - Snapshot date: 2026-12-26
 - [GitHub](https://github.com/RithvikPanchumarthi)
