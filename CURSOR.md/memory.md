@@ -51,7 +51,7 @@ Last updated: 2026-12-26
 ### 2026-12-26: [Devin] Editorial landing and hero
 
 - Editorial is the default for new and returning visitors without a saved v2 preference. Workbench remains selectable and honors its explicit URL.
-- After the ink splash the hero navbar shows the full wordmark on the left. The ink dot, link ring, and book disc track viewport pointer coordinates directly.
+- After the ink splash the hero navbar shows the full wordmark on the left. The ink dot, link ring, and book disc track the pointer directly relative to the hero, with its bounds refreshed on pointer entry, scroll, and resize.
 
 ### 2026-12-25: [Devin] Fix Workbench and Editorial view toggle jumping to Projects
 

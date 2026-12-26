@@ -552,11 +552,25 @@ const InkCursor = () => {
 
     if (!hero) return
 
+    let bounds: DOMRect | undefined
+    let lastPointer: PointerEvent | undefined
+
+    const positionCursor = (event: PointerEvent) => {
+      bounds ??= hero.getBoundingClientRect()
+      x.set(event.clientX - bounds.left)
+      y.set(event.clientY - bounds.top)
+    }
+
+    const refreshBounds = () => {
+      bounds = undefined
+      if (lastPointer) positionCursor(lastPointer)
+    }
+
     const handleMove = (event: PointerEvent) => {
       const next = modeFor(event.target)
 
-      x.set(event.clientX)
-      y.set(event.clientY)
+      lastPointer = event
+      positionCursor(event)
       visible.set(1)
 
       if (next !== modeRef.current) {
@@ -565,21 +579,33 @@ const InkCursor = () => {
       }
     }
 
-    const handleLeave = () => visible.set(0)
+    const handleEnter = (event: PointerEvent) => {
+      bounds = undefined
+      handleMove(event)
+    }
 
-    hero.addEventListener('pointerenter', handleMove)
+    const handleLeave = () => {
+      lastPointer = undefined
+      visible.set(0)
+    }
+
+    hero.addEventListener('pointerenter', handleEnter)
     hero.addEventListener('pointermove', handleMove, { passive: true })
     hero.addEventListener('pointerleave', handleLeave)
+    window.addEventListener('resize', refreshBounds)
+    window.addEventListener('scroll', refreshBounds, { capture: true, passive: true })
 
     return () => {
-      hero.removeEventListener('pointerenter', handleMove)
+      hero.removeEventListener('pointerenter', handleEnter)
       hero.removeEventListener('pointermove', handleMove)
       hero.removeEventListener('pointerleave', handleLeave)
+      window.removeEventListener('resize', refreshBounds)
+      window.removeEventListener('scroll', refreshBounds, true)
     }
   }, [x, y, visible])
 
   return (
-    <div ref={rootRef} aria-hidden className='pointer-events-none fixed inset-0 z-[60]'>
+    <div ref={rootRef} aria-hidden className='pointer-events-none absolute inset-0 z-[60]'>
       <m.div className='absolute top-0 left-0' style={{ x, y, opacity: visible }}>
         <m.div
           className='border-ea-accent absolute rounded-full border-[1.5px]'
