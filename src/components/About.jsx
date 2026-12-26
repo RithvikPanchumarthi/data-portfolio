@@ -38,7 +38,7 @@ const SkillMark = ({ logos: markLogos, Icon, color }) => (
     {markLogos
       ? markLogos.map((src) => (
           <span key={src} className={plate}>
-            <img src={src} alt="" className="h-5 w-5 lg:h-6 lg:w-6 object-contain" loading="lazy" />
+            <img src={src} alt="" width={24} height={24} className="h-5 w-5 lg:h-6 lg:w-6 object-contain" loading="lazy" decoding="async" />
           </span>
         ))
       : (
@@ -53,7 +53,7 @@ const About = () => (
     <section id="about">
     <div className="section-padding-tight">
       <div className="container-max">
-        <SectionHeader label={about.label} />
+        <SectionHeader label={about.label} labelAs="h2" />
 
         <div className="mb-24 lg:mb-32 lg:max-w-[calc(50%-3rem)]">
           <Reveal className="flex items-center">

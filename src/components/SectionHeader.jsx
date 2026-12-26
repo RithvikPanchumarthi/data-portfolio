@@ -11,11 +11,11 @@ const TitleLines = ({ title }) => {
   ));
 };
 
-const SectionHeader = ({ label, title, subtitle }) => (
+const SectionHeader = ({ label, title, subtitle, labelAs: Label = 'span' }) => (
   <>
     {label && (
       <Reveal className="mb-16">
-        <span className="text-sm text-muted-foreground tracking-widest uppercase">{label}</span>
+        <Label className="inline text-sm text-muted-foreground tracking-widest uppercase">{label}</Label>
         <div className="w-6 h-px bg-accent mt-2" />
       </Reveal>
     )}

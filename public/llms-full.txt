@@ -190,7 +190,6 @@ Technologies: Next.js, TypeScript, Supabase, PostgreSQL, Prisma, Stripe, Tailwin
 - Supabase auth with GitHub OAuth; Stripe webhooks for premium accounts.
 - Premium listings sorted with PostgreSQL indexing; structured-output skill extraction from PDF resumes.
 - [Source code](https://github.com/RithvikPanchumarthi/Vibing-with-ZACH-LI)
-- [Demo](https://vibing-with-zach-li-guvx.vercel.app/)
 
 ### Sales Performance Analytics Dashboard
 

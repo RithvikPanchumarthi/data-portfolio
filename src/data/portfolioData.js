@@ -310,6 +310,7 @@ export const portfolioData = {
       "github": "https://public.tableau.com/app/profile/rithvik.sai.panchumarthi",
       "demo": "https://public.tableau.com/app/profile/rithvik.sai.panchumarthi",
       "image": "/data-portfolio/TABLEAU.jpg",
+      "imageAlt": "Tableau wordmark with multicolored plus signs",
       "imageSize": {
         "width": 2695,
         "height": 1414
@@ -334,6 +335,7 @@ export const portfolioData = {
       ],
       "github": "https://github.com/RithvikPanchumarthi/WorkwithSQL/blob/main/SQL2.ipynb",
       "image": "/data-portfolio/Data_Cleaning.png",
+      "imageAlt": "Illustration of a broom sweeping around a database",
       "imageSize": {
         "width": 838,
         "height": 456
@@ -359,7 +361,6 @@ export const portfolioData = {
         "Tailwind CSS"
       ],
       "github": "https://github.com/RithvikPanchumarthi/Vibing-with-ZACH-LI",
-      "demo": "https://vibing-with-zach-li-guvx.vercel.app/",
       "logos": [
         "nextjs",
         "typescript",
@@ -388,6 +389,7 @@ export const portfolioData = {
       ],
       "github": "https://github.com/RithvikPanchumarthi/Visualization_with_PowerBI",
       "image": "/data-portfolio/Power_BI.jpg",
+      "imageAlt": "Black Power BI logo on a yellow background",
       "imageSize": {
         "width": 474,
         "height": 266
@@ -410,6 +412,7 @@ export const portfolioData = {
       ],
       "github": "https://github.com/RithvikPanchumarthi/WorkwithSQL/blob/main/SQL.ipynb",
       "image": "/data-portfolio/Data-Exploration.jpg",
+      "imageAlt": "Magnifying glass over colored bar and line charts",
       "imageSize": {
         "width": 556,
         "height": 419
@@ -436,6 +439,7 @@ export const portfolioData = {
       ],
       "github": "https://github.com/RithvikPanchumarthi/python",
       "image": "/data-portfolio/Python.png",
+      "imageAlt": "Blue and yellow Python logo beside the words Python Programming",
       "imageSize": {
         "width": 1031,
         "height": 496
@@ -459,6 +463,7 @@ export const portfolioData = {
       ],
       "github": "https://github.com/RithvikPanchumarthi/WorkwithExcel",
       "image": "/data-portfolio/Excel.png",
+      "imageAlt": "Green Microsoft Excel logo with a spreadsheet icon",
       "imageSize": {
         "width": 618,
         "height": 348
