@@ -256,6 +256,13 @@ Technologies: Microsoft Excel, Financial Modeling, Business Intelligence, Automa
 - Excel (Advanced)
 - Jupyter Notebooks
 
+## GitHub activity
+
+- Public repositories: 20
+- Followers: 9
+- Snapshot date: 2026-12-26
+- [GitHub](https://github.com/RithvikPanchumarthi)
+
 ## Certifications
 
 - Microsoft Azure DP-203 · Microsoft
