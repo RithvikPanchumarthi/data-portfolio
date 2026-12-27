@@ -1,23 +1,35 @@
 {
-  "syncedAt": "2026-10-11T20:53:20.998Z",
+  "syncedAt": "2026-12-26T23:04:51.435Z",
   "user": {
     "login": "RithvikPanchumarthi",
     "name": "Rithvik Panchumarthi",
     "bio": "Data Engineer | SQL, Azure, Databricks, Snowflake, Python, GCP, BI |  Transforming Data into Reliable Information that Power Business.",
-    "publicRepos": 19,
-    "followers": 11,
+    "publicRepos": 20,
+    "followers": 9,
     "htmlUrl": "https://github.com/RithvikPanchumarthi"
   },
   "repos": [
     {
       "name": "data-portfolio",
       "description": "Modern React portfolio showcasing data engineering projects with dark/light theme system",
-      "excerpt": "A modern, responsive portfolio website built with React, Vite, and Tailwind CSS showcasing data engineering expertise and projects.",
+      "excerpt": "React 18 + Vite 4 + Tailwind 3 site for Rithvik Panchumarthi, a Senior Data Engineer. Live at https://rithvikpanchumarthi.github.io/data-portfolio/.",
       "language": "JavaScript",
       "topics": [],
       "stars": 0,
-      "pushedAt": "2026-10-06T03:22:06Z",
+      "pushedAt": "2026-12-26T23:02:58Z",
       "htmlUrl": "https://github.com/RithvikPanchumarthi/data-portfolio",
+      "homepage": "https://rithvikpanchumarthi.github.io/data-portfolio/",
+      "fork": false
+    },
+    {
+      "name": "Vibing-with-ZACH-LI",
+      "description": null,
+      "excerpt": "The High-Fidelity Matching Engine for the 2026 Talent Economy",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2026-11-05T04:24:16Z",
+      "htmlUrl": "https://github.com/RithvikPanchumarthi/Vibing-with-ZACH-LI",
       "homepage": null,
       "fork": false
     },
@@ -32,18 +44,6 @@
       "htmlUrl": "https://github.com/RithvikPanchumarthi/data-expert-rithvik",
       "homepage": null,
       "fork": true
-    },
-    {
-      "name": "Vibing-with-ZACH-LI",
-      "description": null,
-      "excerpt": "The High-Fidelity Matching Engine for the 2026 Talent Economy",
-      "language": "TypeScript",
-      "topics": [],
-      "stars": 0,
-      "pushedAt": "2026-07-27T18:38:11Z",
-      "htmlUrl": "https://github.com/RithvikPanchumarthi/Vibing-with-ZACH-LI",
-      "homepage": null,
-      "fork": false
     },
     {
       "name": "python-for-data-engineering",
@@ -114,6 +114,18 @@
       "stars": 0,
       "pushedAt": "2025-06-14T03:01:58Z",
       "htmlUrl": "https://github.com/RithvikPanchumarthi/DataAnalytics",
+      "homepage": null,
+      "fork": true
+    },
+    {
+      "name": "Ecommerce-DB",
+      "description": null,
+      "excerpt": "This repository is an example of a complex Laravel database with migrations/models/factories/seeders.",
+      "language": null,
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2025-05-05T14:48:45Z",
+      "htmlUrl": "https://github.com/RithvikPanchumarthi/Ecommerce-DB",
       "homepage": null,
       "fork": true
     },

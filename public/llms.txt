@@ -17,3 +17,9 @@
 - [Snowflake Cloud Data Warehouse & Governance](https://github.com/RithvikPanchumarthi/Snowflake)
 - [Marketing Campaign Analytics Platform](https://public.tableau.com/app/profile/rithvik.sai.panchumarthi)
 - [Advanced SQL Data Processing](https://github.com/RithvikPanchumarthi/WorkwithSQL/blob/main/SQL2.ipynb)
+
+## GitHub activity
+
+- Public repositories: 16
+- Followers: 9
+- Snapshot date: 2026-12-26

@@ -3,11 +3,13 @@
 // On any failure it keeps the existing snapshot and exits 0, so deploys never break.
 
 import { readFile, writeFile } from 'node:fs/promises';
+import { isDeepStrictEqual } from 'node:util';
 
 const USER = 'RithvikPanchumarthi';
 const OUT = new URL('../src/data/github.json', import.meta.url);
 const API = 'https://api.github.com';
 const EXCERPT_MAX = 320;
+const PORTFOLIO_REPO = 'data-portfolio';
 
 const headers = {
   Accept: 'application/vnd.github+json',
@@ -101,12 +103,29 @@ async function sync() {
   };
 }
 
+function comparableSnapshot({ user, repos }) {
+  return {
+    user,
+    repos: new Map(repos.map(({ pushedAt, ...repo }) => [
+      repo.name,
+      // A refresh PR itself pushes to this repository.
+      repo.name === PORTFOLIO_REPO ? repo : { ...repo, pushedAt },
+    ])),
+  };
+}
+
+const previous = await readFile(OUT, 'utf8').then(JSON.parse).catch(() => null);
+
 try {
   const data = await sync();
-  await writeFile(OUT, `${JSON.stringify(data, null, 2)}\n`);
-  console.log(`sync-github: wrote ${data.repos.length} repos (${data.syncedAt})`);
+  if (Array.isArray(previous?.repos) &&
+      isDeepStrictEqual(comparableSnapshot(previous), comparableSnapshot(data))) {
+    console.log('sync-github: stats unchanged, keeping existing snapshot');
+  } else {
+    await writeFile(OUT, `${JSON.stringify(data, null, 2)}\n`);
+    console.log(`sync-github: wrote ${data.repos.length} repos (${data.syncedAt})`);
+  }
 } catch (err) {
-  const existing = await readFile(OUT, 'utf8').catch(() => null);
   console.warn(`sync-github: ${err.message}`);
-  console.warn(existing ? 'sync-github: keeping existing snapshot' : 'sync-github: no snapshot to fall back to');
+  console.warn(previous ? 'sync-github: keeping existing snapshot' : 'sync-github: no snapshot to fall back to');
 }

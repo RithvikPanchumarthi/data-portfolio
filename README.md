@@ -72,7 +72,7 @@ use `%BASE_URL%` in `index.html`.
 | `npm run dev` | Vite dev server |
 | `npm run build` | Production build |
 | `npm run preview` | Preview `dist/` |
-| `npm run sync:github` | Refresh `src/data/github.json` from the GitHub API. `GITHUB_TOKEN` is optional locally; if the API request fails, the script keeps the existing snapshot. |
+| `npm run sync:github` | Refresh `src/data/github.json` from the GitHub API and regenerate the public SEO files. `GITHUB_TOKEN` is optional locally; if the API request fails or stats are unchanged, the script keeps the existing snapshot. |
 | `npm run build:knowledge` | Use Python 3 to rebuild `src/data/knowledge.json` from portfolio content and the GitHub snapshot. |
 | `npm run new:edition` | Scaffold a company edition. See the dry-run example below. |
 | `npm run verify:editions` | Check edition metadata and rendered pages at desktop and mobile sizes. |

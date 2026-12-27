@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { portfolioData } from '../src/data/portfolioData.js';
 
 const knowledgeFile = new URL('../src/data/knowledge.json', import.meta.url);
+const githubFile = new URL('../src/data/github.json', import.meta.url);
 const questions = {
   intro: 'Who is Rithvik Panchumarthi?',
   'current-role': 'What is Rithvik’s current role?',
@@ -35,7 +36,15 @@ function projectLinks({ repository, demo }) {
   return [...(repository ? [link('Source code', repository)] : []), ...(demo ? [link('Demo', demo)] : [])];
 }
 
-export function createProfile({ profile, projects, pipelines, site } = portfolioData) {
+function readGitHub() {
+  try {
+    return JSON.parse(readFileSync(githubFile, 'utf8'));
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+}
+
+export function createProfile({ profile, projects, pipelines, site } = portfolioData, github = readGitHub()) {
   const portfolio = site.editions.liveUrl;
   return {
     name: site.header.name,
@@ -44,6 +53,13 @@ export function createProfile({ profile, projects, pipelines, site } = portfolio
     summary: site.about.paragraphs.join(' '),
     asOf: profile.asOf,
     links: { portfolio, ...site.links, linkedin: profile.linkedinUrl ?? site.links.linkedin },
+    ...(github?.user && {
+      github: {
+        syncedAt: github.syncedAt,
+        publicRepos: Array.isArray(github.repos) ? github.repos.filter((repo) => !repo.fork).length : github.user.publicRepos,
+        followers: github.user.followers,
+      },
+    }),
     currentRole: profile.experience.find(({ end }) => end === null) ?? null,
     experience: profile.experience,
     education: profile.education,
@@ -75,6 +91,17 @@ export function createProfile({ profile, projects, pipelines, site } = portfolio
 }
 
 const readKnowledge = () => JSON.parse(readFileSync(knowledgeFile, 'utf8'));
+const sourceDate = (timestamp) => typeof timestamp === 'string' ? timestamp.slice(0, 10) : undefined;
+
+function gitHubStats({ github }) {
+  if (!github) return [];
+  const stats = [
+    Number.isInteger(github.publicRepos) && `Public repositories: ${github.publicRepos}`,
+    Number.isInteger(github.followers) && `Followers: ${github.followers}`,
+  ].filter(Boolean);
+  const date = sourceDate(github.syncedAt);
+  return stats.length && isValidDate(date) ? [...stats, `Snapshot date: ${date}`] : stats;
+}
 
 export function createFaq(entries = readKnowledge().entries) {
   return [...Object.keys(questions), ...recruiterFaqIds].flatMap((id) => {
@@ -151,6 +178,7 @@ export function createSchema(profile, faq) {
 
 function sections(profile) {
   const { currentRole, medallionArchitecture: pipeline } = profile;
+  const stats = gitHubStats(profile);
   const role = (entry) => ({
     heading: `${entry.role} at ${entry.company}`,
     paragraphs: [[dateRange(entry), entry.location].filter(Boolean).join(' · ')],
@@ -192,6 +220,10 @@ function sections(profile) {
       })),
     },
     { id: 'skills', heading: 'Skills', items: profile.skills },
+    ...(stats.length ? [{
+      id: 'github-activity', heading: 'GitHub activity', items: stats,
+      links: [link('GitHub', profile.links.github)],
+    }] : []),
     {
       id: 'certifications', heading: 'Certifications',
       items: profile.certifications.map(({ name, issuer, date }) => [name, issuer, date].filter(Boolean).join(' · ')),
@@ -269,8 +301,8 @@ export function renderPublicFiles(profile, knowledge = readKnowledge()) {
   const base = profile.links.portfolio;
   const href = (path) => new URL(path, base).href;
   const sitemap = href('sitemap.xml');
-  const generatedDate = typeof knowledge.generatedAt === 'string' ? knowledge.generatedAt.slice(0, 10) : undefined;
-  const lastmod = [profile.asOf, generatedDate]
+  const stats = gitHubStats(profile);
+  const lastmod = [profile.asOf, sourceDate(knowledge.generatedAt), sourceDate(profile.github?.syncedAt)]
     .filter(isValidDate).sort().at(-1) ?? new Date().toISOString().slice(0, 10);
   const llms = [
     `# ${escapeMarkdown(profile.name)}`,
@@ -291,6 +323,9 @@ export function renderPublicFiles(profile, knowledge = readKnowledge()) {
       links: profile.projects.filter(({ featured }) => featured).map((project) =>
         link(project.title, project.repository ?? project.demo ?? href('#projects'))),
     }, base),
+    ...(stats.length ? [
+      renderMarkdownSection({ heading: 'GitHub activity', items: stats }, base),
+    ] : []),
   ].join('\n\n');
 
   return {
