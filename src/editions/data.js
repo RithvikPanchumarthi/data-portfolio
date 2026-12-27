@@ -34,9 +34,6 @@ export const stripEmDash = plainText;
 export const cleanCopy = plainText;
 export const jobsWithHighlights = visibleJobs;
 export const featuredCertifications = featuredCerts;
-export const visibleCertifications = (data) =>
-  data.profile.certifications.filter((cert) => !cert.hidden);
-export const visibleCerts = visibleCertifications;
 export const period = formatPeriod;
 export const martianProject = (data) => projectById(data, 9);
 export const snowflakeProject = (data) => projectById(data, 7);

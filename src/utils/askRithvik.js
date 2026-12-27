@@ -61,7 +61,7 @@ const scoreEntries = (question, extraTokens = []) => {
     : { text: knowledge.fallback.answer, links: knowledge.fallback.links };
 };
 
-export function matchKnowledge(question, edition = null) {
+function matchKnowledge(question, edition = null) {
   if (edition && isEditionFitQuestion(question, edition)) {
     return formatEditionFitAnswer(edition, knowledge);
   }

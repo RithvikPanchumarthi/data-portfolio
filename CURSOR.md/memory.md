@@ -3,7 +3,7 @@
 
 Durable context for Cursor agents. **Read this at session start. Update it after meaningful work.** Prefer facts written here over chat memory or guesses.
 
-Last updated: 2026-12-26
+Last updated: 2026-12-27
 
 ## Ground truth (do not invent)
 
@@ -21,7 +21,7 @@ Last updated: 2026-12-26
 | SEO / previews | `npm run build` regenerates `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, and `profile.json` in `public/`. Production HTML includes semantic fallback and Schema.org `Person`, `ProfilePage`, project `SoftwareSourceCode`, and `FAQPage` with recruiter Q&A from chat knowledge. Company editions, the directory, and unknown company routes use the main canonical URL and `noindex, follow` after React renders. The default portfolio is indexable. PR CI runs `npm run verify:seo` and `npm run verify:edition-chat`. Open Graph + Twitter tags include image type and alt metadata; `public/og-image.png` and Vite-managed `href="/favicon.svg"` remain in place. |
 | Hero | Workbench: sticky `WorkbenchHeader` H1 (name + Senior Data Engineer) + medallion console. Editorial: Elias hero (`site.eliasHero`) with the Curi/Databricks headline as its H1 and the featured project alongside it on wide screens. Portrait off. |
 | Header | Workbench sticky header (H1 + ViewToggle + `site.header.nav`). Editorial has one sticky bar with the orange-and-ink wordmark, view toggle, and Company Editions link. |
-| Intro | `PoolIntro` / `lazy-float-pool` are **not** on the landing path in either view, so `#projects` / `#contact` exist on first paint. |
+| Intro | The old pool intro was removed after both landing paths stopped using it. |
 | Chat widget | `ChatWidget.jsx` lazy-loaded from `App.jsx`: `aria-modal="true"` + focus trap. Answers via `askRithvik.js` / `knowledge.json`. Copy in `site.chat`. On `?company=<slug>` editions the launcher is **Ask about Rithvik × [Company]** (accent ring, print-hidden) with 3 meta-derived chips; fit answers cite edition highlights plus verified Curi / Databricks / Martian / cert facts and never claim employment at the named company. Default `/` chat is unchanged. |
 | Motion | The default Editorial hero and Chat use `framer-motion`. Grain overlay in `GrainOverlay.jsx`. Reveal is CSS. |
 | Project data | Array order = display order. Featured (capped at four): **9, 7, 4, 2** (Martian Dynamics, Snowflake, Tableau campaign analytics, Advanced SQL). Martian Dynamics (9) is the Frontier I 8-agent platform (FSB / Jade Kitchen demo domain; no public repo URL). Snowflake (7) and Martian Dynamics (9) have `architecture` diagrams. |
@@ -47,6 +47,10 @@ Last updated: 2026-12-26
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2026-12-27: [Devin] Sweep dead portfolio code
+
+- Removed the disconnected pool intro and its sprite atlas. Removed unused exports and redundant edition-chat fallbacks without changing the landing paths, edition routing, or SEO assets.
 
 ### 2026-12-26: [Devin] Wire GitHub stats refresh to SEO
 

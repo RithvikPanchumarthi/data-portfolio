@@ -20,5 +20,3 @@ export const SharePackButton = ({ meta, className = 'ed-share-trigger' }) => {
     </>
   );
 };
-
-export default SharePackButton;

@@ -32,7 +32,7 @@ data-portfolio/
 │   │   ├── DetailModal.jsx  # Shared accessible modal
 │   │   ├── Reveal.jsx       # CSS scroll-reveal wrapper
 │   │   ├── SectionHeader.jsx
-│   │   └── ui/              # elias-author-hero, border-beam (float-pool not on landing)
+│   │   └── ui/              # elias-author-hero, border-beam
 │   ├── editions/            # Company recruiter editions (lazy UI, eager meta)
 │   │   ├── registry.js      # import.meta.glob plugin registry
 │   │   ├── SharePackModal.jsx # QR SVG + outreach copy tabs (lazy)

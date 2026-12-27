@@ -18,7 +18,7 @@ const shortCerts = (data = portfolioData) => {
   return codes.join('/');
 };
 
-export const shareFacts = (meta, data = portfolioData) => {
+const shareFacts = (meta, data = portfolioData) => {
   const job = (data.profile.experience || []).find((item) => item.company === 'Curi');
   return {
     company: meta.name,
@@ -78,7 +78,7 @@ export const applyDocumentMeta = ({ title, description, noindex = false }) => {
   if (!robots) document.head.append(robotsTag);
 };
 
-export const csvEscape = (value) => {
+const csvEscape = (value) => {
   const text = String(value ?? '');
   if (/[",\n\r]/.test(text)) return `"${text.replace(/"/g, '""')}"`;
   return text;
