@@ -1,6 +1,6 @@
 import QRCode from 'qrcode';
 
-export const qrMatrix = (text) => {
+const qrMatrix = (text) => {
   const qr = QRCode.create(text, { errorCorrectionLevel: 'M' });
   const n = qr.modules.size;
   const modules = [];
@@ -9,7 +9,7 @@ export const qrMatrix = (text) => {
     for (let c = 0; c < n; c += 1) row.push(qr.modules.get(r, c) ? 1 : 0);
     modules.push(row);
   }
-  return { modules, version: qr.version };
+  return modules;
 };
 
 const xml = (value) =>
@@ -19,7 +19,7 @@ const xml = (value) =>
     .replace(/</g, '&lt;');
 
 export const qrSvgString = (text, { moduleSize = 4, margin = 4, dark = '#1c1915', light = '#f6f3ec' } = {}) => {
-  const { modules } = qrMatrix(text);
+  const modules = qrMatrix(text);
   const n = modules.length;
   const dim = (n + margin * 2) * moduleSize;
   const rects = [];

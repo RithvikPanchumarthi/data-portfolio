@@ -62,7 +62,7 @@ const stripEm = (value) =>
     .replace(/\u2014/g, ': ')
     .replace(/\s+:/g, ':');
 
-export const editionFields = (meta) => {
+const editionFields = (meta) => {
   if (!meta) return null;
   return {
     slug: meta.slug || '',
@@ -103,7 +103,7 @@ const haystack = (meta) => {
     .toLowerCase();
 };
 
-export const themeForEdition = (meta) => THEMES.find((theme) => theme.test.test(haystack(meta))) || THEMES.find((t) => t.id === 'industrial');
+const themeForEdition = (meta) => THEMES.find((theme) => theme.test.test(haystack(meta))) || THEMES.find((t) => t.id === 'industrial');
 
 const firstSentences = (text, count = 2) => {
   const clean = stripEm(text);
@@ -111,10 +111,10 @@ const firstSentences = (text, count = 2) => {
   return parts.slice(0, count).join(' ');
 };
 
-export const relatedKnowledge = (meta, kb) => {
+const relatedKnowledge = (meta, kb) => {
   const theme = themeForEdition(meta);
   const entries = kb?.entries || [];
-  return (theme?.ids || ['current-role', 'pipelines', 'project-9'])
+  return theme.ids
     .map((id) => entries.find((entry) => entry.id === id))
     .filter(Boolean);
 };
@@ -272,7 +272,7 @@ export const boostTokensForEdition = (meta, kb) => {
   const theme = themeForEdition(meta);
   const extra = [];
   const entries = kb?.entries || [];
-  (theme?.ids || []).forEach((id) => {
+  theme.ids.forEach((id) => {
     const entry = entries.find((item) => item.id === id);
     (entry?.keywords || []).slice(0, 8).forEach((word) => extra.push(word));
   });

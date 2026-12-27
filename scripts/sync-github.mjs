@@ -33,7 +33,7 @@ async function getReadme(repo) {
 }
 
 // Pull the first prose paragraph out of a README.
-export function extractExcerpt(markdown) {
+function extractExcerpt(markdown) {
   if (!markdown) return null;
 
   const cleaned = markdown
