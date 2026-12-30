@@ -161,7 +161,7 @@ async function snapshot(page) {
     );
     const main = document.querySelector('main, [role="main"]');
     const editorialHeader = document.querySelector('.editorial-chrome');
-    const headerInner = editorialHeader?.querySelector('.editorial-chrome-inner');
+    const headerInner = editorialHeader?.querySelector('.portfolio-header-inner');
     const headerWordmark = headerInner?.querySelector('.editorial-chrome-brand');
     const wordmarkText = headerWordmark;
     const wordmarkFirstName = wordmarkText?.firstElementChild;
@@ -212,6 +212,58 @@ async function snapshot(page) {
       missingAlt,
     };
   });
+}
+
+async function viewToggleLayout(page) {
+  return page.evaluate(() => {
+    const header = document.querySelector('.portfolio-header-inner');
+    const toggle = header.querySelector('[role="radiogroup"]');
+    const bounds = (element) => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return { x, y, width, height };
+    };
+    const horizontalBounds = (element) => {
+      const { x, width } = bounds(element);
+      return { x, width };
+    };
+    return {
+      header: horizontalBounds(header),
+      main: horizontalBounds(document.querySelector('#main-content')),
+      toggle: bounds(toggle),
+      rightInset: header.getBoundingClientRect().right - toggle.getBoundingClientRect().right,
+      rightPadding: parseFloat(getComputedStyle(header).paddingRight),
+      labels: [...toggle.querySelectorAll('[role="radio"]')].map((radio) => radio.textContent),
+      gutter: getComputedStyle(document.documentElement).scrollbarGutter,
+    };
+  });
+}
+
+async function viewToggleIssues(page, viewport) {
+  await page.setViewport(viewport);
+  await gotoReady(page, '?view=editorial');
+  await page.evaluate(() => document.fonts.ready.then(() => null));
+  const editorial = await viewToggleLayout(page);
+  await page.click('.view-toggle button:last-child');
+  await page.waitForSelector('#workbench');
+  const workbench = await viewToggleLayout(page);
+  const issues = [];
+  for (const layout of [editorial, workbench]) {
+    const { labels, rightInset, rightPadding, gutter } = layout;
+    if (labels.join(' | ') !== 'Editorial | Workbench') issues.push(`unexpected toggle labels: ${labels}`);
+    if (rightInset !== rightPadding) issues.push(`toggle right inset ${rightInset}, expected ${rightPadding}`);
+    if (gutter !== 'stable') issues.push(`scrollbar gutter is ${gutter}`);
+  }
+  for (const element of ['header', 'main', 'toggle']) {
+    if (JSON.stringify(editorial[element]) !== JSON.stringify(workbench[element])) {
+      issues.push(`${element} shifted: ${JSON.stringify(editorial[element])} to ${JSON.stringify(workbench[element])}`);
+    }
+  }
+  await page.focus('.view-toggle [aria-checked="true"]');
+  await page.keyboard.press('ArrowLeft');
+  const focused = await page.$eval('.view-toggle [aria-checked="true"]', (radio) =>
+    radio.textContent === 'Editorial' && document.activeElement === radio);
+  if (!focused) issues.push('keyboard switch did not focus the selected Editorial radio');
+  return issues;
 }
 
 function metaIssues(meta, folderSlug) {
@@ -373,6 +425,15 @@ async function main() {
         if (!snap.hasMain && !snap.hasLandmark) issues.push('missing main/landmark');
         if (snap.brokenImgs.length) issues.push(`broken img: ${snap.brokenImgs.join(', ')}`);
       });
+      const togglePage = await browser.newPage();
+      try {
+        await stubTelemetry(togglePage);
+        const issues = await viewToggleIssues(togglePage, vp);
+        if (issues.length) failures.push(failLine(`view toggle ${vp.name}`, issues));
+        else process.stdout.write('.');
+      } finally {
+        await togglePage.close();
+      }
     }
 
     console.log('\nChecking directory...');
@@ -453,7 +514,7 @@ async function main() {
       process.exit(1);
     }
 
-    console.log(`PASS 60/60 editions clean at 1440 and 390. Directory, MN HQ, search, landmarks, images, meta schema, and SEO metadata OK.`);
+    console.log(`PASS 60/60 editions clean at 1440 and 390. View toggle, directory, MN HQ, search, landmarks, images, meta schema, and SEO metadata OK.`);
     await shutdown();
   } catch (err) {
     console.error(err);

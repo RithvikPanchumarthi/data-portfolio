@@ -45,6 +45,7 @@
 
   html {
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
     color-scheme: light;
   }
 
@@ -277,7 +278,7 @@ html {
   z-index: 1;
 }
 
-.editorial-chrome {
+.portfolio-header {
   position: sticky;
   top: 0;
   z-index: 50;
@@ -286,16 +287,28 @@ html {
   border-bottom: 1px solid hsl(var(--border));
 }
 
-.editorial-chrome-inner {
-  display: flex;
-  flex-wrap: wrap;
+.portfolio-header-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-auto-rows: minmax(2.75rem, auto);
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 3rem;
+  column-gap: 1rem;
   max-width: 80rem;
   margin: 0 auto;
-  padding: 0.4rem 1rem;
+  padding: 0.25rem 1rem;
+}
+
+.portfolio-header-brand {
+  justify-self: start;
+  overflow-wrap: anywhere;
+}
+
+.portfolio-header-editions {
+  justify-self: end;
+}
+
+.workbench-header-links {
+  grid-column: 1 / -1;
 }
 
 .editorial-chrome-brand {
@@ -318,8 +331,18 @@ html {
 }
 
 @media (max-width: 639px) {
-  .editorial-chrome-inner {
-    gap: 0.4rem 1rem;
+  .portfolio-header-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.5rem;
+  }
+
+  .portfolio-header-editions {
+    grid-area: 2 / 2;
+  }
+
+  .workbench-header-links {
+    grid-row: 2;
+    grid-column: 1;
   }
 
   .view-toggle-option {
@@ -350,37 +373,10 @@ html {
   }
 }
 
-.workbench-header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: hsl(var(--background) / 0.94);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid hsl(var(--border));
-}
-
-.workbench-header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.75rem 1rem;
-  min-height: 3.5rem;
-  max-width: 80rem;
-  margin: 0 auto;
-  padding: 0.5rem 1rem;
-}
-
-.workbench-brand {
-  min-width: 0;
-}
-
-@media (max-width: 639px) {
-  .workbench-header + #main-content,
-  .workbench-header + #main-content section[id],
-  .workbench-header + #main-content #pipelines {
-    scroll-margin-top: 7.5rem;
-  }
+.workbench-header + #main-content,
+.workbench-header + #main-content section[id],
+.workbench-header + #main-content #pipelines {
+  scroll-margin-top: 7.5rem;
 }
 
 .workbench-shell {
