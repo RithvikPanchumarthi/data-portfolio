@@ -51,7 +51,7 @@ Last updated: 2026-12-30
 ### 2026-12-30: [Cursor] SEO audit plus high-confidence technical fixes
 
 - Wrote `docs/seo/SEO_AUDIT.md`. Live Lighthouse (mobile, 12.6.0): Performance 57, Accessibility 97, Best Practices 79, SEO 100. Local preview after: 64 / 97 / 79 / 100.
-- Added WebSite JSON-LD, PostalAddress, 404.html clone, og:locale, theme-color, llms.txt alternate, idle GA/Clarity, font stylesheet preload, GA4 click events (`resume_click`, `outbound_click`, `contact_email_click`, `project_open`). IDs unchanged.
+- Added WebSite JSON-LD, PostalAddress, 404.html clone, og:locale, theme-color, llms.txt alternate, idle GA/Clarity, GA4 click events (`resume_click`, `outbound_click`, `contact_email_click`, `project_open`). IDs unchanged. Font deferral was reverted after `verify:editions` overflow at 390 px.
 - `verify:seo` now checks WebSite, address, locale, theme-color, llms.txt, and 404 parity.
 
 ### 2026-12-30: [Devin] Stabilize the portfolio view toggle

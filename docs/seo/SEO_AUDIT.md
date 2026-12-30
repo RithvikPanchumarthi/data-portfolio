@@ -77,7 +77,7 @@ Localhost is not GitHub Pages (no 10-minute asset cache; telemetry still loads f
 | Speed Index | 5.5 s | 4.2 s |
 | TTI | 11.5 s | 9.9 s |
 
-Render-blocking estimate dropped from 240 ms (fonts + CSS) to 0 ms overall (app CSS still listed at 178 ms). Third-party main-thread blocking dropped from 1,520 ms (live) to 1,040 ms (local). SEO stayed 100. Accessibility still fails cream/orange contrast and the featured-book accessible name.
+Third-party main-thread blocking dropped from 1,520 ms (live) to 1,040 ms (local). Font CSS stays render-blocking (deferral overflowed the 390 px Editorial layout). SEO stayed 100. Accessibility still fails cream/orange contrast and the featured-book accessible name.
 
 ## Findings by impact
 
@@ -85,7 +85,7 @@ Render-blocking estimate dropped from 240 ms (fonts + CSS) to 0 ms overall (app 
 
 1. **Main-thread blocking from GA4 and Clarity (performance / CWV).** Scripts were in `<head>` with `async`/`inject`, still competing with first paint. Recruiter bounce risk on mobile. **Fixed in this PR:** stub `gtag` immediately, load gtag.js and Clarity on `requestIdleCallback` (4 s timeout) or `load`. Existing IDs unchanged (`G-HSZSSRQ2ST`, `s37la0ur19`). No invented measurement IDs.
 2. **SPA 404s on unknown paths.** `https://…/data-portfolio/not-a-page` returned GitHub’s default 404 HTML (status 404, no portfolio). Recruiters who guess `/projects` or drop a trailing path lost the candidate. **Fixed:** Vite copies `dist/index.html` to `dist/404.html` so GitHub Pages serves the prerendered portfolio.
-3. **Google Fonts CSS in the critical path.** Four families (Bebas Neue, Figtree, IBM Plex Mono, Inter) via one render-blocking stylesheet. **Fixed:** `preload` as style plus `media="print"` `onload="this.media='all'"` and a `<noscript>` fallback. `display=swap` unchanged.
+3. **Google Fonts CSS in the critical path.** Four families (Bebas Neue, Figtree, IBM Plex Mono, Inter) via one render-blocking stylesheet. Preconnect was already present. A `media="print"` deferral was tried and reverted: without the webfonts, the Editorial headline overflowed at 390 px (`verify:editions`). **Remaining:** self-host or subset fonts.
 4. **JSON-LD incomplete vs common recruiter rich-result types.** Production already had Person, ProfilePage, ItemList/SoftwareSourceCode, and FAQPage. **Missing WebSite.** Person `address` was a bare string. **Fixed:** WebSite node (`#website`), ProfilePage `isPartOf`, PostalAddress (Minneapolis / MN / US), `mailto:` email.
 
 ### Medium
@@ -111,7 +111,7 @@ Render-blocking estimate dropped from 240 ms (fonts + CSS) to 0 ms overall (app 
 - WebSite JSON-LD, PostalAddress, mailto email, ProfilePage `isPartOf`.
 - `og:locale`, `theme-color` (`#f6f4f0`), `color-scheme`, default `robots` (`index, follow`), `author`, `llms.txt` alternate, analytics `dns-prefetch`.
 - Deferred GA4 and Clarity; queued `gtag` stub so events still fire.
-- Non-blocking Google Fonts stylesheet load.
+- Left Google Fonts as a blocking stylesheet (deferral overflowed the Editorial headline at 390 px).
 - `dist/404.html` clone of the prerendered index for GitHub Pages.
 - Click tracking: `resume_click`, `outbound_click` (GitHub, LinkedIn, Tableau, other hosts), `contact_email_click`, `project_open`; contact still uses `form_submit`.
 - `rel="me"` on GitHub and LinkedIn header/hero links (identity confirmation, no visual change).
