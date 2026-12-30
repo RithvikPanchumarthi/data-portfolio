@@ -13,7 +13,7 @@ https://rithvikpanchumarthi.github.io/data-portfolio/
 - Fade-in / slide-up animations
 - Project filtering by technology and category
 - Formspree contact form
-- Google Analytics + Microsoft Clarity
+- Optional Google Analytics and Microsoft Clarity via [environment configuration](deployment.md#analytics)
 - Vite production builds
 
 ## Tech stack

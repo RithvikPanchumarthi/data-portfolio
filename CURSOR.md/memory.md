@@ -48,6 +48,10 @@ Last updated: 2026-12-30
 
 ## Session log (newest first)
 
+### 2026-12-30: [Devin] Correct analytics setup docs
+
+- Clarified how to update IDs through local environment configuration or GitHub Actions repository secrets. PR #73 is live with both providers configured.
+
 ### 2026-12-30: [Devin] Make analytics opt-in
 
 - Moved GA4 and Clarity IDs to Vite environment variables. Each provider loads independently on idle only when its ID is configured.
@@ -397,7 +401,6 @@ Last updated: 2026-12-30
 
 ## Open next steps
 
-- **Analytics (owner):** add both [Actions repository secrets](deployment.md#analytics) before merging to keep GA4 and Clarity enabled on Pages.
 - **Search Console (owner):** submit `https://rithvikpanchumarthi.github.io/data-portfolio/sitemap.xml`. Optional later: self-host fonts, raise Elias contrast, convert `TABLEAU.jpg` to WebP. See `docs/seo/SEO_AUDIT.md`.
 - **Chat API (owner):** when the API exists, set `VITE_CHAT_API_URL` (build env / GitHub Actions); request `{ question }`, response `{ text, links? }`. Until then the widget uses `knowledge.json`.
 0. **Elias hero, owner input:** portrait (transparent cut-out cropped at the waist → `public/portrait.webp`, then set `site.eliasHero.portrait` with its pixel size), personalized intro roles / headline, and optional “letter to tomorrow” text (add a `letter` prop in `EliasHero.jsx`).
