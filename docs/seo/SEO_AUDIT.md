@@ -83,7 +83,7 @@ Third-party main-thread blocking dropped from 1,520 ms (live) to 1,040 ms (local
 
 ### High
 
-1. **Main-thread blocking from GA4 and Clarity (performance / CWV).** Scripts were in `<head>` with `async`/`inject`, still competing with first paint. Recruiter bounce risk on mobile. **Fixed in this PR:** stub `gtag` immediately, load gtag.js and Clarity on `requestIdleCallback` (4 s timeout) or `load`. Existing IDs unchanged (`G-HSZSSRQ2ST`, `s37la0ur19`). No invented measurement IDs.
+1. **Main-thread blocking from GA4 and Clarity (performance / CWV).** Scripts were in `<head>` with `async`/`inject`, still competing with first paint. Recruiter bounce risk on mobile. **Fixed in this PR:** stub `gtag` immediately, load gtag.js and Clarity on `requestIdleCallback` (4 s timeout) or `load`. The IDs were unchanged in the audit.
 2. **SPA 404s on unknown paths.** `https://…/data-portfolio/not-a-page` returned GitHub’s default 404 HTML (status 404, no portfolio). Recruiters who guess `/projects` or drop a trailing path lost the candidate. **Fixed:** Vite copies `dist/index.html` to `dist/404.html` so GitHub Pages serves the prerendered portfolio.
 3. **Google Fonts CSS in the critical path.** Four families (Bebas Neue, Figtree, IBM Plex Mono, Inter) via one render-blocking stylesheet. Preconnect was already present. A `media="print"` deferral was tried and reverted: without the webfonts, the Editorial headline overflowed at 390 px (`verify:editions`). **Remaining:** self-host or subset fonts.
 4. **JSON-LD incomplete vs common recruiter rich-result types.** Production already had Person, ProfilePage, ItemList/SoftwareSourceCode, and FAQPage. **Missing WebSite.** Person `address` was a bare string. **Fixed:** WebSite node (`#website`), ProfilePage `isPartOf`, PostalAddress (Minneapolis / MN / US), `mailto:` email.
@@ -154,9 +154,9 @@ Target queries (do not stuff; add only where they match verified facts):
 
 ## GA4 event-tracking plan
 
-Property already on the site: **G-HSZSSRQ2ST** (owner-verified). Clarity: **s37la0ur19**. Do not replace these with placeholders.
+The existing IDs are supplied by `VITE_GA4_ID` and `VITE_CLARITY_ID`; see [deployment setup](../../CURSOR.md/deployment.md#analytics).
 
-`gtag` is defined in `index.html` before React boots. `src/utils/track.js` no-ops if `gtag` is missing (QA stubs, blockers).
+With GA4 configured, `src/utils/telemetry.js` defines `gtag` before React renders. `src/utils/track.js` no-ops if `gtag` is missing.
 
 | Event name | When | Suggested params | Status |
 | --- | --- | --- | --- |

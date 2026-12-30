@@ -1,6 +1,5 @@
 /**
- * GA4 helpers for the existing measurement ID in index.html (G-HSZSSRQ2ST).
- * No-ops when gtag is absent (local QA stubs, privacy blockers, or delayed load).
+ * GA4 event helpers. No-ops when gtag is absent.
  * Event names and recommended params: docs/seo/SEO_AUDIT.md
  */
 

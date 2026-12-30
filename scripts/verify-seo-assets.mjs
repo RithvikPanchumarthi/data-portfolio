@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+import { transformWithEsbuild } from 'vite';
 import { createFaq, createProfile, recruiterFaqIds, renderPublicFiles } from './seo-assets.mjs';
 
 const canonical = 'https://rithvikpanchumarthi.github.io/data-portfolio/';
@@ -113,3 +115,51 @@ assert.deepEqual(faq, createFaq(knowledge.entries).map(({ question, answer }) =>
 })), 'JSON-LD FAQPage is out of sync with knowledge.json');
 
 console.log(`PASS SEO assets, canonical URL, prerendered HTML, JSON-LD and ${recruiterFaqIds.length} recruiter Q&A entries.`);
+
+const telemetry = read('src/utils/telemetry.js');
+const gaId = 'G-TEST123456';
+const clarityId = 'testclarity1';
+const gaUrl = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+const clarityUrl = 'https://www.clarity.ms/tag/' + clarityId;
+
+async function verifyTelemetry(ga, clarity, expected, readyState = 'loading', idleSupported = true) {
+  const { code } = await transformWithEsbuild(telemetry, 'telemetry.js', {
+    define: {
+      'import.meta.env.VITE_GA4_ID': JSON.stringify(ga) ?? 'undefined',
+      'import.meta.env.VITE_CLARITY_ID': JSON.stringify(clarity) ?? 'undefined',
+    },
+  });
+  const scripts = [];
+  const callbacks = [];
+  const window = {
+    addEventListener(event, callback, options) {
+      assert.equal(event, 'load');
+      assert.equal(options.once, true);
+      callbacks.push(callback);
+    },
+  };
+  if (idleSupported) window.requestIdleCallback = (callback) => callbacks.push(callback);
+  const document = {
+    readyState,
+    createElement(tag) {
+      assert.equal(tag, 'script');
+      return {};
+    },
+    head: { appendChild: (script) => scripts.push(script) },
+  };
+  runInNewContext(code, { window, document });
+  assert.equal(typeof window.gtag, expected.includes(gaUrl) ? 'function' : 'undefined');
+  assert.equal(typeof window.clarity, expected.includes(clarityUrl) ? 'function' : 'undefined');
+  if (window.gtag) assert.equal(window.dataLayer[1][1], gaId);
+  assert.equal(callbacks.length, readyState === 'complete' ? 0 : expected.length);
+  assert.equal(scripts.length, readyState === 'complete' ? expected.length : 0);
+  callbacks.forEach((callback) => callback());
+  assert.deepEqual(scripts.map(({ src, async }) => [src, async]), expected.map((url) => [url, true]));
+}
+
+await verifyTelemetry(undefined, undefined, []);
+await verifyTelemetry('   ', '', []);
+await verifyTelemetry(gaId, undefined, [gaUrl]);
+await verifyTelemetry(undefined, clarityId, [clarityUrl], 'loading', false);
+await verifyTelemetry(gaId, clarityId, [gaUrl, clarityUrl], 'complete', false);
+console.log('PASS optional GA4 and Clarity setup, idle scheduling, and load fallback.');

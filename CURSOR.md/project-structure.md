@@ -56,7 +56,8 @@ data-portfolio/
 │   │   └── logos.js         # Brand SVG import map (string keys in portfolioData)
 │   ├── utils/
 │   │   ├── format.js        # Compact numbers, relative dates
-│   │   ├── track.js         # GA4 event helpers (existing G-HSZSSRQ2ST; no invented IDs)
+│   │   ├── telemetry.js     # Optional GA4 and Clarity setup
+│   │   ├── track.js         # GA4 event helpers
 │   │   └── askRithvik.js    # Chat answers: VITE_CHAT_API_URL if set, else knowledge.json matching
 │   ├── App.jsx
 │   ├── main.jsx

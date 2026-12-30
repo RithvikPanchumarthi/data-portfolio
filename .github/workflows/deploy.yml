@@ -44,6 +44,9 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          VITE_GA4_ID: ${{ secrets.VITE_GA4_ID }}
+          VITE_CLARITY_ID: ${{ secrets.VITE_CLARITY_ID }}
         
       - name: Setup Pages
         uses: actions/configure-pages@v4
