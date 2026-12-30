@@ -67,6 +67,14 @@
     scroll-margin-top: 4.25rem;
   }
 
+  @media (max-width: 639px) {
+    section[id],
+    #main,
+    #main-content {
+      scroll-margin-top: 7rem;
+    }
+  }
+
   ::selection {
     background-color: hsl(var(--accent) / 0.28);
     color: hsl(var(--foreground));

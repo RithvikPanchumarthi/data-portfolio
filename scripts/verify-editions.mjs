@@ -266,6 +266,24 @@ async function viewToggleIssues(page, viewport) {
   return issues;
 }
 
+async function skipToContentIssues(page) {
+  const issues = [];
+  for (const width of [320, 390]) {
+    await page.setViewport({ width, height: 844 });
+    await gotoReady(page, '?view=editorial');
+    await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+    await page.evaluate(() => document.fonts.ready.then(() => null));
+    await page.focus('.skip-link');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => location.hash === '#main-content');
+    const overlap = await page.evaluate(() =>
+      document.querySelector('.portfolio-header').getBoundingClientRect().bottom -
+      document.querySelector('#main-content').getBoundingClientRect().top);
+    if (overlap > 1) issues.push(`${width}px: sticky header covers ${overlap}px of main content`);
+  }
+  return issues;
+}
+
 function metaIssues(meta, folderSlug) {
   const issues = [];
   if (!meta || typeof meta !== 'object') return ['meta export missing'];
@@ -436,6 +454,16 @@ async function main() {
       }
     }
 
+    const skipPage = await browser.newPage();
+    try {
+      await stubTelemetry(skipPage);
+      const issues = await skipToContentIssues(skipPage);
+      if (issues.length) failures.push(failLine('Editorial skip to content', issues));
+      else process.stdout.write('.');
+    } finally {
+      await skipPage.close();
+    }
+
     console.log('\nChecking directory...');
     await runPage('directory desktop', '?company=all', VIEWPORTS[0], (snap, issues) => {
       if (snap.h1 !== 1) issues.push(`h1 count ${snap.h1}`);
@@ -514,7 +542,7 @@ async function main() {
       process.exit(1);
     }
 
-    console.log(`PASS 60/60 editions clean at 1440 and 390. View toggle, directory, MN HQ, search, landmarks, images, meta schema, and SEO metadata OK.`);
+    console.log(`PASS 60/60 editions clean at 1440 and 390. View toggle, skip link, directory, MN HQ, search, landmarks, images, meta schema, and SEO metadata OK.`);
     await shutdown();
   } catch (err) {
     console.error(err);
