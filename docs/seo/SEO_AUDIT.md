@@ -59,7 +59,7 @@ Largest lab issues:
 
 Chrome headless, Lighthouse 12.6.0, default mobile throttling, `http://127.0.0.1:4173/data-portfolio/` (`npm run preview` of this branch). Fetched 2026-12-30T17:53:55Z.
 
-Localhost is not GitHub Pages (no 10-minute asset cache; telemetry still loads from Google/Clarity on idle). Use it as a regression check, not a like-for-like CWV claim.
+The local preview used for this audit did not have the GitHub Pages asset cache, but it did load Google Analytics and Clarity on idle. Use its results as a regression check, not a like-for-like CWV claim.
 
 | Category | Live (before) | Local after |
 | --- | --- | --- |
@@ -154,7 +154,7 @@ Target queries (do not stuff; add only where they match verified facts):
 
 ## GA4 event-tracking plan
 
-The existing IDs are supplied by `VITE_GA4_ID` and `VITE_CLARITY_ID`; see [deployment setup](../../CURSOR.md/deployment.md#analytics).
+Analytics are off by default. `src/utils/telemetry.js` loads each provider on idle only when its own Vite environment variable is set: `VITE_GA4_ID` for GA4 and `VITE_CLARITY_ID` for Clarity.
 
 With GA4 configured, `src/utils/telemetry.js` defines `gtag` before React renders. `src/utils/track.js` no-ops if `gtag` is missing.
 
@@ -173,7 +173,7 @@ With GA4 configured, `src/utils/telemetry.js` defines `gtag` before React render
 
 Recommended GA4 Explore report for recruiters: `resume_click`, `outbound_click` where `event_label` is `linkedin` or `github`, `form_submit`, `project_open`.
 
-To swap IDs later, edit the two literals in `index.html` only after the owner provides new values. Do not commit a made-up `G-XXXXXXXX`.
+To change IDs, update them in the ignored `.env.local` for local use or in [GitHub Actions repository secrets](../../CURSOR.md/deployment.md#analytics) for Pages. Use only IDs provided by the owner and do not commit them.
 
 ## Local Lighthouse (after)
 
