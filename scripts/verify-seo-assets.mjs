@@ -92,9 +92,18 @@ assert.ok([rootFallback, noscriptFallback].some((content) =>
 const schemas = [...html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
   .map(([, content]) => parseJson(content, 'dist/index.html JSON-LD'));
 const graph = schemas.flatMap((schema) => Array.isArray(schema?.['@graph']) ? schema['@graph'] : []);
-for (const type of ['Person', 'ProfilePage', 'ItemList', 'FAQPage']) {
+for (const type of ['Person', 'WebSite', 'ProfilePage', 'ItemList', 'FAQPage']) {
   assert.ok(graph.some((node) => node?.['@type'] === type), `JSON-LD @graph is missing ${type}`);
 }
+const person = graph.find((node) => node?.['@type'] === 'Person');
+assert.equal(person?.address?.['@type'], 'PostalAddress', 'Person.address should be a PostalAddress');
+assert.equal(person?.address?.addressLocality, 'Minneapolis', 'Person.address is missing Minneapolis');
+assert.ok(String(person?.email ?? '').startsWith('mailto:'), 'Person.email should use a mailto: URL');
+assert.ok(html.includes('property="og:locale"'), 'dist/index.html is missing og:locale');
+assert.ok(html.includes('name="theme-color"'), 'dist/index.html is missing theme-color');
+assert.ok(/href="[^"]*llms\.txt"/.test(html), 'dist/index.html should advertise llms.txt');
+const notFound = read('dist/404.html');
+assert.equal(notFound, html, 'dist/404.html must match dist/index.html for GitHub Pages SPA fallback');
 const faq = graph.find((node) => node?.['@type'] === 'FAQPage').mainEntity;
 assert.ok(nonEmptyArray(faq), 'JSON-LD FAQPage needs a non-empty mainEntity array');
 assert.deepEqual(faq, createFaq(knowledge.entries).map(({ question, answer }) => ({

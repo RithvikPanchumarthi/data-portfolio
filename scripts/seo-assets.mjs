@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { portfolioData } from '../src/data/portfolioData.js';
 
 const knowledgeFile = new URL('../src/data/knowledge.json', import.meta.url);
@@ -110,10 +111,31 @@ export function createFaq(entries = readKnowledge().entries) {
   });
 }
 
+function mailto(email) {
+  if (!email) return undefined;
+  return email.startsWith('mailto:') ? email : `mailto:${email}`;
+}
+
+function postalAddress(location) {
+  const parts = String(location || '').split(',').map((part) => part.trim()).filter(Boolean);
+  if (!parts.length) return undefined;
+  const country = parts.find((part) => /^(USA|US|United States)$/i.test(part));
+  const region = parts.find((part) => /^[A-Z]{2}$/.test(part));
+  const locality = parts.find((part) => part !== country && part !== region);
+  return {
+    '@type': 'PostalAddress',
+    addressLocality: locality,
+    addressRegion: region,
+    addressCountry: country ? 'US' : undefined,
+  };
+}
+
 export function createSchema(profile, faq) {
   const { currentRole, links, contact } = profile;
   const url = links.portfolio;
   const person = { '@id': `${url}#person` };
+  const website = { '@id': `${url}#website` };
+  const pageName = `${profile.name} | ${currentRole?.role ?? profile.headline}`;
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -124,8 +146,8 @@ export function createSchema(profile, faq) {
         description: profile.summary,
         jobTitle: currentRole?.role,
         url,
-        email: contact.email,
-        address: contact.location,
+        email: mailto(contact.email),
+        address: postalAddress(contact.location || profile.location),
         sameAs: [links.github, links.linkedin, links.linktree, links.tableau].filter(Boolean),
         knowsAbout: profile.skills,
         worksFor: currentRole ? organization(currentRole.company) : undefined,
@@ -138,10 +160,22 @@ export function createSchema(profile, faq) {
         alumniOf: profile.education.map(({ school }) => organization(school, 'EducationalOrganization')),
       },
       {
+        '@type': 'WebSite',
+        ...website,
+        url,
+        name: pageName,
+        description: profile.headline,
+        inLanguage: 'en-US',
+        publisher: person,
+        about: person,
+      },
+      {
         '@type': 'ProfilePage',
         '@id': url,
         url,
-        name: `${profile.name} | ${currentRole?.role ?? profile.headline}`,
+        name: pageName,
+        inLanguage: 'en-US',
+        isPartOf: website,
         mainEntity: person,
       },
       {
@@ -338,7 +372,14 @@ export function renderPublicFiles(profile, knowledge = readKnowledge()) {
       '  </url>',
       '</urlset>',
     ].join('\n') + '\n',
-    'robots.txt': `User-agent: *\nAllow: /\nSitemap: ${sitemap}\n`,
+    'robots.txt': [
+      '# Company edition URLs (?company=) stay noindex, follow in the app.',
+      '# The sitemap lists only the canonical portfolio URL.',
+      'User-agent: *',
+      'Allow: /',
+      `Sitemap: ${sitemap}`,
+      '',
+    ].join('\n'),
     'llms.txt': llms + '\n',
     'llms-full.txt': [
       `# ${escapeMarkdown(profile.name)}`,
@@ -362,6 +403,10 @@ export function seoAssets() {
         .replace('<div id="root"></div>', () => `<div id="root">\n${renderFallback(profile, faq)}\n</div>`)
         .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,
           () => `<script type="application/ld+json">\n${schema}\n    </script>`);
+    },
+    closeBundle() {
+      const index = resolve('dist/index.html');
+      if (existsSync(index)) copyFileSync(index, resolve('dist/404.html'));
     },
   };
 }

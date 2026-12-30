@@ -40,7 +40,9 @@ const WorkbenchNavigation = () => {
             <a
               key={link.label}
               href={link.href}
-              {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              {...(link.external
+                ? { target: '_blank', rel: 'noopener noreferrer me' }
+                : {})}
               className="hidden sm:inline text-xs tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors"
             >
               {link.label}

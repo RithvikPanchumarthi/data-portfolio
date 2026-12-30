@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { portfolioData } from '../data/portfolioData.js';
+import { trackEvent } from '../utils/track.js';
 import Reveal from './Reveal';
 import SectionHeader from './SectionHeader';
 
@@ -189,12 +190,10 @@ const Contact = () => {
         // Reset the form too, so :user-invalid clears on the now-empty fields.
         form.reset();
 
-        if (typeof gtag !== 'undefined') {
-          gtag('event', copy.analytics.event, {
-            event_category: copy.analytics.category,
-            event_label: copy.analytics.label,
-          });
-        }
+        trackEvent(copy.analytics.event, {
+          event_category: copy.analytics.category,
+          event_label: copy.analytics.label,
+        });
       } else {
         setSubmitStatus('error');
       }

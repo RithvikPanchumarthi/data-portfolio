@@ -1,3 +1,5 @@
+# Company edition URLs (?company=) stay noindex, follow in the app.
+# The sitemap lists only the canonical portfolio URL.
 User-agent: *
 Allow: /
 Sitemap: https://rithvikpanchumarthi.github.io/data-portfolio/sitemap.xml
