@@ -3,7 +3,7 @@
 
 Durable context for Cursor agents. **Read this at session start. Update it after meaningful work.** Prefer facts written here over chat memory or guesses.
 
-Last updated: 2026-12-27
+Last updated: 2026-12-30
 
 ## Ground truth (do not invent)
 
@@ -14,13 +14,13 @@ Last updated: 2026-12-27
 | Live site | https://rithvikpanchumarthi.github.io/data-portfolio/ |
 | Vite base | `/data-portfolio/` |
 | Local URL | Vite default http://localhost:5173/data-portfolio/. On the owner's machine this clone uses **5174** because a sibling clone holds 5173. Cloud sessions use 5173. The Claude desktop preview (`.claude/launch.json`) is pinned to **5180** (`--strictPort`). |
-| Theme | Cream-light editorial (warm cream page, charcoal type, pale yellow accent). Bebas Neue + Inter + IBM Plex Mono (SQL) + Figtree (Elias). Tokens in `src/index.css`. Elias hero keeps `--color-ea-*` orange/ink. No `ThemeToggle`. Dual **view** toggle (Workbench \| Editorial) is not dark mode. |
+| Theme | Cream-light editorial (warm cream page, charcoal type, pale yellow accent). Bebas Neue + Inter + IBM Plex Mono (SQL) + Figtree (Elias). Tokens in `src/index.css`. Elias hero keeps `--color-ea-*` orange/ink. No `ThemeToggle`. Dual **view** toggle (Editorial \| Workbench) is not dark mode. |
 | Views | Default `editorial`. Query `?view=workbench\|editorial` wins, then `localStorage` `portfolio_view_mode_v2`, then Editorial. Toggle labels in `site.views`. Initial hash deep links scroll once the view mounts; switching views via `ViewToggle` clears stale section hashes and scrolls to the top. Workbench content is `React.lazy`. Only the active view mounts an `<h1>`. |
 | Company editions | Optional recruiter skins via `?company=<slug>` (lazy UI) and `?company=all` (directory). Registry: `src/editions/registry.js` (`import.meta.glob` of 60 plugin folders). Unofficial showcases, typographic marks only, facts from `portfolioData`. Chrome copy in `site.editions`. Add companies with `npm run new:edition`. Directory: search + 7 category pills (`role="tablist"`) + Twin Cities / MN HQ (`MN` or `Minnesota` in HQ, `aria-pressed`). Copy Recruiter Link / Outreach Note / Share Pack (offline SVG QR + Direct Link, LinkedIn DM, Recruiter Email). Export CSV (60) downloads `rithvik-company-editions.csv`. `document.title` and meta description follow `?company=` (restore default on `/`). Print / Save PDF via `@media print` (share pack hidden). Headers show **Company Editions (N)** from `listEditions().length`. QA: `npm run verify:editions` (landmarks, images, `meta.js` schema, 0 console errors). CI: `.github/workflows/verify-editions.yml` on PR/push when editions, scripts, `App.jsx`, or `package.json` change. |
 | Pipelines | Workbench: `#workbench` 3-pane console (DAG + conceptual Silver DDL for 7 entities + 4 quality gates) with `#pipelines` alias. Editorial: `PipelineArchitecture.jsx` tabs plus Silver entity chips (`entity`, `address`, `phone`, `claim`, `policy`, `risk`, `coverage`). Same `portfolioData.pipelines`. No Fabric / AutoSys. Tokens `--bronze` / `--silver` / `--gold`. |
 | SEO / previews | `npm run build` regenerates `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, and `profile.json` in `public/`. Production HTML includes semantic fallback and Schema.org `Person`, `ProfilePage`, project `SoftwareSourceCode`, and `FAQPage` with recruiter Q&A from chat knowledge. Company editions, the directory, and unknown company routes use the main canonical URL and `noindex, follow` after React renders. The default portfolio is indexable. PR CI runs `npm run verify:seo` and `npm run verify:edition-chat`. Open Graph + Twitter tags include image type and alt metadata; `public/og-image.png` and Vite-managed `href="/favicon.svg"` remain in place. |
-| Hero | Workbench: sticky `WorkbenchHeader` H1 (name + Senior Data Engineer) + medallion console. Editorial: Elias hero (`site.eliasHero`) with the Curi/Databricks headline as its H1 and the featured project alongside it on wide screens. Portrait off. |
-| Header | Workbench sticky header (H1 + ViewToggle + `site.header.nav`). Editorial has one sticky bar with the orange-and-ink wordmark, view toggle, and Company Editions link. |
+| Hero | Workbench: sticky header H1 (name) and Senior Data Engineer role + medallion console. Editorial: Elias hero (`site.eliasHero`) with the Curi/Databricks headline as its H1 and the featured project alongside it on wide screens. Portrait off. |
+| Header | Shared sticky `PortfolioHeader` keeps the Editorial \| Workbench toggle on the right and shows the Company Editions link in both views. Editorial retains its orange-and-ink wordmark; Workbench shows the name and role with `site.header.nav`. |
 | Intro | The old pool intro was removed after both landing paths stopped using it. |
 | Chat widget | `ChatWidget.jsx` lazy-loaded from `App.jsx`: `aria-modal="true"` + focus trap. Answers via `askRithvik.js` / `knowledge.json`. Copy in `site.chat`. On `?company=<slug>` editions the launcher is **Ask about Rithvik × [Company]** (accent ring, print-hidden) with 3 meta-derived chips; fit answers cite edition highlights plus verified Curi / Databricks / Martian / cert facts and never claim employment at the named company. Default `/` chat is unchanged. |
 | Motion | The default Editorial hero and Chat use `framer-motion`. Grain overlay in `GrainOverlay.jsx`. Reveal is CSS. |
@@ -47,6 +47,10 @@ Last updated: 2026-12-27
 - Formspree, GA, Clarity, and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2026-12-30: [Devin] Stabilize the portfolio view toggle
+
+- Kept the Editorial-first toggle in the same right-hand slot in both views and reserved the scrollbar gutter to prevent horizontal shifts.
 
 ### 2026-12-27: [Devin] Sweep dead portfolio code
 

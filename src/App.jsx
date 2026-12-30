@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useLayoutEffect } from 'react';
 import GrainOverlay from './components/GrainOverlay';
-import WorkbenchHeader from './components/WorkbenchHeader';
+import PortfolioHeader from './components/PortfolioHeader';
 import EditorialView from './views/EditorialView';
 import { ViewModeProvider, useViewMode } from './hooks/useViewMode';
 import { CompanyEditionProvider, useCompanyEdition } from './hooks/useCompanyEdition.jsx';
@@ -54,22 +54,20 @@ function DefaultPortfolio() {
   return (
     <div id="top" className="min-h-screen bg-background text-foreground isolate">
       <GrainOverlay />
-      {mode === 'workbench' ? (
-        <>
-          <WorkbenchHeader />
-          <main id="main-content">
-            <Suspense fallback={<WorkbenchFallback />}>
-              <WorkbenchView />
-              <InitialHashJump />
-            </Suspense>
-          </main>
-        </>
-      ) : (
-        <>
-          <EditorialView />
-          <InitialHashJump />
-        </>
-      )}
+      <PortfolioHeader />
+      <main id="main-content">
+        {mode === 'workbench' ? (
+          <Suspense fallback={<WorkbenchFallback />}>
+            <WorkbenchView />
+            <InitialHashJump />
+          </Suspense>
+        ) : (
+          <>
+            <EditorialView />
+            <InitialHashJump />
+          </>
+        )}
+      </main>
     </div>
   );
 }

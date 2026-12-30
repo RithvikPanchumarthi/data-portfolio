@@ -5,8 +5,8 @@ import { portfolioData } from '../data/portfolioData.js';
 const copy = portfolioData.site.views;
 
 const OPTIONS = [
-  { key: 'workbench', label: copy.workbench },
   { key: 'editorial', label: copy.editorial },
+  { key: 'workbench', label: copy.workbench },
 ];
 
 const ViewToggle = () => {
@@ -14,13 +14,17 @@ const ViewToggle = () => {
 
   const onKeyDown = (event) => {
     const index = OPTIONS.findIndex((option) => option.key === mode);
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-      event.preventDefault();
-      setMode(OPTIONS[(index + 1) % OPTIONS.length].key);
-    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      setMode(OPTIONS[(index - 1 + OPTIONS.length) % OPTIONS.length].key);
-    }
+    const direction = {
+      ArrowRight: 1,
+      ArrowDown: 1,
+      ArrowLeft: -1,
+      ArrowUp: -1,
+    }[event.key];
+    if (!direction) return;
+    const next = (index + direction + OPTIONS.length) % OPTIONS.length;
+    event.preventDefault();
+    setMode(OPTIONS[next].key);
+    event.currentTarget.children[next].focus();
   };
 
   return (
