@@ -15,7 +15,7 @@ One content module feeds both views: `src/data/portfolioData.js`. Pool intro / W
 
 - React 18, Vite 4 (`base: '/data-portfolio/'`), Tailwind 3
 - Formspree contact form
-- Google Analytics (`G-HSZSSRQ2ST`) and Microsoft Clarity in `index.html`
+- Optional Google Analytics and Microsoft Clarity via Vite environment variables
 - JSON-LD `Person` in `index.html`
 - Chat widget answers from `src/data/knowledge.json` (built by `npm run build:knowledge`)
 
@@ -33,6 +33,10 @@ npm run dev
 ```
 
 Open **http://localhost:5173/data-portfolio/** (include the Vite base path). If 5173 is taken, Vite falls forward; read the `Local:` line.
+
+Analytics are off by default. To opt in locally, copy `.env.example` to `.env.local`
+and set only the IDs you want to use. See [Deployment](CURSOR.md/deployment.md#analytics)
+for GitHub Pages setup.
 
 Shareable views:
 
