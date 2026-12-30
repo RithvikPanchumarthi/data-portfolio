@@ -59,7 +59,7 @@ Largest lab issues:
 
 Chrome headless, Lighthouse 12.6.0, default mobile throttling, `http://127.0.0.1:4173/data-portfolio/` (`npm run preview` of this branch). Fetched 2026-12-30T17:53:55Z.
 
-The local preview used for this audit did not have the GitHub Pages asset cache, but it did load Google Analytics and Clarity on idle. Use its results as a regression check, not a like-for-like CWV claim.
+The local preview used for this audit did not have the GitHub Pages asset cache, but it loaded Google Analytics and Clarity on idle before PR #73 moved the IDs to environment variables. Use its results as a regression check, not a like-for-like CWV claim.
 
 | Category | Live (before) | Local after |
 | --- | --- | --- |
