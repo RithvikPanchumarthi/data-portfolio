@@ -1,6 +1,7 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { portfolioData } from '../data/portfolioData.js';
+import { trackEvent } from '../utils/track.js';
 import { logos } from '../data/logos.js';
 import DetailModal from './DetailModal';
 import Reveal from './Reveal';
@@ -243,7 +244,14 @@ const Projects = () => {
                 <h3 className="text-2xl md:text-3xl font-light text-foreground mb-4">
                   <button
                     type="button"
-                    onClick={() => setSelected(toModalItem(project))}
+                    onClick={() => {
+                      trackEvent('project_open', {
+                        event_category: 'Projects',
+                        event_label: project.title,
+                        project_id: project.id,
+                      });
+                      setSelected(toModalItem(project));
+                    }}
                     className="card-link text-left"
                   >
                     <span className="card-title">{project.title}</span>
@@ -299,7 +307,14 @@ const Projects = () => {
                     <h3 className="text-lg md:text-xl lg:text-2xl text-foreground font-light">
                       <button
                         type="button"
-                        onClick={() => setSelected(toModalItem(project))}
+                        onClick={() => {
+                      trackEvent('project_open', {
+                        event_category: 'Projects',
+                        event_label: project.title,
+                        project_id: project.id,
+                      });
+                      setSelected(toModalItem(project));
+                    }}
                         className="card-link text-left"
                       >
                         <span className="card-title">{project.title}</span>

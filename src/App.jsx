@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useLayoutEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useLayoutEffect } from 'react';
 import GrainOverlay from './components/GrainOverlay';
 import PortfolioHeader from './components/PortfolioHeader';
 import EditorialView from './views/EditorialView';
@@ -8,6 +8,7 @@ import { loadEditionLazy } from './editions/registry.js';
 import { EditionChromeHost } from './editions/EditionChrome.jsx';
 import EditionDocumentMeta from './editions/EditionDocumentMeta.jsx';
 import { portfolioData } from './data/portfolioData.js';
+import { installClickTracking } from './utils/track.js';
 
 const ChatWidget = lazy(() => import('./components/ChatWidget'));
 const WorkbenchView = lazy(() => import('./views/WorkbenchView'));
@@ -112,11 +113,17 @@ function Shell() {
   );
 }
 
+function AnalyticsListener() {
+  useEffect(() => installClickTracking(), []);
+  return null;
+}
+
 function App() {
   return (
     <ViewModeProvider>
       <CompanyEditionProvider>
         <EditionDocumentMeta />
+        <AnalyticsListener />
         <Shell />
       </CompanyEditionProvider>
     </ViewModeProvider>

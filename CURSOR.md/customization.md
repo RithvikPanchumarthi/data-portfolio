@@ -42,7 +42,7 @@ Rules:
 
 ## Link previews and favicon
 
-`index.html` holds the title, meta description, canonical URL, Open Graph and Twitter tags. The preview image is `public/og-image.png` (1200×630) and the tab icon is `public/favicon.svg`, linked as `href="/favicon.svg"` (Vite prepends the base; `%BASE_URL%` double-prefixes in dev). Keep the description in step with `profile.headline`.
+`index.html` holds the title, meta description, canonical URL, Open Graph and Twitter tags, theme-color, and `llms.txt` alternate link. Production builds replace the small Person JSON-LD with the full Schema.org graph (Person, WebSite, ProfilePage, project SoftwareSourceCode, FAQPage) and copy `dist/index.html` to `dist/404.html` for GitHub Pages. The preview image is `public/og-image.png` (1200×630) and the tab icon is `public/favicon.svg`, linked as `href="/favicon.svg"` (Vite prepends the base; `%BASE_URL%` double-prefixes in dev). Keep the description in step with `profile.headline`. See [docs/seo/SEO_AUDIT.md](../docs/seo/SEO_AUDIT.md).
 
 ## Chat widget ("Ask about me")
 

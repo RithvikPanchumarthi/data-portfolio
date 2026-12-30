@@ -605,7 +605,12 @@ const SocialLinks = () => {
             animate={started ? { opacity: 1, transform: 'translateY(0px)' } : undefined}
             transition={enter(index * 2)}
           >
-            <a href={link.href} target='_blank' rel='noreferrer' className='ea-link inline-flex min-h-10 items-center'>
+            <a
+              href={link.href}
+              target='_blank'
+              rel={/github\.com|linkedin\.com/.test(link.href) ? 'noreferrer me' : 'noreferrer'}
+              className='ea-link inline-flex min-h-10 items-center'
+            >
               {link.label}
             </a>
           </m.li>

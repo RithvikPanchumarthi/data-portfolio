@@ -3,12 +3,16 @@
 ```
 data-portfolio/
 ├── CURSOR.md/               # Cursor agent docs
+├── docs/seo/                # SEO audit (findings, GA4 event plan, remaining work)
 ├── .cursor/skills/          # Project skills
 ├── .claude/                 # Claude Code: settings, launch config, skills (symlinks)
 ├── public/                  # Static assets (also copied under base path)
 ├── scripts/
 │   ├── sync-github.mjs      # Writes src/data/github.json (runs before the deploy build)
 │   ├── build_knowledge.py   # Writes src/data/knowledge.json for the chat widget
+│   ├── generate-seo-assets.mjs # Writes public sitemap, robots, llms, profile.json
+│   ├── seo-assets.mjs       # Schema.org graph, prerender fallback, Vite plugin
+│   ├── verify-seo-assets.mjs
 │   ├── create-edition.mjs   # Scaffolds src/editions/<slug>/{meta.js,index.jsx}
 │   ├── verify-editions.mjs  # Edition metadata and browser QA
 │   └── verify-edition-chat.mjs # Edition chat logic and browser QA
@@ -52,6 +56,7 @@ data-portfolio/
 │   │   └── logos.js         # Brand SVG import map (string keys in portfolioData)
 │   ├── utils/
 │   │   ├── format.js        # Compact numbers, relative dates
+│   │   ├── track.js         # GA4 event helpers (existing G-HSZSSRQ2ST; no invented IDs)
 │   │   └── askRithvik.js    # Chat answers: VITE_CHAT_API_URL if set, else knowledge.json matching
 │   ├── App.jsx
 │   ├── main.jsx

@@ -6,9 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rithvik Panchumarthi | Senior Data Engineer</title>
     <meta name="description" content="Senior Data Engineer in Minneapolis building data platforms with SQL, Azure, Databricks, Snowflake, Python and GCP, plus BI dashboards in Power BI and Tableau.">
+    <meta name="author" content="Rithvik Panchumarthi" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#f6f4f0" />
+    <meta name="color-scheme" content="light" />
     <link rel="canonical" href="https://rithvikpanchumarthi.github.io/data-portfolio/" />
+    <link rel="alternate" type="text/plain" title="LLM profile" href="https://rithvikpanchumarthi.github.io/data-portfolio/llms.txt" />
 
     <!-- Link previews (LinkedIn, Slack, X) -->
+    <meta property="og:locale" content="en_US" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Rithvik Panchumarthi" />
     <meta property="og:title" content="Rithvik Panchumarthi | Senior Data Engineer" />
@@ -25,24 +31,40 @@
     <meta name="twitter:image" content="https://rithvikpanchumarthi.github.io/data-portfolio/og-image.png" />
     <meta name="twitter:image:alt" content="Rithvik Panchumarthi, Senior Data Engineer" />
     
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HSZSSRQ2ST"></script>
+    <!--
+      Analytics IDs are owner-verified in CURSOR.md/memory.md. Do not invent replacements.
+      gtag is stubbed immediately so events can queue; the vendor scripts load on idle.
+      Event names live in src/utils/track.js and docs/seo/SEO_AUDIT.md.
+    -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-HSZSSRQ2ST');
-    </script>
-    
-    <!-- Microsoft Clarity -->
-    <script type="text/javascript">
-        (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "s37la0ur19");
+      window.__loadPortfolioTelemetry = function () {
+        if (window.__portfolioTelemetryLoaded) return;
+        window.__portfolioTelemetryLoaded = true;
+        var gaId = 'G-HSZSSRQ2ST';
+        var clarityId = 's37la0ur19';
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+        document.head.appendChild(ga);
+        gtag('js', new Date());
+        gtag('config', gaId);
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', clarityId);
+      };
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(window.__loadPortfolioTelemetry, { timeout: 4000 });
+      } else {
+        window.addEventListener('load', window.__loadPortfolioTelemetry);
+      }
     </script>
 
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+    <link rel="dns-prefetch" href="https://www.clarity.ms">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Figtree:wght@300..600&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@300;400;500;600;900&display=swap" rel="stylesheet">
