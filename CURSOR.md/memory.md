@@ -11,7 +11,7 @@ Last updated: 2027-01-01
 | --- | --- |
 | Project | `data-portfolio`; React 18 + Vite 4 + Tailwind 3 portfolio |
 | Owner | Rithvik Panchumarthi |
-| License | MIT, see [LICENSE](../LICENSE) |
+| License | MIT for source code only; personal content, biography and resume data, images and other media, and personal branding are all rights reserved to Rithvik Panchumarthi. See [LICENSE](../LICENSE). |
 | Live site | https://rithvikpanchumarthi.github.io/data-portfolio/ |
 | Vite base | `/data-portfolio/` |
 | Local URL | Vite default http://localhost:5173/data-portfolio/. On the owner's machine this clone uses **5174** because a sibling clone holds 5173. Cloud sessions use 5173. The Claude desktop preview (`.claude/launch.json`) is pinned to **5180** (`--strictPort`). |
@@ -49,9 +49,9 @@ Last updated: 2027-01-01
 
 ## Session log (newest first)
 
-### 2027-01-01: [Devin] Add the MIT license
+### 2027-01-01: [Devin] Add the code-only MIT license
 
-- Added the repository license in Rithvik Panchumarthi's name and recorded it in package metadata and the README.
+- Licensed source code under MIT and reserved Rithvik Panchumarthi's rights to personal content, biography and resume data, media, and personal branding. The README explains the scope, and npm metadata points to the license file.
 
 ### 2026-12-30: [Devin] Correct analytics setup docs
 

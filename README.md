@@ -139,4 +139,7 @@ and, when relevant files change, edition QA. They do not deploy. See the
 
 ## License
 
-This repository is licensed under the [MIT License](LICENSE).
+The source code is licensed under the [MIT License](LICENSE). Rithvik
+Panchumarthi reserves all rights to his personal content, including biography
+and resume data, images and other media, and personal branding. Third-party
+materials remain subject to their own terms.
