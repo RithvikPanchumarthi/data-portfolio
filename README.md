@@ -136,3 +136,7 @@ and, when relevant files change, edition QA. They do not deploy. See the
 - Email: rithvikpanchumarthi@gmail.com
 - LinkedIn: [Rithvik Panchumarthi](https://www.linkedin.com/in/rithvikpanchumarthi/)
 - GitHub: [RithvikPanchumarthi](https://github.com/RithvikPanchumarthi)
+
+## License
+
+This repository is licensed under the [MIT License](LICENSE).
