@@ -136,3 +136,10 @@ and, when relevant files change, edition QA. They do not deploy. See the
 - Email: rithvikpanchumarthi@gmail.com
 - LinkedIn: [Rithvik Panchumarthi](https://www.linkedin.com/in/rithvikpanchumarthi/)
 - GitHub: [RithvikPanchumarthi](https://github.com/RithvikPanchumarthi)
+
+## License
+
+The source code is licensed under the [MIT License](LICENSE). Rithvik
+Panchumarthi reserves all rights to his personal content, including biography
+and resume data, images and other media, and personal branding. Third-party
+materials remain subject to their own terms.

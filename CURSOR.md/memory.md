@@ -3,7 +3,7 @@
 
 Durable context for Cursor agents. **Read this at session start. Update it after meaningful work.** Prefer facts written here over chat memory or guesses.
 
-Last updated: 2026-12-30
+Last updated: 2027-01-01
 
 ## Ground truth (do not invent)
 
@@ -11,6 +11,7 @@ Last updated: 2026-12-30
 | --- | --- |
 | Project | `data-portfolio`; React 18 + Vite 4 + Tailwind 3 portfolio |
 | Owner | Rithvik Panchumarthi |
+| License | MIT for source code only; personal content, biography and resume data, images and other media, and personal branding are all rights reserved to Rithvik Panchumarthi. See [LICENSE](../LICENSE). |
 | Live site | https://rithvikpanchumarthi.github.io/data-portfolio/ |
 | Vite base | `/data-portfolio/` |
 | Local URL | Vite default http://localhost:5173/data-portfolio/. On the owner's machine this clone uses **5174** because a sibling clone holds 5173. Cloud sessions use 5173. The Claude desktop preview (`.claude/launch.json`) is pinned to **5180** (`--strictPort`). |
@@ -47,6 +48,10 @@ Last updated: 2026-12-30
 - Formspree and Vite base `/data-portfolio/` unchanged.
 
 ## Session log (newest first)
+
+### 2027-01-01: [Devin] Add the code-only MIT license
+
+- Licensed source code under MIT and reserved Rithvik Panchumarthi's rights to personal content, biography and resume data, media, and personal branding. The README explains the scope, and npm metadata points to the license file.
 
 ### 2026-12-30: [Devin] Correct analytics setup docs
 
